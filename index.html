@@ -114,6 +114,8 @@ nav.tabs button.on{color:#f0d79a;background:radial-gradient(ellipse at 50% 0,rgb
 .row2{display:flex;gap:8px;flex-wrap:wrap}.row2>*{flex:1}
 .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:3px;background:#2a231a;border:1px solid #4e4230;color:#cbb894;margin-right:4px;font-style:normal}
 /* modal = an open codex */
+#toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-160%);z-index:20;background:var(--noise),linear-gradient(#3a2e1c,#1e170e);border:1px solid #c9a24a;border-radius:8px;padding:10px 18px;font-size:14px;text-align:center;color:#f0e2c2;box-shadow:0 6px 20px #000;width:max-content;max-width:90vw;transition:transform .35s ease;pointer-events:none}#toast.on{transform:translate(-50%,0)}#toast b{color:#f0d79a}
+select{font:inherit;font-size:14px;color:var(--ink);background:#0b0907;border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin:2px 0 4px;max-width:100%}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 #modal[hidden]{display:none}
 .sheet{position:relative;background:var(--noise),linear-gradient(#2c2219,#18120c);border:2px solid #8a6a2e;border-bottom:0;border-radius:12px 12px 0 0;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;padding:22px 18px calc(16px + env(safe-area-inset-bottom));animation:rise .2s ease-out;box-shadow:inset 0 0 0 4px #18120c,inset 0 0 0 5px #5a4524,0 -10px 40px #000}
@@ -148,7 +150,7 @@ nav.tabs button.on{color:#f0d79a;background:radial-gradient(ellipse at 50% 0,rgb
   <div class="log" id="log"></div>
   <div class="ctrl" id="ctrl"></div>
 </section>
-<div id="modal" hidden><div class="sheet" id="mbody"></div></div>
+<div id="toast" aria-live="polite"></div><div id="modal" hidden><div class="sheet" id="mbody"></div></div>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -176,7 +178,10 @@ const PLANES=[
   boss:['The Iron Colossus','⚙️',100,11,6,0,150,'heavy'],vals:['Brass Orrery','Perpetual Spring','Gilded Cog','Clockwork Songbird']},
  {n:'The Hollow Void',sub:'The Outer Dark',d:'Where the planes fray. Something vast is listening.',wall:'void',wc:[54,36,80],fl:'voidf',fc:[36,26,52],cc:[10,6,18],fog:[6,2,13],acc:'#b48cff',
   mobs:[['Void Eye','👁️',22,8,1,15,13,'drain',1],['Abyssal Squid','🦑',34,9,2,5,14,'poison'],['Shade','👤',24,9,0,30,14,'drain'],['Star Spawn','👾',30,10,3,10,15,'burn'],['Mind Eater','🐙',36,10,3,5,16,'leech'],['Gazer','🧿',24,9,1,15,14,'ranged',1],['The Thing That Waits','🦠',44,10,3,0,17,'regen']],
-  boss:['The Hungering Dark','🌑',120,12,5,10,250,'drain'],vals:['Starless Pearl','Whispering Skull','Shard of Nothing','Crown of the Last King']}
+  boss:['The Hungering Dark','🌑',120,12,5,10,250,'drain'],vals:['Starless Pearl','Whispering Skull','Shard of Nothing','Crown of the Last King']},
+ {n:'The Lanternfall Rift',sub:'Beyond the story',d:"Where the Hungering Dark broke, the sky cracked open. Something wearing Aldis Venn's face walks its shattered halls.",wall:'brick',wc:[178,172,190],fl:'flag',fc:[120,116,134],cc:[30,26,52],fog:[24,20,46],acc:'#ffe9a8',
+  mobs:[['Fallen Cherub','👼',30,10,2,25,16,'drain',1],['Storm Roc','🦅',40,12,3,15,18,'heavy',1],['Hollow Champion','⚔️',48,12,5,5,19,'enrage'],['Rift Squall','🌪️',30,11,1,25,17,'ranged',1],['Night Regent','🧛',44,12,3,10,19,'leech'],['Falling Star','☄️',34,12,2,15,18,'burn',1],['Candle Wraith','🕯️',36,11,2,20,18,'regen',1]],
+  boss:['The Echo of Aldis','🏮',150,13,6,15,400,'drain'],vals:['Shard of the First Lantern','Sky-Glass Rose','Halo Fragment',"Aldis's Lost Locket"]}
 ];
 const WEAP={
  blade:[['Shortsword',3,6,0],['Arming Sword',4,8,3],['Bastard Sword',6,11,6],['Runeblade',8,14,10]],
@@ -254,10 +259,10 @@ const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Gr
 const BG=[{n:'Militia Pikeman',l:'str',wt:'polearm'},{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';const VERSION='20261122-204156';const isApp=()=>/github\.io$/.test(location.hostname);
+const KEY='lanternGuild.v1';const VERSION='20261122-212204';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
-function fresh(){return{best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function fresh(){return{ach:[],best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
+function save(){try{checkAch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const t=localStorage.getItem(KEY);if(t){S=Object.assign(fresh(),JSON.parse(t));}}catch(e){}if(!S)S=fresh();S.b=Object.assign(fresh().b,S.b||{});H=S.hero;RUN=S.run}
 const nid=()=>S.uid++;
 const vaultMax=()=>30+10*S.b.vault;
@@ -317,7 +322,7 @@ const UNIQ=[
  {n:'Phoenix Feather',k:'t',il:6,u:'phoenix',b:{vit:2},ud:'Once per expedition, cheat death.'},
  {n:"Warden's Oath",k:'w',wt:'polearm',bn:'Halberd',d:[10,17],il:6,u:'stun',ud:'Hits may stagger foes.'},
  {n:"First Guildmaster's Lantern",k:'t',il:4,u:'light',b:{vit:1,int:1},ud:'Shows nearby foes on your minimap.'}];
-function mkUnique(dl){const pool=UNIQ.filter(u=>u.il<=dl+2),u=pick(pool.length?pool:UNIQ),it=JSON.parse(JSON.stringify(u));it.id=nid();it.r=4;it.b=it.b||{};it.v=60+u.il*25;const sc=1+Math.max(0,dl-u.il)*.05;if(it.d)it.d=it.d.map(x=>Math.round(x*sc));return it}
+function mkUnique(dl){S.st.uniq=(S.st.uniq||0)+1;const pool=UNIQ.filter(u=>u.il<=dl+2),u=pick(pool.length?pool:UNIQ),it=JSON.parse(JSON.stringify(u));it.id=nid();it.r=4;it.b=it.b||{};it.v=60+u.il*25;const sc=1+Math.max(0,dl-u.il)*.05;if(it.d)it.d=it.d.map(x=>Math.round(x*sc));return it}
 const uq=k=>!!H&&Object.values(H.eq).some(i=>i&&i.u===k);
 function starter(wt){const b=WEAP[wt][0];const it={id:nid(),k:'w',r:0,il:1,b:{},wt,n:'Worn '+b[0],d:[b[1],b[2]],v:6};if(wt==='staff')it.sp=2;return it}
 function cons(c,q=1){return{id:nid(),k:'cons',c,n:CONS[c].n,q}}
@@ -369,6 +374,7 @@ function genFloor(pi,fl){
  if(Math.random()<.6){const c=free(4);if(c>=0)put('fountain',c%MW,(c/MW)|0)}
  if(Math.random()<.4){const c=free(4);if(c>=0)put('shrine',c%MW,(c/MW)|0)}
  if(Math.random()<(fl>1?.35:.15)){const c=free(4);if(c>=0)put('merchant',c%MW,(c/MW)|0)}
+ for(const ch of[.7,.25])if(Math.random()<ch){const c=free(4);if(c>=0){put('event',c%MW,(c/MW)|0);objs[objs.length-1].ek=pick(Object.keys(EVENTS))}}
  for(let i=R(2,4);i>0;i--){let c=-1;for(let t=0;t<40;t++){c=free(3);if(c>=0&&!inRoom(c))break}if(c>=0)put('trap',c%MW,(c/MW)|0)}
  const dl=pi*3+fl,P=PLANES[pi];
  const mk=(def,x,y,boss,elite)=>{const f=1+.32*(dl-1),fa=1+.2*(dl-1),em=elite?1.6:1;
@@ -435,7 +441,8 @@ const TRACKS={
  p1:{bpm:78,root:52,scale:[0,1,3,5,7,8,10],prog:[[0,2,4],[1,3,5],[0,2,4],[6,1,3]],lead:'pluck',arp:'pluck',pad:'pad',drum:2,feel:'ember'},
  p2:{bpm:72,root:53,scale:[0,2,4,6,7,9,11],prog:[[0,2,4],[1,3,5],[4,6,1],[0,2,4],[5,0,2],[1,3,5],[4,6,1],[4,6,1]],lead:'flute',arp:'pluck',pad:'pad',drum:0,bell:1,feel:'fey'},
  p3:{bpm:100,root:48,scale:[0,2,3,5,7,8,11],prog:[[0,2,4],[0,2,4],[5,0,2],[4,6,1]],lead:'bell',arp:'tick',pad:'pad',drum:1,feel:'clock'},
- p4:{bpm:46,root:45,scale:[0,2,4,6,8,10],prog:[[0,2,4],[1,3,5],[0,3,5],[2,4,0]],lead:'choir',arp:null,pad:'choir',drum:0,bell:1,feel:'void'}};
+ p4:{bpm:46,root:45,scale:[0,2,4,6,8,10],prog:[[0,2,4],[1,3,5],[0,3,5],[2,4,0]],lead:'choir',arp:null,pad:'choir',drum:0,bell:1,feel:'void'},
+ p5:{bpm:64,root:51,scale:[0,2,4,6,7,9,11],prog:[[0,2,4],[5,0,2],[3,5,0],[4,6,1],[0,2,4],[2,4,6],[3,5,0],[4,6,1]],lead:'flute',arp:'pluck',pad:'choir',drum:0,bell:1,feel:'sky'}};
 function deg(T,d){const L=T.scale.length,o=Math.floor(d/L);return T.root+12*o+T.scale[((d%L)+L)%L]}
 function mkRev(c){const len=Math.floor(c.sampleRate*2.6),b=c.createBuffer(2,len,c.sampleRate);for(let ch=0;ch<2;ch++){const d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.8)}const v=c.createConvolver();v.buffer=b;return v}
 function musInit(){const c=actx();if(!c)return null;if(!MU.bus){MU.bus=c.createGain();MU.bus.gain.value=0;const dry=c.createGain();dry.gain.value=.75;const rev=mkRev(c),wet=c.createGain();wet.gain.value=.5;MU.bus.connect(dry);dry.connect(c.destination);MU.bus.connect(rev);rev.connect(wet);wet.connect(c.destination)}MU.ctx=c;return c}
@@ -482,7 +489,7 @@ function startAmb(){musSync()}function stopAmb(){}
 /* ---------- textures ---------- */
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
 const TS=64,TM=63;let TEX=null;
-const PEXT=[{ceil:'beams',amb:[.07,.075,.1],props:['bones','candles','urn','coffin']},{ceil:'rock',amb:[.17,.06,.03],props:['brazier','obsidian','bones']},{ceil:'leaves',amb:[.05,.11,.07],props:['shrooms','stump','flowers']},{ceil:'grate',amb:[.1,.08,.04],props:['gears','barrel','lamp']},{ceil:'stars',amb:[.07,.04,.12],props:['crystal','obsidian','crystal']}];
+const PEXT=[{ceil:'beams',amb:[.07,.075,.1],props:['bones','candles','urn','coffin']},{ceil:'rock',amb:[.17,.06,.03],props:['brazier','obsidian','bones']},{ceil:'leaves',amb:[.05,.11,.07],props:['shrooms','stump','flowers']},{ceil:'grate',amb:[.1,.08,.04],props:['gears','barrel','lamp']},{ceil:'stars',amb:[.07,.04,.12],props:['crystal','obsidian','crystal']},{ceil:'stars',amb:[.13,.12,.17],props:['crystal','lamp','urn']}];
 PLANES.forEach((p,i)=>Object.assign(p,PEXT[i]));
 const hsh=(x,y)=>{let h=(x*374761393+y*668265263)^0x5bd1e995;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295};
 const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -575,6 +582,7 @@ const OLD={
  chest:x=>{x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(32,60,22,4,0,0,7);x.fill();x.fillStyle='#6b4220';x.fillRect(10,30,44,28);x.fillStyle='#87562b';x.beginPath();x.moveTo(10,32);x.quadraticCurveTo(32,14,54,32);x.fill();x.fillStyle='#4a2c14';for(const y of[40,48])x.fillRect(10,y,44,1);x.fillStyle='#d9a93e';x.fillRect(10,34,44,4);x.fillRect(12,30,3,28);x.fillRect(49,30,3,28);x.fillRect(29,30,6,14);x.fillStyle='#2a1a0c';x.fillRect(31,38,2,4)},
  stairs:x=>{for(let i=0;i<6;i++){x.fillStyle=`rgb(${70-i*10},${66-i*10},${62-i*10})`;x.fillRect(8+i*3,34+i*4,48-i*6,4)}x.fillStyle='#000';x.fillRect(26,56,12,6);x.strokeStyle='#bfb59f';x.lineWidth=3;x.beginPath();x.moveTo(32,6);x.lineTo(32,24);x.moveTo(24,16);x.lineTo(32,25);x.lineTo(40,16);x.stroke()},
  fountain:x=>{x.fillStyle='#5d6270';x.fillRect(12,40,40,18);x.fillStyle='#3a6fb8';x.fillRect(15,40,34,6);x.fillStyle='#7a8090';x.fillRect(28,18,8,24);x.fillStyle='#9fd1ff';x.beginPath();x.arc(32,18,6,0,7);x.fill()},
+ event:x=>{x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(32,60,14,3,0,0,7);x.fill();x.fillStyle='#3a3d44';x.fillRect(26,46,12,14);x.fillStyle='#4c4f58';x.fillRect(23,44,18,4);const g=x.createRadialGradient(32,26,0,32,26,18);g.addColorStop(0,'rgba(255,240,190,.95)');g.addColorStop(1,'rgba(255,200,90,0)');x.fillStyle=g;x.beginPath();x.arc(32,26,18,0,7);x.fill();x.fillStyle='#ffe28a';x.beginPath();x.moveTo(32,12);x.lineTo(42,26);x.lineTo(32,40);x.lineTo(22,26);x.fill();x.fillStyle='#5a3a10';x.font='bold 15px serif';x.textAlign='center';x.fillText('?',32,31)},
  shrine:x=>{x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(32,60,20,4,0,0,7);x.fill();x.fillStyle='#4c4f58';x.fillRect(14,40,36,20);x.fillStyle='#62666f';x.fillRect(12,36,40,6);x.fillStyle='#3a3d44';x.fillRect(26,14,12,24);const g=x.createRadialGradient(32,20,0,32,20,15);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.4,'rgba(200,170,255,.75)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(32,20,15,0,7);x.fill()},
  trap:x=>{x.fillStyle='#888';for(let i=0;i<5;i++){x.beginPath();x.moveTo(12+i*10,60);x.lineTo(17+i*10,46);x.lineTo(22+i*10,60);x.fill()}}};
 const OBJD={};for(const k in OLD)OBJD[k]=x=>{x.save();x.scale(1.5,1.5);OLD[k](x);x.restore()};
@@ -589,7 +597,7 @@ function decorate(r){const g=r.g,P=PLANES[r.pi];r.wv=new Array(MW*MW).fill(0);r.
  const ex=r.objs.find(o=>o.t==='exit');if(ex)r.lights.push({x:ex.x+.5,y:ex.y+.5,r:3.4,c:rgb(P.acc).map(v=>v/255),i:1.2});
  for(const o of r.objs)if(o.rich)r.lights.push({x:o.x+.5,y:o.y+.5,r:2.2,c:[1,.8,.35],i:.7});
  const fo=r.objs.find(o=>o.t==='fountain');if(fo)r.lights.push({x:fo.x+.5,y:fo.y+.5,r:2.4,c:[.35,.6,1],i:.8});
- for(const o of r.objs){if(o.t==='shrine')r.lights.push({x:o.x+.5,y:o.y+.5,r:2.6,c:[.75,.6,1],i:.9});if(o.t==='merchant')r.lights.push({x:o.x+.5,y:o.y+.5,r:3,c:[1,.75,.4],i:1})}
+ for(const o of r.objs){if(o.t==='shrine')r.lights.push({x:o.x+.5,y:o.y+.5,r:2.6,c:[.75,.6,1],i:.9});if(o.t==='merchant')r.lights.push({x:o.x+.5,y:o.y+.5,r:3,c:[1,.75,.4],i:1});if(o.t==='event')r.lights.push({x:o.x+.5,y:o.y+.5,r:2.4,c:[1,.9,.6],i:.8})}
  const cand=[];for(let y=1;y<MW-1;y++)for(let x=1;x<MW-1;x++){const i=x+y*MW;if(g[i]||taken.has(i))continue;const w=[];for(let k=0;k<4;k++)if(g[(x+DX[k])+(y+DY[k])*MW]===1)w.push(k);if(w.length===1)cand.push([x,y,w[0]])}
  for(let n=R(9,15);n>0&&cand.length;n--){const[x,y,k]=cand.splice(R(0,cand.length-1),1)[0];const kind=pick(P.props),j=(Math.random()-.5)*.35;
   const pr={k:kind,x:x+.5+DX[k]*.3+(DX[k]?0:j),y:y+.5+DY[k]*.3+(DY[k]?0:j)};r.props.push(pr);const l=PL[kind];if(l)r.lights.push({x:pr.x,y:pr.y,r:l[1],c:l[0],i:l[2]})}}
@@ -670,7 +678,7 @@ function render(t){
   else if(s.p){V=spr('prop'+s.p.k,fog,PD[s.p.k]);size=PS[s.p.k];glow=!!PL[s.p.k]}
   else if(s.o.t==='exit'){V=spr('portal'+P.acc,fog,portalDraw(P.acc));size=.85+Math.sin(t/240)*.05;glow=1}
   else if(s.o.t==='merchant'){V=spr('🧔',fog,emojiDraw('🧔'));size=.8;glow=1}
-  else{V=spr(s.o.t,fog,OBJD[s.o.t]);size=s.o.t==='chest'?.5:s.o.t==='trap'?.35:s.o.t==='stairs'?.8:.6;glow=s.o.t==='fountain'||s.o.t==='shrine'}
+  else{V=spr(s.o.t,fog,OBJD[s.o.t]);size=s.o.t==='chest'?.5:s.o.t==='trap'?.35:s.o.t==='stairs'?.8:.6;glow=s.o.t==='fountain'||s.o.t==='shrine'||s.o.t==='event'}
   const scr=(RW/2)*(1+s.tx/ty),unit=U/ty,sz=size*unit,bottom=h2+unit/2-lift*unit,top=bottom-sz,left=scr-sz/2;
   const li=lightAt(s.wx,s.wy),lum=Math.max(L[li],L[li+1],L[li+2])*lk+fl*1.45/(1+s.ty*.45+s.ty*s.ty*.07),f=clamp((s.ty-1.2)/FOGD,0,1);
   let lv=f>.8?3:lum>1?0:lum>.6?1:lum>.35?2:3;if(glow)lv=Math.min(lv,f>.6?2:0);
@@ -683,7 +691,7 @@ function render(t){
 
 /* ---------- particles & effects ---------- */
 const SPARK={col:'255,170,60',add:1,a:1,s:1.4},SMOKE={smoke:1};
-const AMB=[{n:26,col:'210,210,220',vx:[-4,4],vy:[-3,3],s:1,a:.35},{n:42,col:'255,140,40',vx:[-8,8],vy:[-30,-10],s:1.5,a:.9,rise:1},{n:24,col:'190,255,120',vx:[-9,9],vy:[-7,7],s:1.6,a:.85,blink:1},{n:20,col:'255,205,120',vx:[-3,3],vy:[12,26],s:1.2,a:.6,fall:1},{n:32,col:'185,135,255',vx:[-6,6],vy:[-6,6],s:1.6,a:.75,blink:1}];
+const AMB=[{n:26,col:'210,210,220',vx:[-4,4],vy:[-3,3],s:1,a:.35},{n:42,col:'255,140,40',vx:[-8,8],vy:[-30,-10],s:1.5,a:.9,rise:1},{n:24,col:'190,255,120',vx:[-9,9],vy:[-7,7],s:1.6,a:.85,blink:1},{n:20,col:'255,205,120',vx:[-3,3],vy:[12,26],s:1.2,a:.6,fall:1},{n:32,col:'185,135,255',vx:[-6,6],vy:[-6,6],s:1.6,a:.75,blink:1},{n:34,col:'255,240,190',vx:[-5,5],vy:[-9,-2],s:1.6,a:.8,blink:1}];
 const rnd=a=>a[0]+Math.random()*(a[1]-a[0]);
 const hexS=h=>rgb(h).join(',');
 function ambP(d,any){return{x:Math.random()*RW,y:any||!(d.rise||d.fall)?Math.random()*RH:d.rise?RH+4:-4,vx:rnd(d.vx),vy:rnd(d.vy),life:3+Math.random()*5,age:any?Math.random()*3:0,def:d,amb:1}}
@@ -861,8 +869,8 @@ function drawMap(c,sc,full){
  const walker=H&&H.spec==='walker',hunter=H&&H.spec==='hunter';
  for(let i=0;i<MW*MW;i++){if(!seen[i])continue;const cx=(i%MW)*sc,cy=((i/MW)|0)*sc;x.fillStyle=g[i]===2?'#b07a3a':g[i]===3&&H&&H.spec==='hunter'?'#9a8660':g[i]?'#4a4f5c':'#1d2027';x.fillRect(cx,cy,sc,sc)}
  for(const o of RUN.objs){const i=o.x+o.y*MW;const show=seen[i]||(walker&&(o.t==='exit'||o.t==='stairs'))||(hunter&&(o.t==='chest'||o.t==='trap'));if(!show)continue;
-  if(o.u&&(o.t==='chest'||o.t==='trap'||o.t==='fountain'||o.t==='shrine'))continue;if(o.t==='trap'&&!hunter)continue;
-  x.fillStyle={exit:P.acc,stairs:'#e8e2d0',chest:'#e7b955',fountain:'#5fa8ff',trap:'#ff5a4a',shrine:'#c79bff',merchant:'#ff9f6b'}[o.t];
+  if(o.u&&(o.t==='chest'||o.t==='trap'||o.t==='fountain'||o.t==='shrine'||o.t==='event'))continue;if(o.t==='trap'&&!hunter)continue;
+  x.fillStyle={exit:P.acc,stairs:'#e8e2d0',chest:'#e7b955',fountain:'#5fa8ff',trap:'#ff5a4a',shrine:'#c79bff',merchant:'#ff9f6b',event:'#ffe28a'}[o.t];
   const p=full?1:0;x.fillRect(o.x*sc+p,o.y*sc+p,sc-2*p,sc-2*p)}
  if(full||uq('light'))for(const m of RUN.mobs){if(!seen[m.x+m.y*MW]||Math.abs(m.x-RUN.px)+Math.abs(m.y-RUN.py)>5)continue;x.fillStyle=m.boss?'#ff3030':'#c0504a';x.beginPath();x.arc(m.x*sc+sc/2,m.y*sc+sc/2,sc/3,0,7);x.fill()}
  const cx=RUN.px*sc+sc/2,cy=RUN.py*sc+sc/2,a=dirA(RUN.dir);x.fillStyle='#4fc0a0';x.beginPath();
@@ -896,7 +904,7 @@ function ctrl(){
   ${abs.map(k=>`<button data-a="ab" data-v="${k}" ${H.en<abCost(k)?'disabled':''}>${AB[k].n}<small>${abCost(k)} energy</small></button>`).join('')}
   <button data-a="defend" class="${C.wind?'aim':''}">Defend<small>Halve damage, +2 energy</small></button><button data-a="items" ${cnt?'':'disabled'}>Items<small>${cnt} usable</small></button>
   <button data-a="flee">Flee<small>${fleeChance()}% chance</small></button></div>`;return}
- const o=objHere(),cx=o&&o.t==='exit'?'Extract':o&&o.t==='stairs'?'Descend':o&&o.t==='shrine'&&!o.u?'Pray':o&&o.t==='merchant'?'Trade':RUN.g[faceIdx()]===3?'Break':RUN.g[faceIdx()]===2?'Unlock':'Wait';
+ const o=objHere(),cx=o&&o.t==='exit'?'Extract':o&&o.t==='stairs'?'Descend':o&&o.t==='shrine'&&!o.u?'Pray':o&&o.t==='merchant'?'Trade':o&&o.t==='event'&&!o.u?'Inspect':RUN.g[faceIdx()]===3?'Break':RUN.g[faceIdx()]===2?'Unlock':'Wait';
  const rl=rangedLabel(),tg=rl&&rl!=='Reload'&&rangedTarget();
  c.innerHTML=`<div class="tools"><button data-a="map">Map</button><button data-a="bag">Pack</button><button data-a="sheet">Hero</button><button data-a="ranged" class="${tg?'aim':''}" ${rl?'':'disabled'}>${rl||'Shoot'}</button><button data-a="ctx" class="${cx!=='Wait'?'ctx':''}">${cx}</button></div>
  <div class="pad"><button data-a="tl" aria-label="Turn left">↶</button><button data-a="fwd" aria-label="Forward">↑</button><button data-a="tr" aria-label="Turn right">↷</button>
@@ -942,10 +950,11 @@ function processTile(){const o=objHere();if(!o)return;const d=D(H);
  else if(o.t==='exit')promptExit();
  else if(o.t==='stairs')promptStairs()
  else if(o.t==='shrine'&&!o.u)promptShrine();
- else if(o.t==='merchant')promptMerchant()}
+ else if(o.t==='merchant')promptMerchant()
+ else if(o.t==='event'&&!o.u)promptEvent(o)}
 function promptExit(){modal({render:()=>`<h2>The Return Rune</h2><p>The rune hums with the guild's lantern-light. Step in and you return home with everything you carry: <b class="gold">${RUN.gold} gold</b>${RUN.shards?`, <b>${RUN.shards} aether shards</b>`:''}${RUN.sigil>=0?', <b class="r3">the plane sigil</b>':''} and ${H.bag.length} pack items.</p><div class="foot"><button data-a="close">Keep exploring</button><button class="pri" data-a="extract">Extract</button></div>`})}
 function promptShrine(){modal({render:()=>`<h2>A Forgotten Shrine</h2><p>An altar to some half-remembered power of ${PLANES[RUN.pi].n}. Its glyph pulses as you approach. The gods of the planes are generous, mostly.</p><div class="foot"><button data-a="close">Leave it</button><button class="pri" data-a="pray">Pray</button></div>`})}
-function pray(){const o=objHere();if(!o||o.t!=='shrine'||o.u)return;o.u=1;const d=D(H),x=Math.random();let msg;
+function pray(){const o=objHere();if(!o||o.t!=='shrine'||o.u)return;o.u=1;S.st.prayers=(S.st.prayers||0)+1;const d=D(H),x=Math.random();let msg;
  if(x<.4){const k=pick(['str','dex','int','vit']);H.bless={k,v:3};msg=`<b style="color:#c8a8ff">Blessed!</b> +3 ${({str:'Strength',dex:'Dexterity',int:'Intellect',vit:'Vitality'})[k]} for the rest of this expedition.`;snd('level')}
  else if(x<.65){H.hp=D(H).maxHP;H.en=D(H).maxEN;H.fx={};msg='Warm light fills you. <b>Fully restored.</b>';snd('drink')}
  else if(x<.85){const g=R(10,30)*RUN.dl;RUN.gold+=g;msg=`Coins rain from the altar: <b class="gold">+${g} gold</b>.`;snd('coin')}
@@ -957,7 +966,7 @@ function promptStairs(){const boss=RUN.mobs.find(m=>m.boss);modal({render:()=>`<
 /* ---------- loot ---------- */
 let LOOT=[];
 function openChest(o){const hunter=H.spec==='hunter',dl=RUN.dl,rich=(o&&o.rich)||0;
- const g=Math.round(R(5,14)*dl*(hunter?1.4:1)*(uq('gold')?1.5:1)*(1+rich*.6));RUN.gold+=g;LOOT=[];if(o&&o.key)LOOT.push(keyItem());if(Math.random()<.02+dl*.003+rich*.05)LOOT.push(mkUnique(dl));
+ const g=Math.round(R(5,14)*dl*(hunter?1.4:1)*(uq('gold')?1.5:1)*(1+rich*.6));RUN.gold+=g;LOOT=[];if(rich===1)S.st.caches=(S.st.caches||0)+1;if(o&&o.key)LOOT.push(keyItem());if(Math.random()<.02+dl*.003+rich*.05)LOOT.push(mkUnique(dl));
  const n=1+rich+(Math.random()<.45?1:0)+(hunter&&Math.random()<.5?1:0);for(let i=0;i<n;i++)LOOT.push(mkItem(dl+rich,null,(hunter?.05:0)+rich*.1));
  if(Math.random()<.35)LOOT.push(Math.random()<.2?cons('knives',5):cons(Math.random()<.6?'potion':Math.random()<.5?'tonic':'bomb'));
  if(Math.random()<.3)LOOT.push(mat(RUN.pi,R(1,2)));
@@ -1067,7 +1076,8 @@ function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;musSync();recordKill(m);
  if(m.key){LOOT.push(keyItem());log('It carried a heavy iron <b>vault key</b>.')}
  if(Math.random()<(m.boss?1:m.elite?.8:.3))LOOT.push(mat(RUN.pi,m.boss?5:m.elite?R(2,3):1));
  const ch=m.boss?1:m.elite?.6:.2;if(Math.random()<ch)LOOT.push(mkItem(dl+(m.elite?1:0)+(m.boss?2:0),null,m.boss?.25:m.elite?.1:0));
- if(m.boss){LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
+ if(m.rich){LOOT.push(mkItem(dl+1,null,.15),mkItem(dl+1,null,.15))}
+ if(m.boss){S.st.bk=S.st.bk||{};S.st.bk[RUN.pi]=1;LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
  else if(Math.random()<.06){RUN.shards++;log('An aether shard glints among the remains.')}
  gainXP(m.xp);ctCheck();
  if(LOOT.length)showLoot(m.boss?'The Master\'s Hoard':'Spoils');
@@ -1100,7 +1110,7 @@ function ctCheck(){const c=S.contract;if(!c||!RUN||RUN.ctDone)return;if(ctProg()
 function ctLine(){const c=S.contract;if(!c)return'';const here=RUN&&RUN.pi===c.pi,p=here?Math.min(ctProg(),c.n):0;return`<p class="small"><b>Contract:</b> ${ctText(c)} <span class="tag">${RUN?(here?p+'/'+c.n:'other plane'):'active'}</span></p>`}
 
 /* ---------- run end ---------- */
-function extract(){H.bag=H.bag.filter(i=>i.k!=='key');let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
+function extract(){H.bag=H.bag.filter(i=>i.k!=='key');let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;S.st.contracts=(S.st.contracts||0)+1;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
  if(!S.contract)S.offers=null;
  const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);
  let sig='';if(RUN.sigil>=0){const before=S.planes;S.planes=Math.max(S.planes,Math.min(5,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>'}
@@ -1112,11 +1122,11 @@ function extract(){H.bag=H.bag.filter(i=>i.k!=='key');let ct='';const c=S.contra
  if(fin)modal({render:()=>`<h2>Lanternfall</h2><div class="prose"><p>The Hungering Dark comes apart like smoke in a wind. Where it was, a woman kneels in the light of an old brass lantern: Aldis Venn, thirty years older and no less stubborn.</p><p>You carry her home. Warden Ilse weeps for the first time anyone can remember. The First Lantern is hung above the gate, and every lantern in Vessmoor burns a little brighter.</p><p>The story is told. The Deep is not done with you.</p></div><div class="foot"><button class="pri" data-a="close">The end, for now</button></div>`})}
 function die(cause){if(!H)return;if(RUN&&uq('phoenix')&&!RUN.phx){RUN.phx=1;const d=D(H);H.hp=Math.round(d.maxHP*.3);H.fx={};boost([1,.6,.2],700);snd('portal');log('<b class="r4">The Phoenix Feather flares! You rise from the brink.</b>');refreshDun();save();return false}const P=PLANES[RUN.pi];C=null;S.st.deaths++;snd('kill');const lostCt=S.contract;S.contract=null;S.offers=null;
  const saved=(H.pouch||[]).slice();saved.forEach(it=>S.vault.push(it));bankLore(S.vault);
- S.fallen.unshift({n:H.name,lv:H.lv,c:className(H),w:`${P.n}, depth ${RUN.fl}`,by:cause});S.fallen=S.fallen.slice(0,12);
+ S.fallen.unshift({n:fullName(H),lv:H.lv,c:className(H),w:`${P.n}, depth ${RUN.fl}`,by:cause});S.fallen=S.fallen.slice(0,12);
  const lost=H.bag.length+Object.values(H.eq).filter(Boolean).length,gold=RUN.gold,name=H.name;
  S.hero=H=null;S.run=RUN=null;S.recruits=null;S.stock=null;save();closeAll();$('#ctrl').innerHTML='';
  setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
-function descend(){const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log};
+function descend(){S.st.maxfl=Math.max(S.st.maxfl||0,RUN.fl+1);const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log};
  S.run=RUN=Object.assign(genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
 
 /* ---------- story ---------- */
@@ -1135,8 +1145,9 @@ const PINTRO=['The stairs under the guildhall go down further than the maps say.
  'Heat hits you like a wall. The Ember Reach is a cathedral of slag, and the imps that tend it whisper one name over and over: Aldis.',
  'The Thornwild changes when you blink. Paths fold into briars; lanterns hang from branches that were not there a moment ago. The fey are watching, and they keep score.',
  'Gears the size of houses turn in the dark. The Clockwork Bastion counts everything: steps, heartbeats, intruders. You have been counted.',
- 'There is no floor here, only the idea of one. Stars drift past like ash. Far away something vast is breathing, and a single lantern flickers in its throat.'];
-const BOSSLINE=['"Another candle for my choir. Kneel, child. The dead pray better than you."','"The lantern-woman came this way. She burned so brightly. You will burn too."','"You trespass on a story that is not yours. I will write you out of it."','"INTRUDER COUNTED. INTRUDER WILL BE SUBTRACTED."','"…Venn\'s heir. She has held me thirty years. Let me show you what holding costs."'];
+ 'There is no floor here, only the idea of one. Stars drift past like ash. Far away something vast is breathing, and a single lantern flickers in its throat.',
+ 'Beyond the last gate the sky is broken glass. Islands of marble hang in endless twilight, and somewhere among them a lantern walks on its own, wearing a face you have only ever seen in a portrait.'];
+const BOSSLINE=['"Another candle for my choir. Kneel, child. The dead pray better than you."','"The lantern-woman came this way. She burned so brightly. You will burn too."','"You trespass on a story that is not yours. I will write you out of it."','"INTRUDER COUNTED. INTRUDER WILL BE SUBTRACTED."','"…Venn\'s heir. She has held me thirty years. Let me show you what holding costs."','"Little lantern-bearer. I held the dark so long it learned my shape. Shall I hold you too?"'];
 const PAGES={
  p00:['First night','The gates are failing. Ilse thinks it is age. It is not age. Something is pulling the threads from the far side, and I mean to find the hand.'],
  p01:['On the Abbot','The old Abbot of Vessmoor asked to be buried with his choir. I did not understand then what he meant to sing.'],
@@ -1157,17 +1168,18 @@ const PAGES={
  p40:['Voices',"It speaks in my mother's voice. It speaks in Ilse's. It has never once spoken in mine."],
  p41:['Time','Thirty years? Thirty minutes? There is no time at the bottom of the dark, only the light I am holding.'],
  p42:['To whoever comes','If you are reading this, you came for me. Do not. Come for the lantern. It needs a fresh hand.'],
- b4:['Lanternfall','She is free. The First Lantern is warm in your hands, and for the first time in thirty years the dark is only dark.']};
+ b4:['Lanternfall','She is free. The First Lantern is warm in your hands, and for the first time in thirty years the dark is only dark.'],
+ b5:['The Echo','It wore her face, but its light was cold. When it broke, it whispered "thank you" in a voice that was finally, truly her own.']};
 const chapter=()=>S.won?5:Math.min(4,S.planes-1);
 function loreItem(key){return{id:nid(),k:'lore',key,n:'Journal: '+PAGES[key][0],v:4}}
-function nextLore(pi){const have=new Set([...(S.lore||[]),...H.bag.filter(i=>i.k==='lore').map(i=>i.key),...LOOT.filter(i=>i.k==='lore').map(i=>i.key)]);const opts=[0,1,2].map(n=>'p'+pi+n).filter(k=>!have.has(k));return opts.length?pick(opts):null}
+function nextLore(pi){const have=new Set([...(S.lore||[]),...H.bag.filter(i=>i.k==='lore').map(i=>i.key),...LOOT.filter(i=>i.k==='lore').map(i=>i.key)]);const opts=[0,1,2].map(n=>'p'+pi+n).filter(k=>PAGES[k]&&!have.has(k));return opts.length?pick(opts):null}
 function bankLore(list){const got=[];for(let i=list.length-1;i>=0;i--)if(list[i].k==='lore'){const k=list[i].key;list.splice(i,1);if(!S.lore.includes(k)){S.lore.push(k);got.push(k)}}return got}
 function storyCard(){const c=CHAPTERS[chapter()],n=(S.lore||[]).length;
- return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of 6</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/20 pages</button><button data-a="best" style="margin-top:8px">Bestiary · ${bestCount()}/40 foes</button></div>`}
+ return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of 6</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/20 pages</button><button data-a="best" style="margin-top:8px">Bestiary · ${bestCount()}/${BEST_TOTAL} foes</button><button data-a="deeds" style="margin-top:8px">Deeds &amp; titles · ${(S.ach||[]).length}/${ACH.length}</button></div>`}
 function chronHTML(){const n=(S.lore||[]).length;let h=`<h2>The Chronicle</h2><div class="prose">${PROLOGUE}</div>`;
  for(let i=0;i<=chapter();i++){const c=CHAPTERS[i];h+=`<h3 style="margin-top:14px">${c.t}</h3><p class="quote small">“${c.w}”</p>`}
  h+=`<h3 style="margin-top:16px">Journal of Aldis Venn · ${n}/20</h3><p class="small mute">Pages are found in chests and on plane masters. Carry them home: a page only counts once you extract with it.</p>`;
- PLANES.forEach((p,pi)=>{h+=`<p class="small" style="color:${p.acc};margin-top:10px"><b>${p.n}</b></p>`;for(const k of['p'+pi+'0','p'+pi+'1','p'+pi+'2','b'+pi]){const has=(S.lore||[]).includes(k);h+=has?`<div class="page"><b>${PAGES[k][0]}</b><br>${PAGES[k][1]}</div>`:`<div class="page lost">${k[0]==='b'?"Carried by the plane's master":'A lost page'}…</div>`}});
+ PLANES.forEach((p,pi)=>{h+=`<p class="small" style="color:${p.acc};margin-top:10px"><b>${p.n}</b></p>`;if(pi===5&&!S.won)return;for(const k of(pi<5?['p'+pi+'0','p'+pi+'1','p'+pi+'2','b'+pi]:['b'+pi])){const has=(S.lore||[]).includes(k);h+=has?`<div class="page"><b>${PAGES[k][0]}</b><br>${PAGES[k][1]}</div>`:`<div class="page lost">${k[0]==='b'?"Carried by the plane's master":'A lost page'}…</div>`}});
  return h+`<div class="foot"><button class="pri" data-a="close">Close the book</button></div>`}
 function prologueHTML(){return`<h2>The Lantern Guild</h2><div class="prose">${PROLOGUE}</div><div class="foot"><button data-a="help2">How to play</button><button class="pri" data-a="close">Take up the lantern</button></div>`}
 /* ---------- item icons ---------- */
@@ -1281,6 +1293,7 @@ function gearIcon(x,it){x.save();x.translate(32,32);
   if(m===0){x.fillStyle='#bdb6a4';x.beginPath();x.moveTo(-18,16);x.quadraticCurveTo(0,-14,18,16);x.fill();x.fillStyle='#e4dcc6';x.beginPath();x.arc(-4,4,3,0,7);x.arc(6,8,2.5,0,7);x.fill()}
   else if(m===1){for(const[a,o]of[[-.4,-8],[.1,0],[.5,8]]){x.save();x.translate(o,4);x.rotate(a);const g=x.createLinearGradient(0,-16,0,12);g.addColorStop(0,'#ffcf6a');g.addColorStop(1,'#a0300c');x.fillStyle=g;x.beginPath();x.moveTo(0,-16);x.quadraticCurveTo(11,0,0,12);x.quadraticCurveTo(-11,0,0,-16);x.fill();x.restore()}}
   else if(m===2){x.fillStyle='#7a4e2a';x.beginPath();x.roundRect(-18,-10,36,20,6);x.fill();x.fillStyle='#c09060';x.beginPath();x.ellipse(-18,0,5,10,0,0,7);x.fill();x.strokeStyle='#7a4e2a';x.lineWidth=1;x.beginPath();x.ellipse(-18,0,2.5,5,0,0,7);x.stroke();x.fillStyle='#4c8a3c';x.beginPath();x.ellipse(6,-12,6,3,-.5,0,7);x.fill()}
+  else if(m===5){x.save();x.globalCompositeOperation='lighter';glowC(x,0,0,24,'rgba(255,233,168,.5)');x.restore();x.fillStyle='#fff4d0';x.beginPath();x.moveTo(0,-20);x.lineTo(9,-2);x.lineTo(2,18);x.lineTo(-8,4);x.closePath();x.fill();x.strokeStyle='#c9a24a';x.lineWidth=1;x.stroke()}
   else if(m===3){gear(x,-4,0,14);x.save();x.translate(9,-9);gear(x,0,0,8);x.restore()}
   else{x.fillStyle='rgba(220,230,240,.35)';x.beginPath();x.arc(0,6,13,0,7);x.fill();x.fillRect(-4,-16,8,10);const g=x.createLinearGradient(0,0,0,18);g.addColorStop(0,'#c79bff');g.addColorStop(1,'#3a1a78');x.fillStyle=g;x.beginPath();x.arc(0,6,11,.2,Math.PI-.2);x.fill()}}
  x.restore()}
@@ -1311,14 +1324,14 @@ function drawPortrait(cv,h){const x=cv.getContext('2d'),W=cv.width,Hh=cv.height;
  x.restore()}
 function paintDolls(){document.querySelectorAll('canvas.doll').forEach(c=>{try{drawPortrait(c,H)}catch(e){}})}
 /* ---------- forge & materials ---------- */
-const MATS=['Grave Dust','Ember Scale','Heartwood','Brass Cog','Void Ichor'];
+const MATS=['Grave Dust','Ember Scale','Heartwood','Brass Cog','Void Ichor','Starglass'];
 function mat(pi,q){return{id:nid(),k:'mat',m:pi,n:MATS[pi],q:q||1,v:3+pi*2}}
 function matCount(pi){let n=0;for(const L of[H?H.bag:[],S.vault])for(const i of L)if(i.k==='mat'&&i.m===pi)n+=i.q;return n}
 function takeMats(pi,n){for(const L of[S.vault,H?H.bag:[]])for(let i=L.length-1;i>=0&&n>0;i--){const it=L[i];if(it.k==='mat'&&it.m===pi){const t=Math.min(n,it.q);it.q-=t;n-=t;if(it.q<=0)L.splice(i,1)}}}
-const gearTier=it=>clamp(Math.floor(((it.il||1)-1)/3),0,4);
+const gearTier=it=>clamp(Math.floor(((it.il||1)-1)/3),0,5);
 const maxUp=()=>[0,2,4,5][S.b.forge||0];
 function upCost(it){const u=it.up||0;return{g:Math.round(30*(u+1)*(1+(it.il||1)*.15)),m:2+u,pi:gearTier(it),sh:u>=2?u-1:0}}
-function doUpgrade(it){it.up=(it.up||0)+1;if(it.d)it.d=it.d.map(x=>Math.max(x+1,Math.round(x*1.1)));if(it.sp)it.sp+=1;if(it.ar!=null)it.ar+=1;if(it.blk)it.blk+=1;const ks=Object.keys(it.b||{});if(it.k==='t'&&ks.length)it.b[ks[0]]+=1;it.v=Math.round(it.v*1.15)}
+function doUpgrade(it){it.up=(it.up||0)+1;if(it.up>=5)S.st.up5=1;if(it.d)it.d=it.d.map(x=>Math.max(x+1,Math.round(x*1.1)));if(it.sp)it.sp+=1;if(it.ar!=null)it.ar+=1;if(it.blk)it.blk+=1;const ks=Object.keys(it.b||{});if(it.k==='t'&&ks.length)it.b[ks[0]]+=1;it.v=Math.round(it.v*1.15)}
 const canReforge=it=>it.r>=1&&it.r<4&&!it.set;
 let FSAL=null;
 function reCost(it){return{g:Math.round(25+(it.il||1)*8),sh:1}}
@@ -1360,7 +1373,7 @@ function breakWall(){const f=faceIdx();if(RUN.g[f]!==3)return;RUN.g[f]=0;snd('cr
  log('<b>The cracked wall gives way</b>, revealing a hidden alcove!');buildLight();endRanged()}
 function unlockDoor(){const f=faceIdx();if(RUN.g[f]!==2)return;const k=H.bag.findIndex(i=>i.k==='key');
  if(k<0){log('A locked vault door, banded with iron. Dread foes sometimes carry the key.');snd('bump');return}
- H.bag.splice(k,1);RUN.g[f]=0;snd('unlock');boost([1,.8,.4],400);log('<b>The key turns with a heavy clunk.</b> The vault lies open.');buildLight();endRanged()}
+ H.bag.splice(k,1);RUN.g[f]=0;S.st.vaults=(S.st.vaults||0)+1;snd('unlock');boost([1,.8,.4],400);log('<b>The key turns with a heavy clunk.</b> The vault lies open.');buildLight();endRanged()}
 /* textures for doors, cracked walls and pillars */
 function doorT(P,B){const T=B.slice(),wood=[110,72,40];
  for(let y=4;y<TS;y++)for(let x=6;x<58;x++){const pl=((x-6)/9)|0,lx=(x-6)%9;let m=(.75+hsh(pl,3)*.3)*nz()*(lx===0?.55:lx===8?.8:1);if((x*7+y*3+pl*11)%17===0)m*=.8;sp(T,x,y,wood,m)}
@@ -1412,20 +1425,29 @@ const BEST={
  'Mind Eater':'It tastes your memories while it feeds on your blood.',
  'Gazer':'It watches from afar and strikes with a look.',
  'The Thing That Waits':'It has waited a very long time. It can wait for its wounds to heal too.',
- 'The Hungering Dark':'The thing every gate was built to keep shut. It speaks in borrowed voices.'};
+ 'The Hungering Dark':'The thing every gate was built to keep shut. It speaks in borrowed voices.',
+ 'Fallen Cherub':'A guardian of some forgotten heaven. It weeps light and steals yours.',
+ 'Storm Roc':'Rides the rift-winds between islands. When it folds its wings, brace.',
+ 'Hollow Champion':'Empty armour that still remembers how to win. Wound it and it remembers harder.',
+ 'Rift Squall':'A living storm that hurls shards of sky from the edge of the light.',
+ 'Night Regent':'An old noble of the dark, polite to the last, and always thirsty.',
+ 'Falling Star':'It has been falling for a thousand years. It is very, very hot.',
+ 'Candle Wraith':'A lost wick that keeps relighting itself. Snuff it fast.',
+ 'The Echo of Aldis':'What the Dark kept of Aldis Venn after thirty years: her face, her light, none of her kindness.'};
 const SPT={poison:'poisonous',burn:'sets you alight',heavy:'heavy, telegraphed blows',leech:'drains your life',drain:'saps your energy',ranged:'strikes from range',regen:'regenerates',enrage:'enrages when wounded',shield:'wards off the first blow'};
 const bKey=m=>m.bn||m.n.replace(/^Dread /,'');
 function seeFoe(m){S.best=S.best||{};const k=bKey(m);if(!S.best[k])S.best[k]={k:0,pi:RUN?RUN.pi:0}}
 function recordKill(m){seeFoe(m);const e=S.best[bKey(m)];e.k++;if(e.k===10)log(`<b style="color:#f0d79a">Hunter's insight:</b> you now deal 10% more damage to every ${esc(bKey(m))}.`)}
 const mastery=m=>{const e=S.best&&S.best[bKey(m)];return e&&e.k>=10?1.1:1};
-function bestCount(){return Object.keys(S.best||{}).length}
-function bestHTML(){let h=`<h2>Bestiary</h2><p class="small mute">Every foe you have faced. Slay ten of a kind to learn its weak points: +10% damage against it forever. ${bestCount()}/40 recorded.</p>`;
- PLANES.forEach((p,pi)=>{h+=`<h3 style="margin-top:14px;-webkit-text-fill-color:${p.acc};color:${p.acc}">${p.n}</h3>`;
+function bestCount(){return Object.keys(S.best||{}).filter(k=>BEST[k]).length}
+const BEST_TOTAL=PLANES.reduce((a,p)=>a+p.mobs.length+1,0);
+function bestHTML(){let h=`<h2>Bestiary</h2><p class="small mute">Every foe you have faced. Slay ten of a kind to learn its weak points: +10% damage against it forever. ${bestCount()}/${BEST_TOTAL} recorded.</p>`;
+ PLANES.forEach((p,pi)=>{if(pi===5&&!S.won)return;h+=`<h3 style="margin-top:14px;-webkit-text-fill-color:${p.acc};color:${p.acc}">${p.n}</h3>`;
   for(const d of[...p.mobs,p.boss]){const e=(S.best||{})[d[0]],boss=d===p.boss;
    if(!e){h+=`<div class="item"><div class="ic" style="display:grid;place-items:center;font-size:22px;color:#4a3f2e">?</div><div class="tx"><div class="nm mute">${boss?'A plane master':'Unknown foe'}</div><div class="ln">Not yet encountered.</div></div></div>`;continue}
    h+=`<div class="item"><div class="ic" style="display:grid;place-items:center;font-size:26px">${d[1]}</div><div class="tx"><div class="nm ${boss?'r3':''}">${esc(d[0])} ${e.k>=10?'<span class="tag" style="color:#f0d79a">mastered</span>':''}</div><div class="ln">${BEST[d[0]]||''}</div><div class="ln">${d[7]?SPT[d[7]]+' · ':''}${d[8]?'flies · ':''}slain ${e.k}${e.k<10?` · ${10-e.k} more to master`:''}</div></div></div>`}});
  return h+`<div class="foot"><button class="pri" data-a="close">Close</button></div>`}
-const PHASE2=['The Bone Abbot tears open his robes and the dead choir shrieks with him!','Vyrmaxa\'s scales split and pour fire. The Reach itself is burning!','The Antlered King casts off his crown. Something older looks out through his eyes.','The Iron Colossus vents scalding steam. OVERDRIVE ENGAGED.','The Hungering Dark opens a thousand mouths. The light around you gutters.'];
+const PHASE2=['The Bone Abbot tears open his robes and the dead choir shrieks with him!','Vyrmaxa\'s scales split and pour fire. The Reach itself is burning!','The Antlered King casts off his crown. Something older looks out through his eyes.','The Iron Colossus vents scalding steam. OVERDRIVE ENGAGED.','The Hungering Dark opens a thousand mouths. The light around you gutters.','The Echo flickers between Aldis and the Dark. Both of them are furious.'];
 function drawPolearm(c,w){const tr=tierOf(w),L=150+tr*8;
  c.fillStyle=woodG(c,-3,3);c.fillRect(-3,-L,6,L+72);c.fillStyle='#2b1a0e';for(const y0 of[-2,38])for(let y=y0;y<y0+12;y+=3)c.fillRect(-3.2,y,6.4,1.4);
  c.fillStyle='#6b7078';c.fillRect(-3.8,-L,7.6,10);c.fillStyle='#4a4f57';c.fillRect(-3.5,66,7,6);
@@ -1439,6 +1461,82 @@ function drawPolearm(c,w){const tr=tierOf(w),L=150+tr*8;
   if(tr===3){c.strokeStyle='#3a3430';c.lineWidth=1;c.beginPath();c.moveTo(6,-L+2);c.lineTo(10,-L+10);c.stroke();c.save();c.globalCompositeOperation='lighter';glowC(c,10,-L+16,16,'rgba(127,240,255,.55)');c.restore();c.fillStyle='#2a2e3a';c.fillRect(6,-L+10,8,2);c.fillRect(6,-L+20,8,2);c.fillStyle='#bff8ff';c.fillRect(7,-L+12,6,8)}}
  VM.tip=pt(c,0,-L-30)}
 
+/* ---------- dungeon encounters ---------- */
+const RIDDLES=[['What can fill a room, yet takes up no space?',['Light','Smoke','Silence'],0],['The more of me you take, the more you leave behind. What am I?',['Gold','Footsteps','Breath'],1],['I have a mouth but never eat, a bed but never sleep. What am I?',['A river','A grave','A beggar'],0],['What burns brightest when it is given away?',['A candle','A secret','A lantern\'s light'],2]];
+const EVENTS={
+ trapped:{t:'A Trapped Scout',d:'A guild scout lies pinned under fallen masonry, half-conscious. "Please… the rocks… I have a draught\'s worth of thanks in me, I swear it."',ch:()=>[['Free them (uses a Healing Draught)','free',!H.bag.some(i=>i.k==='cons'&&i.c==='potion')],['Search their pack instead','rob'],['Leave them','leave']]},
+ mimic:{t:'A Suspicious Chest',d:'A chest sits alone in the gloom, its lid slightly ajar. You could swear it is breathing.',ch:()=>[['Open it','open'],['Stab it first','stab'],['Leave it alone','leave']]},
+ altar:{t:'A Blood Altar',d:'Runes older than the guild promise strength to anyone who bleeds for it. The stone is warm.',ch:()=>[['Offer blood (lose 25% of max HP for a permanent +1 to a stat)','bleed'],[`Offer gold (${15*RUN.dl}g for +3 to a stat this expedition)`,'gold',RUN.gold<15*RUN.dl],['Walk away','leave']]},
+ cache:{t:'An Old Guild Cache',d:"A crate stamped with the Lantern Guild's seal: a supply drop from an expedition thirty years gone. Somebody meant to come back for it.",ch:()=>[['Open it','open']]},
+ imp:{t:'A Gambling Imp',d:'"Double or nothing, mortal? I always pay my debts. Mostly. Usually. Sometimes."',ch:()=>[[`Bet half your gold (${Math.floor(RUN.gold/2)}g)`,'bet',RUN.gold<10],['Decline politely','leave']]},
+ pool:{t:'A Scrying Pool',d:'Perfectly still water that reflects rooms you have not yet seen.',ch:()=>[['Gaze into it','gaze'],['Drink from it','drink'],['Leave it be','leave']]},
+ ghost:{t:'A Riddling Ghost',d:null,ch:null}};
+let EV=null;
+function promptEvent(o){const e=EVENTS[o.ek];EV={o,ek:o.ek};let d=e.d,ch=e.ch&&e.ch();
+ if(o.ek==='ghost'){const r=RIDDLES[o.rid??(o.rid=R(0,RIDDLES.length-1))];d=`A pale figure drifts out of the wall. "I have forgotten my name. Answer me true and I will give you what I remember." <br><br><b>“${r[0]}”</b>`;ch=r[1].map((a,i)=>[a,'r'+i]).concat([['Back away','leave']])}
+ modal({render:()=>`<h2>${o.ek==='ghost'?'A Riddling Ghost':e.t}</h2><p class="quote">${d}</p>${ch.map(([l,v,dis])=>`<button class="choice" data-a="evc" data-v="${v}" ${dis?'disabled':''}>${l}</button>`).join('')}`})}
+function spawnAdjacent(def,boost){const DXs=[RUN.dir,0,1,2,3];for(const k of DXs){const x=RUN.px+DX[k],y=RUN.py+DY[k];if(RUN.g[x+y*MW]===0&&!mobAt(x,y)){const dl=RUN.dl,f=1+.32*(dl-1),m={bn:def[0],n:def[0],e:def[1],hp:Math.round(def[2]*f*boost),mx:Math.round(def[2]*f*boost),atk:Math.round(def[3]*(1+.2*(dl-1))*10)/10,def:def[4],eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))),sp:def[7]||0,fly:0,boss:0,elite:1,x,y,stun:0,burn:null,sh:0,rich:1};RUN.mobs.push(m);return m}}return null}
+const MIMIC=['Hungry Chest','🧰',34,8,3,0,24,'heavy'];
+function evResult(title,html){closeAll();modal({render:()=>`<h2>${title}</h2><p>${html}</p><div class="foot"><button class="pri" data-a="close">Continue</button></div>`})}
+function evChoose(v){if(!EV)return;const{o,ek}=EV,d=D(H),dl=RUN.dl;if(v==='leave'){closeAll();log('You leave it be.');return}
+ o.u=1;S.st.events=(S.st.events||0)+1;let t=EVENTS[ek].t,msg='';
+ if(ek==='trapped'){if(v==='free'){const p=H.bag.find(i=>i.k==='cons'&&i.c==='potion');p.q--;if(p.q<=0)H.bag.splice(H.bag.indexOf(p),1);RUN.seen=RUN.seen.map((s,i)=>RUN.g[i]!==1||s?1:s);const it=mkItem(dl+1,null,.15);LOOT=[it];msg=`You heave the stones aside and pour your draught down her throat. She sketches the whole depth on your map, presses something into your hand, and limps for the stairs. "The guild remembers."`;snd('level');evResult(t,msg);showLoot('A Scout\'s Thanks');return}
+  const g=R(10,22)*dl;RUN.gold+=g;msg=`You rifle through the pack while the scout watches. <b class="gold">+${g} gold</b>. Nobody will ever know. Except you.`;snd('coin')}
+ else if(ek==='mimic'){const real=Math.random()<.5;
+  if(!real){LOOT=[mkItem(dl,null,.15),mkItem(dl,null,.15)];if(Math.random()<.4)LOOT.push(cons('potion'));msg=v==='stab'?'Your blade punches through the lid. Just a chest after all, and the loot survived.':'Just a chest after all. A rather good one.';snd('chest');evResult(t,msg);showLoot('Chest');return}
+  const m=spawnAdjacent(MIMIC,v==='stab'?.7:1);closeAll();if(!m){log('The chest snaps at you and scuttles off into the dark.');return}
+  log(v==='stab'?'<b>The chest shrieks!</b> Your blade bites deep before it lunges.':'<b>The lid opens into a mouth full of teeth!</b>');snd('roar');startCombat(m);return}
+ else if(ek==='altar'){const k=pick(['str','dex','int','vit']),nm={str:'Strength',dex:'Dexterity',int:'Intellect',vit:'Vitality'}[k];
+  if(v==='bleed'){const dm=Math.round(d.maxHP*.25);H.hp=Math.max(1,H.hp-dm);H.s[k]++;flash();snd('hurt');msg=`The altar drinks deep (−${dm} HP). Strength flows back the other way: <b>permanent +1 ${nm}</b>.`}
+  else{RUN.gold-=15*dl;H.bless={k,v:3};snd('level');msg=`The coins melt into the stone. <b>+3 ${nm}</b> for the rest of this expedition.`}}
+ else if(ek==='cache'){LOOT=[cons('potion',2),cons('tonic'),cons('knives',5)];if(Math.random()<.5)LOOT.push(mkItem(dl+1,null,.2));const lk=nextLore(RUN.pi);if(lk&&Math.random()<.5)LOOT.push(loreItem(lk));snd('chest');evResult(t,'The old seals crack. Supplies, still good, packed by hands long gone.');showLoot('Guild Cache');return}
+ else if(ek==='imp'){const b=Math.floor(RUN.gold/2);if(Math.random()<.48){RUN.gold+=b;snd('coin');msg=`The imp scowls, but pays: <b class="gold">+${b} gold</b>. "Beginner's luck. Come back when you're stupider."`}else{RUN.gold-=b;snd('miss');msg=`The coin lands on its edge. The imp cackles and vanishes with <b class="gold">${b} gold</b>.`}}
+ else if(ek==='pool'){if(v==='gaze'){RUN.seen=RUN.seen.map((s,i)=>RUN.g[i]!==1||s?1:s);snd('spell');msg='The water shows you every room on this depth. Your map fills in, including a few walls that sound hollow.'}
+  else{const x=Math.random();if(x<.4){H.hp=d.maxHP;H.en=d.maxEN;snd('drink');msg='Cold and clean. <b>Fully restored.</b>'}else if(x<.7){H.en=d.maxEN;H.xp+=10*dl;snd('level');msg=`Visions flood your mind. <b>+${10*dl} xp</b>.`;gainXP(0)}else{H.fx.poison={t:4,d:2+dl};snd('hurt');msg='The water was not water. <b>You are poisoned.</b>'}}}
+ else if(ek==='ghost'){const r=RIDDLES[o.rid];if(+v.slice(1)===r[2]){const it=Math.random()<.25?mkUnique(dl):mkItem(dl+2,null,.3);LOOT=[it];snd('portal');evResult('The Ghost Remembers','"Yes… yes, that was it." The ghost smiles, says a name you do not catch, and fades. Something solid is left where it stood.');showLoot('The Ghost\'s Gift');return}
+  H.en=0;const dm=Math.round(d.maxHP*.1);H.hp=Math.max(1,H.hp-dm);snd('hurt');flash();msg=`"No… that was not it." The ghost shrieks through you. <b>Energy drained, −${dm} HP.</b>`;t='The Ghost Wails'}
+ refreshDun();save();evResult(t,msg)}
+/* ---------- deeds & titles ---------- */
+const bk=pi=>!!(S.st.bk&&S.st.bk[pi]);
+const ACH=[
+ ['blood','First Blood','Slay your first foe.',1,null,()=>S.st.kills>=1],
+ ['home','Home Alive','Extract from the dungeon.',1,null,()=>S.st.ext>=1],
+ ['ten','Seasoned','Extract ten times.',3,'the Seasoned',()=>S.st.ext>=10],
+ ['mourn','Wall of Names','Lose three heroes.',2,'the Undaunted',()=>S.st.deaths>=3],
+ ['b0',"Abbot's Bane",'Slay the Bone Abbot.',3,"the Abbot's Bane",()=>bk(0)],
+ ['b1','Wyrmslayer','Slay Vyrmaxa, the Ember Wyrm.',3,'Wyrmslayer',()=>bk(1)],
+ ['b2','Kingbreaker','Defeat the Antlered King.',4,'Kingbreaker',()=>bk(2)],
+ ['b3','Gearwrecker','Destroy the Iron Colossus.',4,'Gearwrecker',()=>bk(3)],
+ ['b4','Lightbringer','Defeat the Hungering Dark.',6,'Lightbringer',()=>bk(4)],
+ ['b5','Echo-Breaker','Lay the Echo of Aldis to rest.',8,'of the Last Light',()=>bk(5)],
+ ['deep5','Deep Diver','Reach depth 5 of any plane.',2,null,()=>(S.st.maxfl||0)>=5],
+ ['deep8','Abyss Walker','Reach depth 8 of any plane.',4,'the Abyss-Walker',()=>(S.st.maxfl||0)>=8],
+ ['rich','Hoarder','Hold 2,000 gold in the guild coffers.',2,'the Gilded',()=>S.gold>=2000],
+ ['pages10','Collector','Recover 10 journal pages.',2,null,()=>(S.lore||[]).length>=10],
+ ['pages20','Archivist','Recover 20 journal pages.',5,'the Archivist',()=>(S.lore||[]).length>=20],
+ ['hunt5','Monster Hunter','Master five kinds of foe.',3,'the Hunter',()=>Object.values(S.best||{}).filter(e=>e.k>=10).length>=5],
+ ['scholar','Monster Scholar','Record every foe in the Bestiary.',5,'the Lorewise',()=>bestCount()>=BEST_TOTAL],
+ ['smith','Master Smith','Upgrade an item to +5.',3,null,()=>!!S.st.up5],
+ ['set','Matched Set','Wear a full three-piece armour set.',2,null,()=>!!H&&Object.keys(SETS).some(k=>setN(k)>=3)],
+ ['uniq','Legendary Find','Find a unique item.',2,null,()=>(S.st.uniq||0)>=1],
+ ['vault','Vault Breaker','Open a locked vault.',1,null,()=>(S.st.vaults||0)>=1],
+ ['caches','Secret Keeper','Find ten hidden caches.',3,'the Seeker',()=>(S.st.caches||0)>=10],
+ ['pray','Pious','Pray at ten shrines.',2,'the Devout',()=>(S.st.prayers||0)>=10],
+ ['lv10','Veteran','Raise a hero to level 10.',3,'the Veteran',()=>!!H&&H.lv>=10],
+ ['lv15','Living Legend','Raise a hero to level 15.',5,'the Legend',()=>!!H&&H.lv>=15],
+ ['contracts','Contractor','Complete ten contracts.',3,null,()=>(S.st.contracts||0)>=10],
+ ['events','Curious','Resolve fifteen dungeon encounters.',2,'the Curious',()=>(S.st.events||0)>=15]];
+let achBusy=false;
+function checkAch(){if(!S||achBusy)return;achBusy=true;try{S.ach=S.ach||[];for(const a of ACH){if(S.ach.includes(a[0]))continue;let ok=false;try{ok=a[5]()}catch(e){}if(ok){S.ach.push(a[0]);S.shards+=a[3];toast(`<b>Deed: ${a[1]}</b><br>${a[2]} +${a[3]}◆${a[4]?`<br>Title unlocked: “${a[4]}”`:''}`);try{snd('contract')}catch(e){}}}}finally{achBusy=false}}
+const TQ=[];let toastOn=false;
+function toast(html){TQ.push(html);if(!toastOn)nextToast()}
+function nextToast(){const el=$('#toast');const h=TQ.shift();if(!h){toastOn=false;el.classList.remove('on');return}toastOn=true;el.innerHTML=h;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');setTimeout(nextToast,3600)}
+const titles=()=>ACH.filter(a=>a[4]&&(S.ach||[]).includes(a[0])).map(a=>a[4]);
+const fullName=h=>h.title?(/^(of|the)\b/.test(h.title)?`${h.name}, ${h.title}`.replace(', of',' of'):`${h.name} ${h.title}`):h.name;
+function deedsHTML(){const n=(S.ach||[]).length;return`<h2>Deeds of the Guild</h2><p class="small mute">${n}/${ACH.length} deeds done. Each one pays aether shards, and some grant a title your heroes can wear.</p>`+
+ ACH.map(a=>{const got=(S.ach||[]).includes(a[0]);return`<div class="item" style="opacity:${got?1:.55}"><div class="ic" style="display:grid;place-items:center;font-size:20px;color:${got?'#f0d79a':'#4a3f2e'}">${got?'✦':'◇'}</div><div class="tx"><div class="nm" style="color:${got?'#f0d79a':''}">${a[1]}</div><div class="ln">${a[2]} · ${a[3]}◆${a[4]?` · title “${a[4]}”`:''}</div></div></div>`}).join('')+`<div class="foot"><button class="pri" data-a="close">Close</button></div>`}
+function titleSelect(){const ts=titles();if(!ts.length||!H)return'';return`<select data-ch="title" aria-label="Title"><option value="">No title</option>${ts.map(t=>`<option ${H.title===t?'selected':''}>${esc(t)}</option>`).join('')}</select>`}
+
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
 function modal(m){Q.push(m);if(!modalOpen)nextModal()}
@@ -1451,7 +1549,7 @@ function afterModals(f){if(modalOpen)afterQ.push(f);else f()}
 
 /* ---------- hero sheet (shared) ---------- */
 function sheetHTML(){if(!H)return'';const d=D(H),inDun=!!RUN;
- let h=`<div style="display:flex;gap:12px;align-items:flex-start"><canvas class="doll" width="160" height="200" style="width:112px;height:140px;border:1px solid #5a4a30;border-radius:4px;flex:none;box-shadow:0 2px 0 #000"></canvas><div style="flex:1"><h2>${esc(H.name)}</h2><p class="mute small">Level ${H.lv} ${className(H)} · ${esc(H.bg)} · XP ${H.xp}/${xpNext(H.lv)}</p><div class="bar xp"><i style="width:${H.xp/xpNext(H.lv)*100}%"></i></div><p class="small" style="margin-top:8px">HP ${Math.ceil(H.hp)}/${d.maxHP} · Armor ${d.armor}${d.blk?` · Block ${d.blk}%`:''}</p></div></div>`;
+ let h=`<div style="display:flex;gap:12px;align-items:flex-start"><canvas class="doll" width="160" height="200" style="width:112px;height:140px;border:1px solid #5a4a30;border-radius:4px;flex:none;box-shadow:0 2px 0 #000"></canvas><div style="flex:1"><h2>${esc(H.name)}</h2>${H.title?`<div class="small" style="color:#f0d79a;margin:-4px 0 4px">${esc(H.title)}</div>`:''}${titleSelect()}<p class="mute small">Level ${H.lv} ${className(H)} · ${esc(H.bg)} · XP ${H.xp}/${xpNext(H.lv)}</p><div class="bar xp"><i style="width:${H.xp/xpNext(H.lv)*100}%"></i></div><p class="small" style="margin-top:8px">HP ${Math.ceil(H.hp)}/${d.maxHP} · Armor ${d.armor}${d.blk?` · Block ${d.blk}%`:''}</p></div></div>`;
  if(H.lv>=3&&!H.path)h+=`<div class="card"><h3>Choose your path</h3><p class="small mute">A path locks your future, and grants its first ability and bonuses.</p>${Object.entries(PATHS).map(([k,p])=>`<button class="choice" data-a="path" data-v="${k}"><b>${p.n}</b> <span class="mute small">${bstr(p.b)}</span><br><span class="small">${p.d}</span><br><span class="small mute">Ability: ${AB[p.ab].n}. ${AB[p.ab].d}</span></button>`).join('')}</div>`;
  else if(H.lv>=6&&H.path&&!H.spec)h+=`<div class="card"><h3>Choose your specialisation</h3>${PATHS[H.path].sp.map(k=>{const s=SPECS[k];return`<button class="choice" data-a="spec" data-v="${k}"><b>${s.n}</b><br><span class="small">${AB[s.ab].n}: ${AB[s.ab].d}</span><br><span class="small mute">${s.p}</span><br><span class="small mute">Level 9: ${AB[s.cap].n}. ${AB[s.cap].d}</span></button>`}).join('')}</div>`;
  else if(!H.path)h+=`<p class="small mute">At level 3 you choose a path; at level 6 a specialisation.</p>`;
@@ -1497,13 +1595,13 @@ function gateSVG(acc){let stars='';for(let i=0;i<26;i++)stars+=`<circle cx="${(i
  <circle cx="104" cy="120" r="4" fill="#e7b955"/><circle cx="256" cy="120" r="4" fill="#e7b955"/><rect x="102" y="124" width="4" height="46" fill="#3a3f4a"/><rect x="254" y="124" width="4" height="46" fill="#3a3f4a"/></svg>`}
 function hallHTML(){const acc=PLANES[S.planes-1].acc;
  let h=gateSVG(acc)+storyCard();
- h+=H?`<div class="card"><div class="row2" style="align-items:center"><div><h3>${esc(H.name)}</h3><div class="small mute">Level ${H.lv} ${className(H)} · ${D(H).maxHP} HP · pack ${H.bag.length}/${BAGMAX}</div></div><button style="flex:none" data-a="tab" data-v="hero">Hero</button></div>${H.pts||needChoice()?'<p class="small" style="color:#c8a8ff">Unspent points or a path choice are waiting.</p>':''}</div>`
+ h+=H?`<div class="card"><div class="row2" style="align-items:center"><div><h3>${esc(fullName(H))}</h3><div class="small mute">Level ${H.lv} ${className(H)} · ${D(H).maxHP} HP · pack ${H.bag.length}/${BAGMAX}</div></div><button style="flex:none" data-a="tab" data-v="hero">Hero</button></div>${H.pts||needChoice()?'<p class="small" style="color:#c8a8ff">Unspent points or a path choice are waiting.</p>':''}</div>`
  :`<div class="card"><h3>No adventurer on the roster</h3><p class="small mute">The guild needs a body to send through the gate.</p><button class="pri" data-a="tab" data-v="hero">Recruit someone</button></div>`;
  if(!S.offers&&!S.contract)genOffers();
  h+=`<h2 style="margin-top:16px">Contract board</h2>`+(S.contract?`<div class="card" style="border-left:4px solid #8ff0b0">${ctLine()}<p class="small gold">Reward: ${S.contract.g} gold${S.contract.sh?` · ${S.contract.sh}◆`:''}</p><button data-a="ctdrop">Abandon contract</button></div>`
   :`<p class="small mute">Take one contract. Complete it and extract to collect. If your hero dies, the contract is lost.</p>`+(S.offers||[]).map((c,i)=>`<div class="card"><p class="small" style="margin-top:0">${ctText(c)}</p><div class="row2" style="align-items:center"><span class="small gold">${c.g} gold${c.sh?` · ${c.sh}◆`:''}</span><button style="flex:none" data-a="ctake" data-v="${i}">Accept</button></div></div>`).join(''));
  h+=`<h2 style="margin-top:16px">The Gates</h2><p class="small mute">Find the return rune to extract and keep everything. Die, and your hero and all they carry are lost. Depth 3 of each plane holds its master; bring back its sigil to open the next gate.</p>`;
- h+=PLANES.map((p,i)=>{const open=i<S.planes;return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?'':' · sealed'}</div><p class="small">${open?p.d:`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
+ h+=PLANES.map((p,i)=>{const open=i<S.planes||(i===5&&!!S.won);return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?'':' · sealed'}</div><p class="small">${open?p.d:i===5?'Sealed until the story is told.':`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
  h+=`<div class="card"><h3>Guild ledger</h3><div class="stats small"><div><span>Expeditions</span><b>${S.st.runs}</b></div><div><span>Extractions</span><b>${S.st.ext}</b></div><div><span>Fallen</span><b>${S.st.deaths}</b></div><div><span>Foes slain</span><b>${S.st.kills}</b></div></div></div>`;
  if(S.fallen.length)h+=`<div class="card"><h3>Wall of the Fallen</h3>${S.fallen.map(f=>`<p class="small"><b>${esc(f.n)}</b>, Lv ${f.lv} ${f.c}<br><span class="mute">${f.w}, by ${esc(f.by)}</span></p>`).join('')}</div>`;
  h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
@@ -1532,14 +1630,14 @@ function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class=
 /* ---------- dungeon entry ---------- */
 function initDun(){if(!RUN.wv)decorate(RUN);FOGD=RUN.mod==='dark'?4.2:7.5;TEX=buildTex(RUN.pi);buildLight();cam.x=RUN.px+.5;cam.y=RUN.py+.5;cam.a=dirA(RUN.dir);C=null;tw=null;busy=false;show('dun');initPT();
  $('#log').innerHTML=RUN.log.slice(-3).map(x=>`<div>${x}</div>`).join('');refreshDun();if(RUN.mod&&!RUN.modLog){RUN.modLog=1;log(MODT[RUN.mod])}setTimeout(()=>{if(RUN&&!C&&!modalOpen)checkEngage()},300)}
-function deploy(pi){if(!H||pi>=S.planes)return;H.bless=null;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
+function deploy(pi){if(!H||(pi>=S.planes&&!(pi===5&&S.won)))return;H.bless=null;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
  RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);if(!S.seenP.includes(pi)){S.seenP.push(pi);setTimeout(()=>modal({render:()=>`<h2>${PLANES[pi].n}</h2><p class="quote">${PINTRO[pi]}</p><div class="foot"><button class="pri" data-a="close">Onward</button></div>`}),50)}if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
 
 /* ---------- actions ---------- */
 const A={
  tab:v=>{TAB=v;wipeArm=false;renderGuild();$('#gmain').scrollTop=0},
  fwd:()=>move(0),back:()=>move(2),sl:()=>move(3),sr:()=>move(1),tl:()=>turn(-1),tr:()=>turn(1),
- ctx:()=>{if(busy||C)return;const o=objHere();if(o&&o.t==='exit')promptExit();else if(o&&o.t==='stairs')promptStairs();else if(o&&o.t==='shrine'&&!o.u)promptShrine();else if(o&&o.t==='merchant')promptMerchant();else if(RUN.g[faceIdx()]===3)breakWall();else if(RUN.g[faceIdx()]===2)unlockDoor();else{log('You wait, listening.');afterStep()}},
+ ctx:()=>{if(busy||C)return;const o=objHere();if(o&&o.t==='exit')promptExit();else if(o&&o.t==='stairs')promptStairs();else if(o&&o.t==='shrine'&&!o.u)promptShrine();else if(o&&o.t==='merchant')promptMerchant();else if(o&&o.t==='event'&&!o.u)promptEvent(o);else if(RUN.g[faceIdx()]===3)breakWall();else if(RUN.g[faceIdx()]===2)unlockDoor();else{log('You wait, listening.');afterStep()}},
  map:()=>modal({render:()=>`<h2>${PLANES[RUN.pi].n} · Depth ${RUN.fl}</h2><canvas id="bigmap" width="${MW*14}" height="${MW*14}"></canvas><p class="small mute"><span style="color:${PLANES[RUN.pi].acc}">■</span> return rune · <span style="color:#e8e2d0">■</span> stairs · <span class="gold">■</span> chest · <span style="color:#5fa8ff">■</span> spring · <span style="color:#c0504a">●</span> nearby foe</p>${ctLine()}<div class="foot"><button class="pri" data-a="close">Close</button></div>`,after:()=>drawMap($('#bigmap'),14,true)}),
  bag:()=>modal({render:bagHTML}),sheet:()=>modal({render:sheetHTML}),
  close:()=>nextModal(),
@@ -1571,6 +1669,8 @@ const A={
   S.hero=H=h;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;S.recruits=null;upd();if(H.pts||needChoice())modal({render:sheetHTML})},
  reroll:()=>{genRecruits();upd()},
  deploy:v=>deploy(+v),
+ evc:v=>evChoose(v),
+ deeds:()=>modal({render:deedsHTML}),
  lequip:v=>{const it=LOOT[+v];if(!it||!SLOT[it.k]||!H)return;const s=SLOT[it.k],old=H.eq[s];H.eq[s]=it;LOOT.splice(+v,1);let where='';if(old){if(addTo(H.bag,old,BAGMAX))where=' and stow the old one in your pack';else{LOOT.push(old);where=' and leave the old one on the floor'}}H.unl=false;fixHP();snd('block');log(`You equip the ${esc(it.n)}${where}.`);if(!LOOT.length){nextModal();refreshDun();save();return}upd()},
  buyeq:v=>{const it=S.stock[+v],p=buyP(it);if(!it||!H||S.gold<p||!SLOT[it.k])return;const s=SLOT[it.k],old=H.eq[s];if(old&&!addTo(H.bag,old,BAGMAX)&&!addTo(S.vault,old,vaultMax()))return;S.gold-=p;S.stock.splice(+v,1);H.eq[s]=it;fixHP();snd('coin');upd()},
  forge:()=>{FSAL=null;modal({render:forgeHTML})},
@@ -1607,6 +1707,7 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <p><b>Die</b> and that hero is gone, along with everything they wore and carried. Your vault, gold, shards and buildings stay. Build the Reliquary for a secure pouch that survives death.</p>
  <p><b>Grow</b>: everyone starts as a Recruit. At level 3 choose one of six paths (Sellsword, Arcanist, Cutpurse, Arquebusier, Lightbearer, Alchemist), at level 6 a specialisation that locks in new abilities.</p>
  <p><b>Strike from afar</b>: with a firearm or staff equipped, or throwing knives in your pack, face a foe down an open corridor and tap Shoot, Cast or Throw before it reaches you. The button glows when a target is in range.</p>
+ <p><b>Encounters</b>: glowing runestones mark strange meetings: trapped scouts, suspicious chests, blood altars, gambling imps, riddling ghosts. Tap Inspect and choose. <b>Deeds</b> earn shards and titles. Finish the story to open a sixth gate.</p>
  <p><b>Secrets</b>: cracked walls hide caches (face one and tap Break). Iron vault doors need a key carried by a Dread foe. Polearms strike two squares away and hit foes as they close in. The Bestiary rewards you for hunting each kind of foe.</p>
  <p><b>Gear</b>: helmets and shields join weapons and armour. Shields block blows but need a free hand. Matching pieces of the five plane sets grant bonuses. Build the <b>Forge</b> to upgrade gear with materials monsters drop.</p>
  <p><b>The story</b>: read the Chronicle in the Hall. Pages of Aldis Venn's journal turn up in chests; carry them home to read them.</p>
@@ -1616,6 +1717,7 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <div class="foot"><button class="pri" data-a="close">Begin</button></div>`}
 
 /* ---------- input ---------- */
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ch==='title'&&H){H.title=t.value||null;upd()}});
 document.addEventListener('click',e=>{if(!MU.track)musSync();else actx();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&cur&&!cur.sticky)nextModal()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(screen!=='dun'||modalOpen)return;
