@@ -176,21 +176,29 @@ const AB={
  execute:{n:'Execute',c:5,d:'150% damage; 300% against foes under 35% HP.'},
  pilfer:{n:'Pilfer',c:2,d:'Lift coin or a trinket from the foe, then strike.'},
  grenade:{n:'Grenado',c:5,d:'Lobbed powder charge: big damage, stuns 1 turn.'},
- volley:{n:'Volley',c:4,d:'Fire your loaded firearm twice in one turn.'}};
+ volley:{n:'Volley',c:4,d:'Fire your loaded firearm twice in one turn.'},
+ smite:{n:'Lantern Smite',c:6,d:'A blow that never misses: 200% damage, heals you 10%.'},
+ whirl:{n:'Rending Fury',c:6,d:'Three savage strikes at 70% damage each.'},
+ inferno:{n:'Inferno',c:10,d:'A pillar of flame: massive damage, burns for 5 turns.'},
+ rift:{n:'Rift Lance',c:7,d:'Tear the plane open: heavy damage that ignores armor, stuns 1 turn.'},
+ shadow:{n:'Shadow Step',c:7,d:'Guaranteed critical hit at 300%.'},
+ jackpot:{n:"Fortune's Strike",c:5,d:'Strike for 120%. If it kills, double gold and an extra item.'},
+ keg:{n:'Powder Keg',c:9,d:'Enormous blast, stuns 2 turns. The blowback costs you 5% HP.'},
+ deadeye:{n:'Deadeye',c:6,d:'A shot that cannot miss: 250% damage.'}};
 const PATHS={
  sell:{n:'Sellsword',ab:'power',b:{str:2,vit:1},d:'Steel and stubbornness. Blades and maces hit 10% harder.',sp:['knight','berserker']},
  arc:{n:'Arcanist',ab:'bolt',b:{int:3},d:'Planar sorcery from the guild college. Spells scale with Int.',sp:['pyro','walker']},
  cut:{n:'Cutpurse',ab:'backstab',b:{dex:2,str:1},d:'Quick hands, quicker knives. Daggers hit 10% harder.',sp:['assassin','hunter']},
  arq:{n:'Arquebusier',ab:'aim',b:{dex:2,vit:1},d:'Black powder and nerve. Firearms deal 20% more, no accuracy penalty.',sp:['grenadier','musketeer']}};
 const SPECS={
- knight:{n:'Knight of the Lantern',ab:'wall',p:'Passive: +3 armor.'},
- berserker:{n:'Berserker',ab:'rage',p:'Passive: 10% lifesteal.'},
- pyro:{n:'Pyromancer',ab:'fireball',p:'Passive: spells deal 25% more.'},
- walker:{n:'Planewalker',ab:'blink',p:'Passive: always see the exit rune and stairs on your map.'},
- assassin:{n:'Assassin',ab:'execute',p:'Passive: +10% crit chance.'},
- hunter:{n:'Treasure Hunter',ab:'pilfer',p:'Passive: see chests and traps on the map; +40% gold.'},
- grenadier:{n:'Grenadier',ab:'grenade',p:'Passive: powder bombs deal double damage.'},
- musketeer:{n:'Musketeer',ab:'volley',p:'Passive: your firearm reloads itself; never miss a turn reloading.'}};
+ knight:{n:'Knight of the Lantern',ab:'wall',cap:'smite',p:'Passive: +3 armor.'},
+ berserker:{n:'Berserker',ab:'rage',cap:'whirl',p:'Passive: 10% lifesteal.'},
+ pyro:{n:'Pyromancer',ab:'fireball',cap:'inferno',p:'Passive: spells deal 25% more.'},
+ walker:{n:'Planewalker',ab:'blink',cap:'rift',p:'Passive: always see the exit rune and stairs on your map.'},
+ assassin:{n:'Assassin',ab:'execute',cap:'shadow',p:'Passive: +10% crit chance.'},
+ hunter:{n:'Treasure Hunter',ab:'pilfer',cap:'jackpot',p:'Passive: see chests and traps on the map; +40% gold.'},
+ grenadier:{n:'Grenadier',ab:'grenade',cap:'keg',p:'Passive: powder bombs deal double damage.'},
+ musketeer:{n:'Musketeer',ab:'volley',cap:'deadeye',p:'Passive: your firearm reloads itself; never miss a turn reloading.'}};
 const BUILD={
  barracks:{n:'Barracks',max:3,cost:[[150,0],[400,2],[900,5]],d:l=>`Recruits arrive at level ${1+l}.`},
  armory:{n:'Armory',max:3,cost:[[120,1],[350,3],[800,6]],d:l=>`Market gear quality tier ${l+1}.`},
@@ -204,7 +212,7 @@ const BG=[{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice
 /* ---------- save ---------- */
 const KEY='lanternGuild.v1';
 let S,H,RUN,C=null;
-function fresh(){return{v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
+function fresh(){return{snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const t=localStorage.getItem(KEY);if(t){S=Object.assign(fresh(),JSON.parse(t));}}catch(e){}if(!S)S=fresh();H=S.hero;RUN=S.run}
 const nid=()=>S.uid++;
@@ -229,7 +237,7 @@ function D(h){
   sp:int*1.5+(w&&w.sp?w.sp:0),ls:bon(h,'ls')+(h.spec==='berserker'?10:0)};
 }
 const xpNext=lv=>Math.round(18*Math.pow(lv,1.6));
-function abilities(h){const a=[];if(h.path)a.push(PATHS[h.path].ab);if(h.spec)a.push(SPECS[h.spec].ab);return a}
+function abilities(h){const a=[];if(h.path)a.push(PATHS[h.path].ab);if(h.spec){a.push(SPECS[h.spec].ab);if(h.lv>=9)a.push(SPECS[h.spec].cap)}return a}
 function className(h){return h.spec?SPECS[h.spec].n:h.path?PATHS[h.path].n:'Recruit'}
 function fixHP(){if(!H)return;const d=D(H);H.hp=Math.min(H.hp,d.maxHP);H.en=Math.min(H.en,d.maxEN)}
 
@@ -309,6 +317,46 @@ function genFloor(pi,fl){
  let dir=0;for(let k=0;k<4;k++)if(g[(st.cx+DX[k])+(st.cy+DY[k])*MW]===0){dir=k;break}
  const run={pi,fl,dl,g,seen:new Array(MW*MW).fill(0),objs,mobs,px:st.cx,py:st.cy,dir,steps:0,log:[],gold:0,shards:0,sigil:-1,kills:0};decorate(run);return run
 }
+
+/* ---------- sound ---------- */
+const SFX={ctx:null,amb:null,nb:null};
+function au(){if(S&&S.snd===false)return null;if(!SFX.ctx){try{SFX.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(SFX.ctx.state==='suspended')SFX.ctx.resume().catch(()=>{});return SFX.ctx}
+function nbuf(c){if(!SFX.nb){const b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;SFX.nb=b}return SFX.nb}
+function tone(o){const c=au();if(!c)return;const t=c.currentTime+(o.delay||0),dur=o.dur||.15,os=c.createOscillator(),g=c.createGain();os.type=o.type||'sine';os.frequency.setValueAtTime(o.f||440,t);if(o.f2)os.frequency.exponentialRampToValueAtTime(o.f2,t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.1,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);os.connect(g);g.connect(c.destination);os.start(t);os.stop(t+dur+.05)}
+function noise(o){const c=au();if(!c)return;const t=c.currentTime+(o.delay||0),dur=o.dur||.2,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=nbuf(c);f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f||1000,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+dur);f.Q.value=o.q||1;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.vol||.2,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);n.connect(f);f.connect(g);g.connect(c.destination);n.start(t,Math.random()*.5);n.stop(t+dur+.05)}
+const SND={
+ step:()=>noise({dur:.09,vol:.07,f:260+Math.random()*160,type:'lowpass'}),
+ bump:()=>noise({dur:.14,vol:.16,f:160,type:'lowpass'}),
+ swing:()=>noise({dur:.24,vol:.16,f:700,f2:2600,q:2}),
+ hit:()=>{noise({dur:.14,vol:.26,f:700,f2:200,type:'lowpass'});tone({f:130,f2:55,type:'square',dur:.1,vol:.07})},
+ crit:()=>{SND.hit();tone({f:880,f2:1500,type:'triangle',dur:.16,vol:.07})},
+ miss:()=>noise({dur:.16,vol:.07,f:2200,q:3}),
+ shot:()=>{noise({dur:.55,vol:.5,f:1500,f2:150,type:'lowpass'});tone({f:95,f2:38,type:'sawtooth',dur:.28,vol:.2})},
+ reload:()=>{tone({f:2300,type:'square',dur:.03,vol:.04});tone({f:1600,type:'square',dur:.03,vol:.04,delay:.2});noise({dur:.12,vol:.07,f:380,type:'lowpass',delay:.34})},
+ spell:()=>{tone({f:300,f2:950,dur:.38,vol:.12});tone({f:450,f2:1400,type:'triangle',dur:.38,vol:.06})},
+ fire:()=>{noise({dur:.7,vol:.3,f:520,f2:140,type:'lowpass'});tone({f:210,f2:80,type:'sawtooth',dur:.45,vol:.07})},
+ boom:()=>{noise({dur:1,vol:.55,f:900,f2:50,type:'lowpass',delay:.38});tone({f:70,f2:28,dur:.7,vol:.4,delay:.38})},
+ hurt:()=>{tone({f:230,f2:105,type:'sawtooth',dur:.18,vol:.11});noise({dur:.12,vol:.16,f:420,type:'lowpass'});try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}},
+ kill:()=>tone({f:320,f2:70,type:'sawtooth',dur:.45,vol:.1}),
+ roar:()=>{noise({dur:.9,vol:.32,f:320,f2:140,q:3});tone({f:82,f2:48,type:'sawtooth',dur:.9,vol:.16})},
+ coin:()=>{tone({f:1320,type:'square',dur:.06,vol:.045});tone({f:1980,type:'square',dur:.14,vol:.045,delay:.06})},
+ chest:()=>{noise({dur:.28,vol:.12,f:240,type:'lowpass'});SND.coin()},
+ level:()=>[523,659,784,1047].forEach((f,i)=>tone({f,type:'triangle',dur:.28,vol:.1,delay:i*.09})),
+ portal:()=>{tone({f:180,f2:900,dur:1.2,vol:.14});tone({f:270,f2:1350,type:'triangle',dur:1.2,vol:.05})},
+ block:()=>{tone({f:520,type:'square',dur:.05,vol:.07});noise({dur:.18,vol:.12,f:3200,q:5})},
+ drink:()=>[0,.12,.24].forEach(d=>tone({f:380+Math.random()*200,f2:720,dur:.08,vol:.08,delay:d})),
+ trap:()=>{noise({dur:.15,vol:.3,f:3000,q:2});SND.hurt()},
+ stairs:()=>[0,.18,.36,.54].forEach(d=>noise({dur:.1,vol:.09,f:220,type:'lowpass',delay:d})),
+ contract:()=>[392,523,659].forEach((f,i)=>tone({f,type:'triangle',dur:.3,vol:.09,delay:i*.11}))};
+function snd(k){try{SND[k]&&SND[k]()}catch(e){}}
+function startAmb(){const c=au();if(!c||SFX.amb||!RUN)return;const pi=RUN.pi,base=[55,46,65,58,41][pi],g=c.createGain(),nodes=[];
+ g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(.055,c.currentTime+2.5);g.connect(c.destination);
+ for(const m of[1,1.5,2.01]){const o=c.createOscillator(),og=c.createGain();o.frequency.value=base*m;og.gain.value=m===1?.55:.16;o.connect(og);og.connect(g);o.start();nodes.push(o)}
+ const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();n.buffer=nbuf(c);n.loop=true;f.type='bandpass';f.frequency.value=[420,260,700,900,320][pi];f.Q.value=.8;ng.gain.value=.55;n.connect(f);f.connect(ng);ng.connect(g);n.start();nodes.push(n);
+ const l=c.createOscillator(),lg=c.createGain();l.frequency.value=.07;lg.gain.value=180;l.connect(lg);lg.connect(f.frequency);l.start();nodes.push(l);SFX.amb={g,nodes}}
+function stopAmb(){const a=SFX.amb;if(!a)return;SFX.amb=null;try{a.g.gain.linearRampToValueAtTime(0,SFX.ctx.currentTime+.6)}catch(e){}setTimeout(()=>a.nodes.forEach(n=>{try{n.stop()}catch(e){}}),800)}
 
 /* ---------- textures ---------- */
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)};
@@ -681,9 +729,9 @@ const mobAt=(x,y)=>RUN.mobs.find(m=>m.x===x&&m.y===y);
 function move(rel){
  if(busy||C||modalOpen||!RUN)return;
  const d=(RUN.dir+rel)%4,nx=RUN.px+DX[d],ny=RUN.py+DY[d];
- if(RUN.g[nx+ny*MW]===1){tween({bump:1,bx:DX[d],by:DY[d],dur:200});return}
+ if(RUN.g[nx+ny*MW]===1){snd('bump');tween({bump:1,bx:DX[d],by:DY[d],dur:200});return}
  const m=mobAt(nx,ny);if(m){startCombat(m);return}
- RUN.px=nx;RUN.py=ny;tween({},afterStep)}
+ RUN.px=nx;RUN.py=ny;snd('step');tween({},afterStep)}
 function turn(s){if(busy||C||modalOpen||!RUN)return;RUN.dir=(RUN.dir+s+4)%4;tween({ta:cam.a+s*Math.PI/2,tx:cam.x,ty:cam.y},()=>{$('#comp').textContent=DIRN[RUN.dir];save()})}
 function afterStep(){
  RUN.steps++;H.unl=false;const d=D(H);
@@ -704,8 +752,8 @@ function monstersAct(){const dist=bfs(RUN.g,RUN.px,RUN.py);
 function checkEngage(){const m=RUN.mobs.find(m=>m.stun<=0&&Math.abs(m.x-RUN.px)+Math.abs(m.y-RUN.py)===1);if(m){startCombat(m);return true}return false}
 function processTile(){const o=objHere();if(!o)return;const d=D(H);
  if(o.t==='chest'&&!o.u){o.u=1;openChest()}
- else if(o.t==='fountain'&&!o.u){o.u=1;const h=Math.round(d.maxHP*.5);H.hp=Math.min(d.maxHP,H.hp+h);H.en=d.maxEN;H.fx={};boost([.3,.5,1],600);float('+'+h,'g');log('You drink from a <b>planar spring</b>. Wounds close, poisons wash away.')}
- else if(o.t==='trap'&&!o.u){o.u=1;if(H.spec==='hunter'){log('You spot a spike trap and disarm it.')}else{const dm=Math.round((3+RUN.dl*2)*(.8+Math.random()*.4));H.hp-=dm;flash();VM.hurt=performance.now()+280;float('-'+dm,'h');log(`Spikes! A hidden trap hits for <b>${dm}</b>.`);if(H.hp<=0)die('trap')}}
+ else if(o.t==='fountain'&&!o.u){o.u=1;const h=Math.round(d.maxHP*.5);H.hp=Math.min(d.maxHP,H.hp+h);H.en=d.maxEN;H.fx={};boost([.3,.5,1],600);snd('drink');float('+'+h,'g');log('You drink from a <b>planar spring</b>. Wounds close, poisons wash away.')}
+ else if(o.t==='trap'&&!o.u){o.u=1;if(H.spec==='hunter'){log('You spot a spike trap and disarm it.')}else{const dm=Math.round((3+RUN.dl*2)*(.8+Math.random()*.4));H.hp-=dm;flash();VM.hurt=performance.now()+280;snd('trap');float('-'+dm,'h');log(`Spikes! A hidden trap hits for <b>${dm}</b>.`);if(H.hp<=0)die('trap')}}
  else if(o.t==='exit')promptExit();
  else if(o.t==='stairs')promptStairs()}
 function promptExit(){modal({render:()=>`<h2>The Return Rune</h2><p>The rune hums with the guild's lantern-light. Step in and you return home with everything you carry: <b class="gold">${RUN.gold} gold</b>${RUN.shards?`, <b>${RUN.shards} aether shards</b>`:''}${RUN.sigil>=0?', <b class="r3">the plane sigil</b>':''} and ${H.bag.length} pack items.</p><div class="foot"><button data-a="close">Keep exploring</button><button class="pri" data-a="extract">Extract</button></div>`})}
@@ -718,7 +766,7 @@ function openChest(){const hunter=H.spec==='hunter',dl=RUN.dl;
  const n=1+(Math.random()<.45?1:0)+(hunter&&Math.random()<.5?1:0);for(let i=0;i<n;i++)LOOT.push(mkItem(dl,null,hunter?.05:0));
  if(Math.random()<.35)LOOT.push(cons(Math.random()<.6?'potion':Math.random()<.5?'tonic':'bomb'));
  let sh=0;if(Math.random()<.22+dl*.01){sh=R(1,1+(dl>>2));RUN.shards+=sh}
- log(`You open a chest: <b class="gold">+${g} gold</b>${sh?`, <b>+${sh}◆</b>`:''}.`);showLoot('Chest')}
+ snd('chest');log(`You open a chest: <b class="gold">+${g} gold</b>${sh?`, <b>+${sh}◆</b>`:''}.`);showLoot('Chest')}
 function showLoot(title){if(!LOOT.length)return;modal({render:()=>`<h2>${title}</h2><p class="mute small">Pack ${H.bag.length}/${BAGMAX}. Whatever you leave stays in the dark.</p>
  ${LOOT.map((it,i)=>`<div class="item"><div><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)} · ${sellP(it)}g</div></div><div class="acts"><button data-a="ltake" data-v="${i}">Take</button></div></div>`).join('')}
  <div class="foot"><button data-a="lclose">Leave rest</button><button class="pri" data-a="lall">Take all</button></div>`,onclose:()=>{LOOT=[]}})}
@@ -728,43 +776,51 @@ function startCombat(m){
  C={m,def:0,wall:0,rage:0,aim:0,stolen:0};
  let want=0;for(let k=0;k<4;k++)if(RUN.px+DX[k]===m.x&&RUN.py+DY[k]===m.y)want=k;
  let dlt=(want-RUN.dir+4)%4;if(dlt===3)dlt=-1;RUN.dir=want;
- log(m.boss?`<b class="r3">${esc(m.n)}</b> rises to bar your way!`:`A <b>${esc(m.n)}</b> attacks!`);
+ if(m.boss)snd('roar');log(m.boss?`<b class="r3">${esc(m.n)}</b> rises to bar your way!`:`A <b>${esc(m.n)}</b> attacks!`);
  refreshDun();if(dlt)tween({ta:cam.a+dlt*Math.PI/2,tx:cam.x,ty:cam.y,dur:220})}
 function fleeChance(){const d=D(H);return clamp(Math.round(45+d.dex*2-(C&&C.m.boss?30:0)),5,90)}
 function hitMob(dmg,crit,note){const m=C.m;m.hp-=dmg;m.flash=performance.now()+140;float((crit?'✶':'')+dmg,crit?'c':'m');
  log(`${note||'You hit'} the ${esc(m.n)} for <b>${dmg}</b>${crit?' (critical!)':''}.`);
  const d=D(H);if(d.ls&&dmg>0){const h=Math.max(1,Math.round(dmg*d.ls/100));H.hp=Math.min(d.maxHP,H.hp+h)}}
 function weaponStrike(o={}){
- const d=D(H),m=C.m;vmAnim(d.wt==='firearm'?'shoot':d.wt==='dagger'?'thrust':d.wt==='staff'?'staff':d.wt==='fist'?'punch':'swing',d.wt==='firearm'?480:380);if(d.wt==='firearm')boost([.9,.6,.25],160);const hit=clamp(d.hit+(o.hit||0)-m.eva+(C.aim?40:0),10,97);
+ const d=D(H),m=C.m;vmAnim(d.wt==='firearm'?'shoot':d.wt==='dagger'?'thrust':d.wt==='staff'?'staff':d.wt==='fist'?'punch':'swing',d.wt==='firearm'?480:380);if(d.wt==='firearm'){boost([.9,.6,.25],160);snd('shot')}else snd('swing');const hit=clamp(d.hit+(o.hit||0)-m.eva+(C.aim?40:0),10,97);
  if(o.sure||Math.random()*100<hit){let dmg=R(d.lo,d.hi)*d.mult*(o.mul||1);let crit=false;if(C.aim)dmg*=1.5;
   if(Math.random()*100<d.crit+(o.crit||0)){dmg*=o.cm||1.75;crit=true}if(C.rage>0)dmg*=1.6;
-  dmg=Math.max(1,Math.round(dmg-m.def));hitMob(dmg,crit,o.note)}else{float('miss','m');log(`You miss the ${esc(C.m.n)}.`)}
+  dmg=Math.max(1,Math.round(dmg-m.def));snd(crit?'crit':'hit');hitMob(dmg,crit,o.note)}else{float('miss','m');snd('miss');log(`You miss the ${esc(C.m.n)}.`)}
  C.aim=0;if(d.wt==='firearm'&&H.spec!=='musketeer'&&!o.keep)H.unl=true}
 function spellDmg(base){const d=D(H);return Math.max(1,Math.round(base*(H.spec==='pyro'?1.25:1)*(.85+Math.random()*.3)))}
 function act(kind,v){
  if(!C||busy||C.lock)return;const d=D(H),m=C.m;let free=false;
- if(kind==='atk'){if(d.wt==='firearm'&&H.unl){H.unl=false;vmAnim('reload',650);log('You reload: powder, wad, ball.')}else weaponStrike(d.wt==='firearm'?{note:'Your shot hits'}:{})}
- else if(kind==='defend'){C.def=1;vmAnim('block',600);H.en=Math.min(d.maxEN,H.en+2);log('You brace behind your guard.')}
+ if(kind==='atk'){if(d.wt==='firearm'&&H.unl){H.unl=false;vmAnim('reload',650);snd('reload');log('You reload: powder, wad, ball.')}else weaponStrike(d.wt==='firearm'?{note:'Your shot hits'}:{})}
+ else if(kind==='defend'){C.def=1;vmAnim('block',600);snd('block');H.en=Math.min(d.maxEN,H.en+2);log('You brace behind your guard.')}
  else if(kind==='flee'){if(Math.random()*100<fleeChance()){fleeTo();return}log('You try to flee but are cut off!')}
  else if(kind==='ab'){const a=AB[v];if(H.en<a.c)return;
   if(v==='volley'&&(d.wt!=='firearm'||H.unl)){log('Volley needs a loaded firearm.');return}
   H.en-=a.c;
   if(v==='power')weaponStrike({mul:1.8,hit:10,note:'Power Strike hits'});
-  else if(v==='bolt'){vmAnim(d.wt==='staff'?'staff':'punch');fxProj('#7fc8ff',{r:8,br:36});boost([.3,.5,1],250);hitMob(spellDmg(4+d.sp*1.2+H.lv),false,'Arc Bolt strikes')}
+  else if(v==='bolt'){vmAnim(d.wt==='staff'?'staff':'punch');fxProj('#7fc8ff',{r:8,br:36});snd('spell');boost([.3,.5,1],250);hitMob(spellDmg(4+d.sp*1.2+H.lv),false,'Arc Bolt strikes')}
   else if(v==='backstab')weaponStrike({crit:40,cm:2.5,note:'You backstab'});
   else if(v==='aim'){C.aim=1;free=true;log('You steady your aim…')}
-  else if(v==='wall'){vmAnim('block',700);const h=Math.round(d.maxHP*.15);H.hp=Math.min(d.maxHP,H.hp+h);C.wall=2;float('+'+h,'g');log('You raise a Shield Wall.')}
+  else if(v==='wall'){vmAnim('block',700);snd('block');const h=Math.round(d.maxHP*.15);H.hp=Math.min(d.maxHP,H.hp+h);C.wall=2;float('+'+h,'g');log('You raise a Shield Wall.')}
   else if(v==='rage'){C.rage=3;boost([1,.1,.1],500);log('<b style="color:#ff6a5a">Blood Rage!</b>')}
-  else if(v==='fireball'){vmAnim(d.wt==='staff'?'staff':'punch',420);fxProj('#ff7a2a',{r:12,br:64,dur:320});boost([1,.5,.15],420);hitMob(spellDmg(8+d.sp*1.8+H.lv*1.5),false,'Fireball engulfs');m.burn={t:3,d:Math.round(2+d.sp*.4)}}
+  else if(v==='fireball'){vmAnim(d.wt==='staff'?'staff':'punch',420);fxProj('#ff7a2a',{r:12,br:64,dur:320});snd('fire');boost([1,.5,.15],420);hitMob(spellDmg(8+d.sp*1.8+H.lv*1.5),false,'Fireball engulfs');m.burn={t:3,d:Math.round(2+d.sp*.4)}}
   else if(v==='blink'){blink();return}
   else if(v==='execute')weaponStrike({mul:m.hp<m.mx*.35?3:1.5,note:'Execute hits'});
   else if(v==='pilfer'){if(!C.stolen){C.stolen=1;const g=R(3,8)*RUN.dl;RUN.gold+=g;log(`You lift <b class="gold">${g} gold</b> from the ${esc(m.n)}.`);if(Math.random()<.3){LOOT.push(mkItem(RUN.dl,Math.random()<.5?'t':'val'))}}weaponStrike({mul:.7})}
-  else if(v==='grenade'){vmAnim('throw',420);fxProj('#ff9a30',{dark:1,arc:40,r:8,dur:400,br:76});setTimeout(()=>boost([1,.6,.2],320),400);hitMob(spellDmg(10+d.dex*1.5+H.lv*2),false,'Your grenado blasts');m.stun=1}
-  else if(v==='volley'){weaponStrike({mul:.85,keep:1,note:'First shot hits'});if(m.hp>0)weaponStrike({mul:.85,keep:1,note:'Second shot hits'})}}
+  else if(v==='grenade'){vmAnim('throw',420);fxProj('#ff9a30',{dark:1,arc:40,r:8,dur:400,br:76});setTimeout(()=>boost([1,.6,.2],320),400);snd('boom');hitMob(spellDmg(10+d.dex*1.5+H.lv*2),false,'Your grenado blasts');m.stun=1}
+  else if(v==='volley'){weaponStrike({mul:.85,keep:1,note:'First shot hits'});if(m.hp>0)weaponStrike({mul:.85,keep:1,note:'Second shot hits'})}
+  else if(v==='smite'){weaponStrike({mul:2,sure:1,note:'Lantern Smite strikes'});const h=Math.round(d.maxHP*.1);H.hp=Math.min(d.maxHP,H.hp+h);boost([1,.85,.4],400);snd('block')}
+  else if(v==='whirl'){for(let i=0;i<3&&m.hp>0;i++)weaponStrike({mul:.7,note:['You rend','You tear into','You hack at'][i]})}
+  else if(v==='inferno'){vmAnim(d.wt==='staff'?'staff':'punch',480);fxProj('#ff5a1a',{r:16,br:96,dur:360});boost([1,.45,.1],600);snd('fire');hitMob(spellDmg(14+d.sp*2.6+H.lv*2),false,'Inferno engulfs');m.burn={t:5,d:Math.round(3+d.sp*.5)}}
+  else if(v==='rift'){vmAnim(d.wt==='staff'?'staff':'punch',420);fxProj('#c79bff',{r:11,br:70,dur:300});boost([.6,.35,1],450);snd('spell');hitMob(spellDmg(10+d.sp*2.2+H.lv*1.5),false,'Rift Lance pierces');m.stun=Math.max(m.stun,1)}
+  else if(v==='shadow'){weaponStrike({sure:1,crit:500,cm:3,note:'From the shadows you strike'})}
+  else if(v==='jackpot'){C.jack=1;weaponStrike({mul:1.2,note:"Fortune's Strike hits"})}
+  else if(v==='keg'){vmAnim('throw',420);fxProj('#ff9a30',{dark:1,arc:46,r:11,dur:420,br:110});setTimeout(()=>{boost([1,.6,.2],450)},420);snd('boom');hitMob(spellDmg(22+d.dex*3+H.lv*3),false,'The powder keg detonates on');m.stun=Math.max(m.stun,2);const bb=Math.max(1,Math.round(d.maxHP*.05));H.hp-=bb;float('-'+bb,'h');if(H.hp<=0){die('their own powder keg');return}}
+  else if(v==='deadeye'){if(d.wt==='firearm'&&H.unl){H.unl=false}weaponStrike({sure:1,mul:2.5,note:'Deadeye! The shot hits'})}}
  afterHero(free)}
 function useCombatItem(it){const d=D(H),m=C.m;
  if(it.c==='potion')drink(it);else if(it.c==='tonic')tonic(it);
- else if(it.c==='bomb'){vmAnim('throw',420);fxProj('#ff9a30',{dark:1,arc:40,r:8,dur:400,br:76});setTimeout(()=>boost([1,.6,.2],320),400);hitMob(Math.round((18+RUN.dl*4)*(H.spec==='grenadier'?2:1)*(.85+Math.random()*.3)),false,'The powder bomb blasts');it.q--;m.burn={t:2,d:3+RUN.dl}}
+ else if(it.c==='bomb'){vmAnim('throw',420);fxProj('#ff9a30',{dark:1,arc:40,r:8,dur:400,br:76});setTimeout(()=>boost([1,.6,.2],320),400);snd('boom');hitMob(Math.round((18+RUN.dl*4)*(H.spec==='grenadier'?2:1)*(.85+Math.random()*.3)),false,'The powder bomb blasts');it.q--;m.burn={t:2,d:3+RUN.dl}}
  if(it.q<=0)H.bag.splice(H.bag.indexOf(it),1);closeAll();afterHero(false)}
 function afterHero(free){refreshDun();if(C.m.hp<=0){win();return}if(free){save();return}
  C.lock=1;setTimeout(()=>{if(!C)return;C.lock=0;enemyTurn()},420)}
@@ -773,57 +829,70 @@ function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
  if(m.stun>0){m.stun--;log(`The ${esc(m.n)} is stunned.`)}
  else{const acc=clamp(78+RUN.dl*.5-d.dex*1.5-(m.sp==='heavy'?15:0)-(m.boss?-8:0),15,95);
   if(Math.random()*100<acc){let dm=m.atk*(.8+Math.random()*.4)*(m.sp==='heavy'?1.5:1)-d.armor*.5;if(C.def)dm*=.5;if(C.wall>0)dm*=.3;if(C.rage>0)dm*=1.25;dm=Math.max(1,Math.round(dm));
-   H.hp-=dm;flash();float('-'+dm,'h');VM.hurt=performance.now()+280;fxSlash();let extra='';
+   H.hp-=dm;flash();float('-'+dm,'h');VM.hurt=performance.now()+280;fxSlash();snd('hurt');let extra='';
    if(m.sp==='poison'&&Math.random()<.35){H.fx.poison={t:3,d:Math.round(2+RUN.dl*.6)};extra=' You are poisoned.'}
    if(m.sp==='burn'&&Math.random()<.35){H.fx.burn={t:3,d:Math.round(2+RUN.dl*.7)};extra=' You catch fire!'}
    if(m.sp==='leech'){m.hp=Math.min(m.mx,m.hp+Math.round(dm*.5));extra=' It drinks your life.'}
    if(m.sp==='drain'){H.en=Math.max(0,H.en-3);extra=' Your mind frays (−3 energy).'}
    log(`The ${esc(m.n)} hits you for <b style="color:#ff6a5a">${dm}</b>.${extra}`)}
-  else log(`The ${esc(m.n)} misses.`)}
+  else{log(`The ${esc(m.n)} misses.`);snd('miss')}}
  C.def=0;if(C.wall>0)C.wall--;if(C.rage>0)C.rage--;H.en=Math.min(d.maxEN,H.en+1);
  if(H.hp<=0){die(m.n);return}
  if(tickFx())return;
  refreshDun();save()}
-function win(){const m=C.m,dl=RUN.dl;C=null;DYING.push({e:m.e,fly:m.fly,x:m.x,y:m.y,t0:performance.now(),boss:m.boss,elite:m.elite});RUN.mobs.splice(RUN.mobs.indexOf(m),1);RUN.kills++;S.st.kills++;
- let g=Math.round(R(1,4)*dl*(m.elite?3:1)*(m.boss?8:1)*(H.spec==='hunter'?1.4:1));RUN.gold+=g;
+function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;snd(m.boss?'roar':'kill');if(m.elite)RUN.elites=(RUN.elites||0)+1;DYING.push({e:m.e,fly:m.fly,x:m.x,y:m.y,t0:performance.now(),boss:m.boss,elite:m.elite});RUN.mobs.splice(RUN.mobs.indexOf(m),1);RUN.kills++;S.st.kills++;
+ let g=Math.round(R(1,4)*dl*(m.elite?3:1)*(m.boss?8:1)*(H.spec==='hunter'?1.4:1)*(jack?2:1));RUN.gold+=g;if(jack)LOOT.push(mkItem(dl+1,null,.1));
  log(`The ${esc(m.n)} falls. <b>+${m.xp} xp</b>, <b class="gold">+${g}g</b>.`);
  const ch=m.boss?1:m.elite?.6:.2;if(Math.random()<ch)LOOT.push(mkItem(dl+(m.elite?1:0)+(m.boss?2:0),null,m.boss?.25:m.elite?.1:0));
  if(m.boss){LOOT.push(mkItem(dl+2,null,.3));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
  else if(Math.random()<.06){RUN.shards++;log('An aether shard glints among the remains.')}
- gainXP(m.xp);
+ gainXP(m.xp);ctCheck();
  if(LOOT.length)showLoot(m.boss?'The Master\'s Hoard':'Spoils');
  refreshDun();save();
  afterModals(()=>{if(RUN&&!C&&!checkEngage())processTile();refreshDun()})}
 function gainXP(x){H.xp+=x;const was=H.lv,ch=needChoice();while(H.xp>=xpNext(H.lv)){H.xp-=xpNext(H.lv);H.lv++;H.pts+=2;const d=D(H);H.hp=Math.min(d.maxHP,H.hp+Math.round(d.maxHP*.25));
-  log(`<b style="color:#c8a8ff">Level ${H.lv}!</b> +2 stat points.`);}
+  log(`<b style="color:#c8a8ff">Level ${H.lv}!</b> +2 stat points.`);snd('level');}
  if(H.lv>was||(!ch&&needChoice()))modal({render:sheetHTML})}
 const needChoice=()=>(H.lv>=3&&!H.path)||(H.lv>=6&&H.path&&!H.spec);
 function fleeTo(){const m=C.m;C=null;m.stun=2;const back=(RUN.dir+2)%4,order=[back,(RUN.dir+1)%4,(RUN.dir+3)%4];
  for(const k of order){const nx=RUN.px+DX[k],ny=RUN.py+DY[k];if(RUN.g[nx+ny*MW]===0&&!mobAt(nx,ny)){RUN.px=nx;RUN.py=ny;log('You break away and retreat!');refreshDun();tween({},()=>{save()});return}}
  log('You slip away from the fight.');refreshDun();save()}
-function blink(){const m=C.m;C=null;boost([.6,.4,1],500);m.stun=3;const dist=bfs(RUN.g,RUN.px,RUN.py),c=[];for(let i=0;i<MW*MW;i++)if(dist[i]>=8&&!RUN.mobs.some(q=>q.x+q.y*MW===i)&&!RUN.objs.some(o=>o.x+o.y*MW===i))c.push(i);
+function blink(){const m=C.m;C=null;snd('portal');boost([.6,.4,1],500);m.stun=3;const dist=bfs(RUN.g,RUN.px,RUN.py),c=[];for(let i=0;i<MW*MW;i++)if(dist[i]>=8&&!RUN.mobs.some(q=>q.x+q.y*MW===i)&&!RUN.objs.some(o=>o.x+o.y*MW===i))c.push(i);
  if(c.length){const t=pick(c);RUN.px=t%MW;RUN.py=(t/MW)|0;cam.x=RUN.px+.5;cam.y=RUN.py+.5}log('<b>You blink</b> through a seam in the plane.');refreshDun();save()}
 
 /* ---------- consumables ---------- */
 function potionPct(){return .45+S.b.alchemist*.1}
-function drink(it){const d=D(H),h=Math.round(d.maxHP*potionPct());H.hp=Math.min(d.maxHP,H.hp+h);it.q--;float('+'+h,'g');log(`You drink a Healing Draught (+${h}).`);if(H.fx)delete H.fx.poison}
+function drink(it){snd('drink');const d=D(H),h=Math.round(d.maxHP*potionPct());H.hp=Math.min(d.maxHP,H.hp+h);it.q--;float('+'+h,'g');log(`You drink a Healing Draught (+${h}).`);if(H.fx)delete H.fx.poison}
 function tonic(it){const d=D(H);H.en=Math.min(d.maxEN,H.en+8);it.q--;log('The Ether Tonic sharpens your mind (+8 energy).')}
 
+/* ---------- contracts ---------- */
+const CTT={slay:'Slay {n} foes in a single expedition to {p}.',elite:'Slay {n} Dread foe{s} in {p}.',depth:'Reach depth {n} of {p} and extract.',relic:'Bring home {n} valuables from {p}.',master:'Slay the master of {p} and extract with the sigil.'};
+function ctText(c){return CTT[c.k].replace('{n}',c.n).replace('{s}',c.n>1?'s':'').replace('{p}',PLANES[c.pi].n)}
+function genOffers(){const out=[],top=S.planes-1;for(let i=0;i<3;i++){const pi=clamp(top-R(0,1),0,top),ks=['slay','elite','depth','relic'].filter(x=>!out.some(o=>o.k===x));if(i===2)ks.push('master','master');const k=pick(ks);
+ const n=k==='slay'?5+R(0,3)+pi:k==='elite'?1+(Math.random()<.3?1:0):k==='depth'?2+R(0,1)+(Math.random()<.25?1:0):k==='relic'?2+R(0,1):1;
+ const g=Math.round(({slay:60,elite:90,depth:50*n,relic:70,master:220})[k]*(1+pi*.9)*(k==='slay'?n/6:1)),sh=k==='master'?4:k==='elite'?1+(n>1?1:0):k==='depth'?n-1:0;
+ out.push({k,pi,n,g,sh})}S.offers=out;save()}
+function ctProg(){const c=S.contract;if(!c||!RUN||RUN.pi!==c.pi)return 0;return c.k==='slay'?RUN.kills:c.k==='elite'?(RUN.elites||0):c.k==='depth'?RUN.fl:c.k==='relic'?H.bag.filter(i=>i.k==='val').length:(RUN.sigil===c.pi?1:0)}
+function ctCheck(){const c=S.contract;if(!c||!RUN||RUN.ctDone)return;if(ctProg()>=c.n){RUN.ctDone=1;snd('contract');log(`<b style="color:#8ff0b0">Contract fulfilled!</b> Extract to claim ${c.g} gold${c.sh?` and ${c.sh}◆`:''}.`)}}
+function ctLine(){const c=S.contract;if(!c)return'';const here=RUN&&RUN.pi===c.pi,p=here?Math.min(ctProg(),c.n):0;return`<p class="small"><b>Contract:</b> ${ctText(c)} <span class="tag">${RUN?(here?p+'/'+c.n:'other plane'):'active'}</span></p>`}
+
 /* ---------- run end ---------- */
-function extract(){const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);
+function extract(){let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
+ if(!S.contract)S.offers=null;
+ const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);
  let sig='';if(RUN.sigil>=0){const before=S.planes;S.planes=Math.max(S.planes,Math.min(5,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>'}
  const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;H.fx={};H.unl=false;
  const k=RUN.kills,fl=RUN.fl;S.run=RUN=null;C=null;S.stock=null;save();
- closeAll();showGuild('hall');
- modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${sig}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`})}
-function die(cause){if(!H)return;const P=PLANES[RUN.pi];C=null;S.st.deaths++;
+ closeAll();showGuild('hall');snd('portal');
+ modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${ct}${sig}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`})}
+function die(cause){if(!H)return;const P=PLANES[RUN.pi];C=null;S.st.deaths++;snd('kill');const lostCt=S.contract;S.contract=null;S.offers=null;
  const saved=(H.pouch||[]).slice();saved.forEach(it=>S.vault.push(it));
  S.fallen.unshift({n:H.name,lv:H.lv,c:className(H),w:`${P.n}, depth ${RUN.fl}`,by:cause});S.fallen=S.fallen.slice(0,12);
  const lost=H.bag.length+Object.values(H.eq).filter(Boolean).length,gold=RUN.gold,name=H.name;
  S.hero=H=null;S.run=RUN=null;S.recruits=null;S.stock=null;save();closeAll();$('#ctrl').innerHTML='';
- setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
-function descend(){const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,log:RUN.log};
- S.run=RUN=Object.assign(genFloor(pi,fl),keep);closeAll();initDun();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
+ setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
+function descend(){const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log};
+ S.run=RUN=Object.assign(genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
 
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
@@ -839,7 +908,7 @@ function afterModals(f){if(modalOpen)afterQ.push(f);else f()}
 function sheetHTML(){if(!H)return'';const d=D(H),inDun=!!RUN;
  let h=`<h2>${esc(H.name)}</h2><p class="mute small">Level ${H.lv} ${className(H)} · ${esc(H.bg)} · XP ${H.xp}/${xpNext(H.lv)}</p><div class="bar xp"><i style="width:${H.xp/xpNext(H.lv)*100}%"></i></div>`;
  if(H.lv>=3&&!H.path)h+=`<div class="card"><h3>Choose your path</h3><p class="small mute">A path locks your future, and grants its first ability and bonuses.</p>${Object.entries(PATHS).map(([k,p])=>`<button class="choice" data-a="path" data-v="${k}"><b>${p.n}</b> <span class="mute small">${bstr(p.b)}</span><br><span class="small">${p.d}</span><br><span class="small mute">Ability: ${AB[p.ab].n}. ${AB[p.ab].d}</span></button>`).join('')}</div>`;
- else if(H.lv>=6&&H.path&&!H.spec)h+=`<div class="card"><h3>Choose your specialisation</h3>${PATHS[H.path].sp.map(k=>{const s=SPECS[k];return`<button class="choice" data-a="spec" data-v="${k}"><b>${s.n}</b><br><span class="small">${AB[s.ab].n}: ${AB[s.ab].d}</span><br><span class="small mute">${s.p}</span></button>`}).join('')}</div>`;
+ else if(H.lv>=6&&H.path&&!H.spec)h+=`<div class="card"><h3>Choose your specialisation</h3>${PATHS[H.path].sp.map(k=>{const s=SPECS[k];return`<button class="choice" data-a="spec" data-v="${k}"><b>${s.n}</b><br><span class="small">${AB[s.ab].n}: ${AB[s.ab].d}</span><br><span class="small mute">${s.p}</span><br><span class="small mute">Level 9: ${AB[s.cap].n}. ${AB[s.cap].d}</span></button>`}).join('')}</div>`;
  else if(!H.path)h+=`<p class="small mute">At level 3 you choose a path; at level 6 a specialisation.</p>`;
  else if(!H.spec)h+=`<p class="small mute">At level 6 you choose a ${PATHS[H.path].n} specialisation.</p>`;
  h+=`<div class="card"><h3>Attributes${H.pts?` · <span style="color:#c8a8ff">${H.pts} to spend</span>`:''}</h3><div class="stats">
@@ -848,9 +917,9 @@ function sheetHTML(){if(!H)return'';const d=D(H),inDun=!!RUN;
  <div><span>Damage</span><b>${d.lo}–${d.hi}</b></div><div><span>Armor</span><b>${d.armor}</b></div>
  <div><span>To hit</span><b>${Math.round(d.hit)}%</b></div><div><span>Crit</span><b>${Math.round(d.crit)}%</b></div></div></div>`;
  const abs=abilities(H);
- h+=`<div class="card"><h3>Abilities</h3>${abs.length?abs.map(k=>`<p><b>${AB[k].n}</b> <span class="tag">${AB[k].c} EN</span><br><span class="small mute">${AB[k].d}</span></p>`).join(''):'<p class="small mute">None yet. Attack, Defend and Flee are always available.</p>'}${H.spec?`<p class="small">${SPECS[H.spec].p}</p>`:''}</div>`;
+ h+=`<div class="card"><h3>Abilities</h3>${abs.length?abs.map(k=>`<p><b>${AB[k].n}</b> <span class="tag">${AB[k].c} EN</span><br><span class="small mute">${AB[k].d}</span></p>`).join(''):'<p class="small mute">None yet. Attack, Defend and Flee are always available.</p>'}${H.spec?`<p class="small">${SPECS[H.spec].p}</p>${H.lv<9?`<p class="small mute">At level 9: ${AB[SPECS[H.spec].cap].n}.</p>`:''}`:''}</div>`;
  h+=`<div class="card"><h3>Equipped</h3>${['weapon','armor','trinket'].map(s=>{const it=H.eq[s];return`<div class="item"><div><div class="ln">${s}</div><div class="nm">${it?iname(it):'<span class="mute">empty</span>'}</div>${it?`<div class="ln">${iline(it)}</div>`:''}</div><div class="acts">${it?`<button data-a="uneq" data-v="${s}">Remove</button>`:''}</div></div>`}).join('')}</div>`;
- if(!inDun)h+=`<div class="foot"><button data-a="close">Close</button></div>`;else h+=`<div class="foot"><button class="pri" data-a="close">Back to the dark</button></div>`;
+ if(!inDun)h+=`<div class="foot"><button data-a="close">Close</button></div>`;else h+=`${ctLine()}<div class="foot"><button data-a="sound">Sound ${S.snd===false?'off':'on'}</button><button class="pri" data-a="close">Back to the dark</button></div>`;
  return h}
 function bagHTML(){const inDun=!!RUN,pm=S.b.reliquary;
  let h=`<h2>Pack</h2><p class="mute small">${H.bag.length}/${BAGMAX} slots. ${inDun?'Lose it all if you die. ':''}${pm?`Secure pouch ${H.pouch.length}/${pm}: survives death.`:'Build a Reliquary for a secure pouch.'}</p>`;
@@ -868,7 +937,7 @@ function bagActs(it,i){const inDun=!!RUN;let a='';
 
 /* ---------- guild ---------- */
 let TAB='hall';
-function show(id){screen=id;$('#guild').hidden=id!=='guild';$('#dun').hidden=id!=='dun'}
+function show(id){if(id!=='dun')stopAmb();screen=id;$('#guild').hidden=id!=='guild';$('#dun').hidden=id!=='dun'}
 function showGuild(tab){if(tab)TAB=tab;show('guild');renderGuild()}
 function purse(){$('#gname').textContent=S.guild;$('#gsub').textContent=`Planar expeditions · ${S.planes} gate${S.planes>1?'s':''} open`;$('#purse').innerHTML=`<div class="gold"><b>${S.gold}</b> gold</div><div><b>${S.shards}</b> ◆ shards</div>`}
 function renderGuild(){purse();document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===TAB));
@@ -884,12 +953,15 @@ function hallHTML(){const acc=PLANES[S.planes-1].acc;
  let h=gateSVG(acc);
  h+=H?`<div class="card"><div class="row2" style="align-items:center"><div><h3>${esc(H.name)}</h3><div class="small mute">Level ${H.lv} ${className(H)} · ${D(H).maxHP} HP · pack ${H.bag.length}/${BAGMAX}</div></div><button style="flex:none" data-a="tab" data-v="hero">Hero</button></div>${H.pts||needChoice()?'<p class="small" style="color:#c8a8ff">Unspent points or a path choice are waiting.</p>':''}</div>`
  :`<div class="card"><h3>No adventurer on the roster</h3><p class="small mute">The guild needs a body to send through the gate.</p><button class="pri" data-a="tab" data-v="hero">Recruit someone</button></div>`;
+ if(!S.offers&&!S.contract)genOffers();
+ h+=`<h2 style="margin-top:16px">Contract board</h2>`+(S.contract?`<div class="card" style="border-left:4px solid #8ff0b0">${ctLine()}<p class="small gold">Reward: ${S.contract.g} gold${S.contract.sh?` · ${S.contract.sh}◆`:''}</p><button data-a="ctdrop">Abandon contract</button></div>`
+  :`<p class="small mute">Take one contract. Complete it and extract to collect. If your hero dies, the contract is lost.</p>`+(S.offers||[]).map((c,i)=>`<div class="card"><p class="small" style="margin-top:0">${ctText(c)}</p><div class="row2" style="align-items:center"><span class="small gold">${c.g} gold${c.sh?` · ${c.sh}◆`:''}</span><button style="flex:none" data-a="ctake" data-v="${i}">Accept</button></div></div>`).join(''));
  h+=`<h2 style="margin-top:16px">The Gates</h2><p class="small mute">Find the return rune to extract and keep everything. Die, and your hero and all they carry are lost. Depth 3 of each plane holds its master; bring back its sigil to open the next gate.</p>`;
  h+=PLANES.map((p,i)=>{const open=i<S.planes;return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?'':' · sealed'}</div><p class="small">${open?p.d:`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
  h+=`<div class="card"><h3>Guild ledger</h3><div class="stats small"><div><span>Expeditions</span><b>${S.st.runs}</b></div><div><span>Extractions</span><b>${S.st.ext}</b></div><div><span>Fallen</span><b>${S.st.deaths}</b></div><div><span>Foes slain</span><b>${S.st.kills}</b></div></div></div>`;
  if(S.fallen.length)h+=`<div class="card"><h3>Wall of the Fallen</h3>${S.fallen.map(f=>`<p class="small"><b>${esc(f.n)}</b>, Lv ${f.lv} ${f.c}<br><span class="mute">${f.w}, by ${esc(f.by)}</span></p>`).join('')}</div>`;
  h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
- <div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
+ <div class="row2" style="margin-top:10px"><button data-a="sound">Sound: ${S.snd===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
  return h}
 let wipeArm=false;
 function genRecruits(){const b=S.b.barracks;S.recruits=[0,1,2].map(()=>{const bg=pick(BG),s={str:3,dex:3,int:3,vit:3};s[bg.l]+=2;for(let i=0;i<3+b*2;i++)s[pick(['str','dex','int','vit'])]++;return{name:pick(FIRST)+' '+pick(LAST),bg:bg.n,wt:bg.wt,s,lv:1+b}});save()}
@@ -914,22 +986,22 @@ function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class=
 function initDun(){if(!RUN.wv)decorate(RUN);TEX=buildTex(RUN.pi);buildLight();cam.x=RUN.px+.5;cam.y=RUN.py+.5;cam.a=dirA(RUN.dir);C=null;tw=null;busy=false;show('dun');initPT();
  $('#log').innerHTML=RUN.log.slice(-3).map(x=>`<div>${x}</div>`).join('');refreshDun();setTimeout(()=>{if(RUN&&!C&&!modalOpen)checkEngage()},300)}
 function deploy(pi){if(!H||pi>=S.planes)return;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
- RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);save();initDun()}
+ RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
 
 /* ---------- actions ---------- */
 const A={
  tab:v=>{TAB=v;wipeArm=false;renderGuild();$('#gmain').scrollTop=0},
  fwd:()=>move(0),back:()=>move(2),sl:()=>move(3),sr:()=>move(1),tl:()=>turn(-1),tr:()=>turn(1),
  ctx:()=>{if(busy||C)return;const o=objHere();if(o&&o.t==='exit')promptExit();else if(o&&o.t==='stairs')promptStairs();else{log('You wait, listening.');afterStep()}},
- map:()=>modal({render:()=>`<h2>${PLANES[RUN.pi].n} · Depth ${RUN.fl}</h2><canvas id="bigmap" width="${MW*14}" height="${MW*14}"></canvas><p class="small mute"><span style="color:${PLANES[RUN.pi].acc}">■</span> return rune · <span style="color:#e8e2d0">■</span> stairs · <span class="gold">■</span> chest · <span style="color:#5fa8ff">■</span> spring · <span style="color:#c0504a">●</span> nearby foe</p><div class="foot"><button class="pri" data-a="close">Close</button></div>`,after:()=>drawMap($('#bigmap'),14,true)}),
+ map:()=>modal({render:()=>`<h2>${PLANES[RUN.pi].n} · Depth ${RUN.fl}</h2><canvas id="bigmap" width="${MW*14}" height="${MW*14}"></canvas><p class="small mute"><span style="color:${PLANES[RUN.pi].acc}">■</span> return rune · <span style="color:#e8e2d0">■</span> stairs · <span class="gold">■</span> chest · <span style="color:#5fa8ff">■</span> spring · <span style="color:#c0504a">●</span> nearby foe</p>${ctLine()}<div class="foot"><button class="pri" data-a="close">Close</button></div>`,after:()=>drawMap($('#bigmap'),14,true)}),
  bag:()=>modal({render:bagHTML}),sheet:()=>modal({render:sheetHTML}),
  close:()=>nextModal(),
  extract:()=>extract(),descend:()=>descend(),
  atk:()=>act('atk'),defend:()=>act('defend'),flee:()=>act('flee'),ab:v=>act('ab',v),
  items:()=>{if(!C||C.lock)return;modal({render:()=>`<h2>Use an item</h2><p class="small mute">Uses your turn.</p>${H.bag.map((it,i)=>it.k==='cons'&&it.c!=='recall'?row(it,`<button data-a="cuse" data-v="${i}">Use</button>`):'').join('')}<div class="foot"><button data-a="close">Cancel</button></div>`})},
  cuse:v=>{const it=H.bag[+v];if(it&&C)useCombatItem(it)},
- ltake:v=>{const it=LOOT[+v];if(!it)return;if(addTo(H.bag,it,BAGMAX)){LOOT.splice(+v,1);if(!LOOT.length){nextModal();return}}else log('Your pack is full.');refreshModal();save()},
- lall:()=>{while(LOOT.length&&addTo(H.bag,LOOT[0],BAGMAX))LOOT.shift();if(LOOT.length){log('Your pack is full.');refreshModal()}else nextModal();save()},
+ ltake:v=>{const it=LOOT[+v];if(!it)return;if(addTo(H.bag,it,BAGMAX)){LOOT.splice(+v,1);ctCheck();if(!LOOT.length){nextModal();return}}else log('Your pack is full.');refreshModal();save()},
+ lall:()=>{while(LOOT.length&&addTo(H.bag,LOOT[0],BAGMAX))LOOT.shift();ctCheck();if(LOOT.length){log('Your pack is full.');refreshModal()}else nextModal();save()},
  lclose:()=>{LOOT=[];nextModal()},
  equip:v=>{const it=H.bag[+v];if(!it)return;const s=SLOT[it.k],old=H.eq[s];H.eq[s]=it;H.bag.splice(+v,1);if(old)H.bag.push(old);H.unl=false;fixHP();upd()},
  uneq:v=>{const it=H.eq[v];if(!it)return;if(H.bag.length<BAGMAX)H.bag.push(it);else if(!RUN&&S.vault.length<vaultMax())S.vault.push(it);else{log('No room in your pack.');return}H.eq[v]=null;fixHP();upd()},
@@ -952,6 +1024,9 @@ const A={
   S.hero=H=h;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;S.recruits=null;upd();if(H.pts||needChoice())modal({render:sheetHTML})},
  reroll:()=>{genRecruits();upd()},
  deploy:v=>deploy(+v),
+ ctake:v=>{const c=S.offers&&S.offers[+v];if(!c)return;S.contract=c;S.offers=null;snd('contract');upd()},
+ ctdrop:()=>{S.contract=null;genOffers();upd()},
+ sound:()=>{S.snd=!S.snd;if(!S.snd)stopAmb();else if(screen==='dun')startAmb();upd()},
  stat:v=>{if(!H||H.pts<1)return;H.pts--;H.s[v]++;if(v==='vit')H.hp+=6;if(v==='int')H.en+=2;upd()},
  path:v=>{if(!H||H.path)return;H.path=v;for(const[k,n]of Object.entries(PATHS[v].b))H.s[k]+=n;const d=D(H);H.hp=Math.min(d.maxHP,H.hp+10);if(RUN)log(`You walk the path of the <b>${PATHS[v].n}</b>.`);upd()},
  spec:v=>{if(!H||H.spec||H.lv<6)return;H.spec=v;if(RUN)log(`You become a <b>${SPECS[v].n}</b>.`);upd()},
@@ -969,11 +1044,12 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <p><b>Extract</b> by finding the glowing <b>return rune</b> on each depth. You keep everything you carry. <b>Stairs</b> lead deeper: stronger foes, better loot.</p>
  <p><b>Die</b> and that hero is gone, along with everything they wore and carried. Your vault, gold, shards and buildings stay. Build the Reliquary for a secure pouch that survives death.</p>
  <p><b>Grow</b>: everyone starts as a Recruit. At level 3 choose a path (Sellsword, Arcanist, Cutpurse, Arquebusier), at level 6 a specialisation that locks in new abilities.</p>
+ <p><b>Contracts</b> on the guild board pay extra gold and shards. Specialists unlock a third, signature ability at level 9.</p>
  <p><b>Progress</b>: the master of each plane waits at depth 3. Extract with its sigil to open the next gate.</p>
  <div class="foot"><button class="pri" data-a="close">Begin</button></div>`}
 
 /* ---------- input ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
+document.addEventListener('click',e=>{if(screen==='dun'&&!SFX.amb)startAmb();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&cur&&!cur.sticky)nextModal()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(screen!=='dun'||modalOpen)return;
  const k=e.key.toLowerCase(),m={arrowup:'fwd',w:'fwd',arrowdown:'back',s:'back',arrowleft:'tl',arrowright:'tr',q:'sl',e:'sr',a:'tl',d:'tr',m:'map',i:'bag',' ':'ctx'};
