@@ -18,91 +18,117 @@
    PICTURE: the raycast dungeon itself; in the hall, the planar gate glowing over the city
    COLOUR and TYPE: iron-black, bone ink, verdigris accent, blood and lapis bars; Cinzel + Alegreya Sans
    LAYOUT: one phone column: HUD, view, log, thumb controls; guild = header, ledger, tab bar */
-:root{color-scheme:dark;--bg:#111216;--pan:#1a1c22;--pan2:#23262e;--line:#33373f;--ink:#ece6d8;--mute:#a39f96;--acc:#4fc0a0;--gold:#e7b955;--hp:#cf463b;--en:#3d8fe0;--xp:#9a7be0}
+:root{color-scheme:dark;--bg:#0d0b09;--ink:#ecdfc4;--mute:#a8987a;--acc:#5fc4a4;--gold:#e6b856;--hp:#c0392b;--en:#3b7fd0;--xp:#9a7be0;--line:#4a3f2e;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+ --rivets:radial-gradient(circle at 7px 7px,#d9b866 0,#8a6a2e 1.8px,#2a1f10 2.8px,transparent 3.4px),radial-gradient(circle at calc(100% - 7px) 7px,#d9b866 0,#8a6a2e 1.8px,#2a1f10 2.8px,transparent 3.4px),radial-gradient(circle at 7px calc(100% - 7px),#d9b866 0,#8a6a2e 1.8px,#2a1f10 2.8px,transparent 3.4px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#d9b866 0,#8a6a2e 1.8px,#2a1f10 2.8px,transparent 3.4px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
-button{font:inherit;color:inherit;background:var(--pan2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
-button:active{transform:translateY(1px);background:#2d3139}
-button:disabled{opacity:.38;cursor:default}
-button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-button.pri{background:#1d5747;border-color:#2f8a72}
-button.warn{background:#5a2420;border-color:#8a3a33}
-textarea{font:13px/1.3 ui-monospace,monospace;width:100%;height:120px;color:var(--ink);background:#0d0e12;border:1px solid var(--line);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text;word-break:break-all}
-input{font:inherit;font-size:16px;color:var(--ink);background:#0d0e12;border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
-h1,h2,h3{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:800;line-height:1.08;margin:0 0 6px;text-wrap:balance}
-h2{font-size:22px}h3{font-size:17px}
+html,body{margin:0;height:100%;background:var(--noise),radial-gradient(ellipse at 50% -10%,#2e271d,#0d0b09 70%) fixed;color:var(--ink);font:16px/1.45 "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button{font:inherit;font-variant:small-caps;letter-spacing:.03em;color:#eedfbd;background:var(--noise),linear-gradient(#3e362b,#241f18);border:1px solid #66553a;border-radius:5px;min-height:44px;padding:8px 12px;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,228,170,.16),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 0 #070504;text-shadow:0 1px 0 #000}
+button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.65)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--noise),linear-gradient(#2f6c58,#173b30);border-color:#5aa88c;color:#eafff5}
+button.warn{background:var(--noise),linear-gradient(#6f2a20,#3a1410);border-color:#a3503e}
+textarea{font:13px/1.3 ui-monospace,monospace;width:100%;height:120px;color:var(--ink);background:#0b0907;border:1px solid var(--line);border-radius:6px;padding:8px;-webkit-user-select:text;user-select:text;word-break:break-all}
+input{font:inherit;font-size:16px;color:var(--ink);background:#0b0907;border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;box-shadow:inset 0 2px 4px #000}
+h1,h2,h3{font-weight:700;line-height:1.08;margin:0 0 6px;text-wrap:balance;font-variant:small-caps;letter-spacing:.03em;color:#e9c46a;background:linear-gradient(#fbe3a0,#d39a3c 55%,#9a6420);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000)}
+h2{font-size:23px;display:flex;align-items:center;gap:10px}
+h2::after{content:'';flex:1;height:2px;min-width:20px;background:linear-gradient(90deg,#9a7430,transparent);border-radius:2px}
+h3{font-size:18px}
+h3 .tag,h2 .tag{-webkit-text-fill-color:currentColor}
 p{margin:4px 0 8px}
 .mute{color:var(--mute)}.small{font-size:14px}.gold{color:var(--gold)}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);max-width:560px;margin:0 auto}
 .screen[hidden]{display:none}
-.r0{color:#d2cec4}.r1{color:#74b6ff}.r2{color:#f2c94c}.r3{color:#ff7d45}.rv{color:#d993f2}.r4{color:#3fe0c5}
+.r0{color:#d2cec4}.r1{color:#7ab9ff}.r2{color:#f2c94c}.r3{color:#ff7d45}.r4{color:#3fe0c5}.rv{color:#d993f2}.rl{color:#e8d3a0}
+.ic{width:42px;height:42px;flex:none;border-radius:5px;background:radial-gradient(#2a241b,#0e0b08);border:1px solid #4a3f2e;box-shadow:inset 0 0 6px #000}
+.ic.s{width:26px;height:26px;vertical-align:middle;margin-right:6px}
 /* dungeon */
-.hud{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px;padding:8px 12px 6px;font-size:13px;flex:none}
-.hud b{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:14px}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;padding:8px 12px 7px;font-size:13px;flex:none;background:var(--noise),linear-gradient(#2a241c,#15110c);border-bottom:2px solid #5a4a30;box-shadow:0 2px 0 #000}
+.hud b{font-size:15px;font-variant:small-caps;color:#f0d79a}
 .hud .row{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
-.bar{height:9px;background:#050506;border-radius:5px;overflow:hidden;border:1px solid #2c2f36;margin-top:2px}
-.bar i{display:block;height:100%;background:var(--hp);transition:width .25s}
-.bar.en i{background:var(--en)}.bar.xp i{background:var(--xp)}
-.vwrap{flex:1;min-height:200px;display:flex;background:#000;border-block:2px solid #2a2d34}
-.vw{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none}
+.bar{height:11px;background:#080605;border-radius:6px;overflow:hidden;border:1px solid #6b5a3c;margin-top:2px;box-shadow:inset 0 2px 3px #000}
+.bar i{display:block;height:100%;background:linear-gradient(#ff8070,#c0392b 45%,#6e140e);transition:width .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.bar.en i{background:linear-gradient(#8ac4ff,#2f6fc8 45%,#163a78)}.bar.xp i{background:linear-gradient(#cdb6ff,#7a5ad8 50%,#3e2a80)}
+.vwrap{flex:1;min-height:200px;display:flex;background:linear-gradient(#3a3125,#18130d);padding:5px;box-shadow:inset 0 0 0 1px #7a6440,inset 0 0 0 4px #1a140d,inset 0 0 0 5px #5a4a30}
+.vw{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none;border-radius:3px;box-shadow:0 0 0 1px #000}
+.vw::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#c9a24a 0 2px,transparent 2px) 4px 4px/22px 22px no-repeat,linear-gradient(225deg,#c9a24a 0 2px,transparent 2px) calc(100% - 4px) 4px/22px 22px no-repeat,linear-gradient(45deg,#c9a24a 0 2px,transparent 2px) 4px calc(100% - 4px)/22px 22px no-repeat,linear-gradient(315deg,#c9a24a 0 2px,transparent 2px) calc(100% - 4px) calc(100% - 4px)/22px 22px no-repeat;opacity:.7}
 #view{width:100%;height:100%;image-rendering:pixelated;display:block}
-#mini{position:absolute;right:6px;top:6px;width:76px;height:76px;border-radius:6px;background:rgba(0,0,0,.55);image-rendering:pixelated}
-#comp{position:absolute;right:6px;top:86px;width:76px;text-align:center;font:700 13px "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;color:#d8cfb8;text-shadow:0 1px 2px #000}
-#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.5))}
+#mini{position:absolute;right:8px;top:8px;width:80px;height:80px;border-radius:50%;background:rgba(0,0,0,.6);image-rendering:pixelated;border:2px solid #8a6a2e;box-shadow:0 0 0 2px #1a140d,0 2px 8px #000}
+#comp{position:absolute;right:8px;top:92px;width:80px;text-align:center;font:700 14px "Palatino Linotype",Georgia,serif;color:#f0d79a;text-shadow:0 1px 2px #000}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.6))}
 #flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(transparent 35%,rgba(210,20,20,.65));opacity:0}
 #flash.on{animation:fl .45s}
 @keyframes fl{0%{opacity:1}100%{opacity:0}}
 #fx{position:absolute;inset:0;pointer-events:none}
-.flt{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:800 24px "Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;text-shadow:0 2px 0 #000,0 0 8px #000;animation:up .95s forwards;white-space:nowrap}
-.flt.h{color:#ff6a5a}.flt.g{color:#8ff0b0}.flt.c{color:#ffd24a;font-size:30px}.flt.m{color:#bbb}
+.flt{position:absolute;left:50%;top:38%;transform:translateX(-50%);font:800 26px "Palatino Linotype",Georgia,serif;text-shadow:0 2px 0 #000,0 0 8px #000;animation:up .95s forwards;white-space:nowrap}
+.flt.h{color:#ff6a5a}.flt.g{color:#8ff0b0}.flt.c{color:#ffd24a;font-size:32px}.flt.m{color:#ddd}
 @keyframes up{to{transform:translate(-50%,-56px);opacity:0}}
-#ebar{position:absolute;left:8px;right:90px;top:8px;background:rgba(0,0,0,.6);border-radius:8px;padding:5px 8px;font-size:13px}
+#ebar{position:absolute;left:10px;right:98px;top:10px;background:var(--noise),linear-gradient(rgba(40,30,20,.9),rgba(20,14,10,.9));border:1px solid #8a6a2e;border-radius:4px;padding:5px 9px;font-size:13px;box-shadow:0 2px 6px #000}
 #ebar[hidden]{display:none}
-#ebar .bar i{background:#c0392b}
-.log{padding:6px 12px 0;font-size:14px;line-height:1.35;color:var(--mute);height:62px;overflow:hidden;flex:none}
-.log div:last-child{color:var(--ink)}
-.ctrl{flex:none;padding:6px 10px 10px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;min-height:0}
-.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.tools button{font-size:14px;padding:6px 4px}
-.tools button.ctx{background:#1d5747;border-color:#2f8a72}
+#ebar .bar i{background:linear-gradient(#ff7a6a,#9a1c12)}
+.log{padding:7px 14px 0;font-size:14px;font-style:italic;line-height:1.35;color:#a8987a;height:66px;overflow:hidden;flex:none;background:linear-gradient(#17120d,#0f0c09);border-bottom:1px solid #3a3022}
+.log div:last-child{color:#f0e2c2}
+.log b{font-style:normal}
+.ctrl{flex:none;padding:8px 10px 10px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;min-height:0;background:var(--noise),linear-gradient(#1c1813,#100d0a)}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tools button{font-size:14px;padding:6px 2px}
+.tools button.ctx{background:var(--noise),linear-gradient(#2f6c58,#173b30);border-color:#5aa88c}
+.tools button.aim{background:var(--noise),linear-gradient(#7a3a1c,#3e1a0c);border-color:#d0763a;color:#fff0dc;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 12px rgba(255,140,60,.7),inset 0 1px 0 rgba(255,228,170,.16)}}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pad button{min-height:56px;font-size:24px;line-height:1}
+.pad button{min-height:56px;font-size:26px;line-height:1;background:var(--noise),linear-gradient(#45403a,#24211d);border-color:#5f574c;color:#e8dcc0;border-radius:8px}
 .cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cgrid button{min-height:52px;font-size:15px;line-height:1.15}
-.cgrid button small{display:block;font-size:12px;color:var(--mute)}
-.cgrid .atk{background:#5a2420;border-color:#8a3a33}
+.cgrid button{min-height:54px;font-size:15px;line-height:1.15}
+.cgrid .ic.s{float:left;margin:2px 4px 0 0}
+.cgrid button small{display:block;font-size:12px;color:#b9a682;font-variant:normal;letter-spacing:0}
+.cgrid .atk{background:var(--noise),linear-gradient(#6f2a20,#3a1410);border-color:#a3503e}
 /* guild */
-.gh{padding:12px 14px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex:none}
-.gh h1{font-size:24px}
-.purse{text-align:right;font-size:14px;white-space:nowrap}
-.main{flex:1;overflow-y:auto;padding:0 14px 18px;-webkit-overflow-scrolling:touch}
-nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--pan);flex:none}
-nav.tabs button{border:0;border-radius:0;background:none;font-size:13px;min-height:54px;color:var(--mute);padding:4px}
-nav.tabs button.on{color:var(--acc);box-shadow:inset 0 2px 0 var(--acc)}
-.card{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.gh{padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex:none;background:var(--noise),linear-gradient(#2a231a,#15110c);border-bottom:2px solid #5a4a30;box-shadow:0 2px 0 #000}
+.gh h1{font-size:25px}
+.purse{text-align:right;font-size:14px;white-space:nowrap;background:#0d0a07;border:1px solid #5a4a30;border-radius:6px;padding:4px 10px;box-shadow:inset 0 2px 4px #000}
+.main{flex:1;overflow-y:auto;padding:4px 14px 18px;-webkit-overflow-scrolling:touch}
+nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:2px solid #5a4a30;background:var(--noise),linear-gradient(#241e17,#120e0a);flex:none}
+nav.tabs button{border:0;border-radius:0;background:none;box-shadow:none;font-size:13px;min-height:58px;color:#9a8a6c;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button.on{color:#f0d79a;background:radial-gradient(ellipse at 50% 0,rgba(230,184,86,.22),transparent 70%);box-shadow:inset 0 2px 0 #e6b856}
+.card{position:relative;background:var(--rivets),var(--noise),linear-gradient(#26211a,#18140f);border:1px solid #4e4230;border-radius:4px;padding:14px 16px;margin:12px 0;box-shadow:inset 0 0 0 1px #0b0907,inset 0 0 26px rgba(0,0,0,.55),0 3px 0 #060403}
 .card.lock{opacity:.55}
-.gate{width:100%;display:block;border-radius:12px;margin-top:6px}
-.item{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
+.tome{position:relative;margin:12px 0;padding:16px 18px;border-radius:3px;color:#2a1d10;background:var(--noise),radial-gradient(ellipse at 50% 40%,#eadbb4,#c9b283 80%,#a8905e);box-shadow:inset 0 0 30px rgba(90,60,20,.45),0 3px 0 #060403,0 0 0 1px #5a4524}
+.tome h3{-webkit-text-fill-color:#5a2c10;background:none;filter:none;color:#5a2c10}
+.tome .tome-k{color:#7a5a30;font-variant:small-caps;letter-spacing:.05em}
+.tome .quote{font-style:italic}
+.tome .quote span{display:block;font-style:normal;font-size:13px;color:#6a4a24;margin-top:4px}
+.tome button{background:linear-gradient(#5a3a1c,#3a2410);border-color:#2a1a0a;color:#f6e4bc;width:100%}
+.gate{width:100%;display:block;border-radius:4px;margin-top:8px;border:2px solid #5a4a30;box-shadow:0 3px 0 #000}
+.item{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px dashed #3e3426}
 .item:first-of-type{border-top:0}
+.item .tx{flex:1}
 .item .nm{font-weight:700}
 .item .ln{font-size:13px;color:var(--mute)}
-.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:60%}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:48%}
 .acts button{min-height:40px;padding:4px 10px;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:15px}
 .stats div{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .stats button{min-height:34px;padding:0 10px}
 .row2{display:flex;gap:8px;flex-wrap:wrap}.row2>*{flex:1}
-.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:20px;background:#2a2e36;color:var(--mute);margin-right:4px}
-/* modal */
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:3px;background:#2a231a;border:1px solid #4e4230;color:#cbb894;margin-right:4px;font-style:normal}
+/* modal = an open codex */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 #modal[hidden]{display:none}
-.sheet{background:var(--pan);border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;padding:18px 16px calc(16px + env(safe-area-inset-bottom));animation:rise .2s ease-out}
+.sheet{position:relative;background:var(--noise),linear-gradient(#2c2219,#18120c);border:2px solid #8a6a2e;border-bottom:0;border-radius:12px 12px 0 0;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;padding:22px 18px calc(16px + env(safe-area-inset-bottom));animation:rise .2s ease-out;box-shadow:inset 0 0 0 4px #18120c,inset 0 0 0 5px #5a4524,0 -10px 40px #000}
+.sheet::before{content:'❦';position:absolute;top:3px;left:50%;transform:translateX(-50%);color:#c9a24a;font-size:15px}
 @keyframes rise{from{transform:translateY(30px);opacity:0}}
-.sheet .foot{display:flex;gap:8px;margin-top:12px}.sheet .foot>*{flex:1}
-#bigmap{width:100%;max-width:420px;display:block;margin:6px auto;image-rendering:pixelated;border-radius:8px;background:#000}
-.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px}
-.choice b{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif}
-@media (prefers-reduced-motion:reduce){.sheet,.flt,#flash.on{animation:none}}
+.sheet .foot{display:flex;gap:8px;margin-top:14px}.sheet .foot>*{flex:1}
+.prose p{margin:0 0 10px}
+.quote{font-style:italic}
+.page{background:linear-gradient(#e6d6ae,#c9b283);color:#2a1d10;border-radius:3px;padding:10px 12px;margin:8px 0;font-size:14px;box-shadow:inset 0 0 14px rgba(90,60,20,.4)}
+.page b{color:#5a2c10}
+.page.lost{background:#1a150f;color:#6a5a40;box-shadow:inset 0 0 0 1px #3a3022;font-style:italic}
+#bigmap{width:100%;max-width:420px;display:block;margin:6px auto;image-rendering:pixelated;border-radius:6px;background:#000;border:2px solid #5a4a30}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;font-variant:normal;letter-spacing:0}
+.choice b{font-variant:small-caps;color:#f0d79a}
+@media (prefers-reduced-motion:reduce){.sheet,.flt,#flash.on,.tools button.aim{animation:none}}
 </style>
 </head>
 <body>
@@ -110,7 +136,7 @@ nav.tabs button.on{color:var(--acc);box-shadow:inset 0 2px 0 var(--acc)}
   <div class="gh"><div><h1 id="gname">The Lantern Guild</h1><div class="small mute" id="gsub"></div></div><div class="purse" id="purse"></div></div>
   <div class="main" id="gmain"></div>
   <nav class="tabs" id="tabs">
-    <button data-a="tab" data-v="hall">Hall</button><button data-a="tab" data-v="hero">Hero</button><button data-a="tab" data-v="vault">Vault</button><button data-a="tab" data-v="market">Market</button><button data-a="tab" data-v="build">Build</button>
+    <button data-a="tab" data-v="hall"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/><path d="M12 4V1l3 1-3 1"/></svg>Hall</button><button data-a="tab" data-v="hero"><svg viewBox="0 0 24 24"><path d="M6 11a6 6 0 0 1 12 0v4H6z"/><path d="M6 15v4h4v-3M18 15v4h-4v-3"/><path d="M12 5v10"/></svg>Hero</button><button data-a="tab" data-v="vault"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M3 9a9 5 0 0 1 18 0M11 13h2v3h-2zM3 13h18"/></svg>Vault</button><button data-a="tab" data-v="market"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg>Market</button><button data-a="tab" data-v="build"><svg viewBox="0 0 24 24"><path d="M14 6l4 4-9 9-4-4z"/><path d="M14 6l3-3 4 4-3 3M4 20l1-4"/></svg>Build</button>
   </nav>
 </section>
 <section id="dun" class="screen" hidden>
@@ -163,7 +189,7 @@ const ARM=[['Padded Gambeson',2,0],['Brigandine',3,3],['Mail Hauberk',5,6],['Pla
 const TRK=['Ring','Amulet','Charm','Signet','Talisman'];
 const AFX={str:['Brutal',' of the Ox'],dex:['Swift',' of the Fox'],int:['Arcane',' of Stars'],vit:['Stalwart',' of the Bear'],crit:['Keen',' of Ruin'],ls:['Vampiric',' of Thirst'],hp:['Hale',' of Vigor'],en:['Focused',' of the Mind']};
 const BN={str:'Str',dex:'Dex',int:'Int',vit:'Vit',crit:'crit',ls:'lifesteal',hp:'HP',en:'energy'};
-const CONS={potion:{n:'Healing Draught',p:25,d:'Restore 45% of max HP.'},tonic:{n:'Ether Tonic',p:20,d:'Restore 8 energy.'},bomb:{n:'Powder Bomb',p:35,d:'Thrown in combat: heavy fire damage.',alch:1},recall:{n:'Recall Scroll',p:140,d:'Out of combat: extract to the guild at once.',alch:2}};
+const CONS={potion:{n:'Healing Draught',p:25,d:'Restore 45% of max HP.'},tonic:{n:'Ether Tonic',p:20,d:'Restore 8 energy.'},bomb:{n:'Powder Bomb',p:35,d:'Thrown in combat: heavy fire damage.',alch:1},recall:{n:'Recall Scroll',p:140,d:'Out of combat: extract to the guild at once.',alch:2},knives:{n:'Throwing Knives',p:18,d:'A bundle of 5. Throw at foes up to 3 paces away, before they reach you.'}};
 const AB={
  power:{n:'Power Strike',c:4,d:'Crushing blow: 180% damage, +10% to hit.'},
  bolt:{n:'Arc Bolt',c:3,d:'Never misses, ignores armor. Scales with Int and staff.'},
@@ -226,9 +252,9 @@ const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Gr
 const BG=[{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';
+const KEY='lanternGuild.v1';const VERSION='20261122-183437';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
-function fresh(){return{snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
+function fresh(){return{lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const t=localStorage.getItem(KEY);if(t){S=Object.assign(fresh(),JSON.parse(t));}}catch(e){}if(!S)S=fresh();H=S.hero;RUN=S.run}
 const nid=()=>S.uid++;
@@ -292,12 +318,12 @@ function starter(wt){const b=WEAP[wt][0];const it={id:nid(),k:'w',r:0,il:1,b:{},
 function cons(c,q=1){return{id:nid(),k:'cons',c,n:CONS[c].n,q}}
 function addTo(list,it,max){if(it.k==='cons'){const e=list.find(x=>x.k==='cons'&&x.c===it.c);if(e){e.q+=it.q;return true}}if(list.length>=max)return false;list.push(it);return true}
 function bstr(b){return Object.entries(b||{}).map(([k,v])=>`+${v}${k==='crit'||k==='ls'?'%':''} ${BN[k]}`).join(' · ')}
-function iname(it){return`<span class="${it.k==='val'?'rv':'r'+(it.r||0)}">${esc(it.n)}${it.q>1?' ×'+it.q:''}</span>`}
+function iname(it){return`<span class="${it.k==='val'?'rv':it.k==='lore'?'rl':'r'+(it.r||0)}">${esc(it.n)}${it.q>1?' ×'+it.q:''}</span>`}
 function iline(it){
  let s='';
  if(it.k==='w')s=`${WTN[it.wt]} · ${it.d[0]}–${it.d[1]} dmg${it.sp?` · +${it.sp} spell`:''}`;
  else if(it.k==='a')s=`Armor ${it.ar}`;else if(it.k==='t')s='Trinket';
- else if(it.k==='cons')s=CONS[it.c].d;else if(it.k==='val')s='Valuable · sell at the guild';
+ else if(it.k==='cons')s=CONS[it.c].d;else if(it.k==='val')s='Valuable · sell at the guild';else if(it.k==='lore')s="A page of Aldis Venn's journal · extract with it to add it to the Chronicle";
  const b=bstr(it.b);return s+(b?(s?' · ':'')+b:'')+(it.ud?` · <i style="color:#3fe0c5">${it.ud}</i>`:'');
 }
 const sellP=it=>it.k==='cons'?Math.round(CONS[it.c].p*.4)*it.q:it.k==='val'&&H&&H.spec==='transmuter'?Math.round(it.v*1.5):it.v;
@@ -648,7 +674,7 @@ function goldG(c,x0,x1){const g=c.createLinearGradient(x0,0,x1,0);g.addColorStop
 const DRIP={col:'120,255,90',add:1,a:1,s:1.6};
 function edgeFx(c,w,L){if(!w.u)return;
  if(w.u==='burn'||w.u==='poison'){const col=w.u==='burn'?'rgba(255,120,30,.85)':'rgba(120,255,90,.75)';c.save();c.globalCompositeOperation='lighter';c.strokeStyle=col;c.lineWidth=2.5;c.beginPath();c.moveTo(-5,-8);c.lineTo(0,-L);c.lineTo(5,-8);c.stroke();c.restore();
-  if(Math.random()<.35){const p=pt(c,(Math.random()-.5)*8,-10-Math.random()*(L-14));PT.push(w.u==='burn'?{x:p.x,y:p.y,vx:(Math.random()-.5)*10,vy:-25-Math.random()*25,life:.5+Math.random()*.4,age:0,def:SPARK}:{x:p.x,y:p.y,vx:0,vy:30+Math.random()*20,life:.6,age:0,def:DRIP})}}
+  if(!ICON&&Math.random()<.35){const p=pt(c,(Math.random()-.5)*8,-10-Math.random()*(L-14));PT.push(w.u==='burn'?{x:p.x,y:p.y,vx:(Math.random()-.5)*10,vy:-25-Math.random()*25,life:.5+Math.random()*.4,age:0,def:SPARK}:{x:p.x,y:p.y,vx:0,vy:30+Math.random()*20,life:.6,age:0,def:DRIP})}}
  if(w.u==='leech'){c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.35+Math.sin(performance.now()/300)*.15;glowC(c,0,-L,22,'rgba(255,220,120,.9)');c.restore()}}
 function drawBlade(c,w){const tr=tierOf(w),L=[60,76,98,106][tr],bw=[5,5.5,6.5,8][tr],gl=tr>=2?32:20;
  c.fillStyle='#3d2614';c.fillRect(-3,0,6,gl);c.fillStyle='#1e120a';for(let y=2;y<gl;y+=4)c.fillRect(-3,y,6,1.5);
@@ -689,7 +715,7 @@ function drawDagger(c,w){const tr=tierOf(w);let L;
  else{L=46;c.fillStyle='#2a1a10';c.fillRect(-2.5,0,5,15);c.fillStyle=goldG(c,-10,10);c.beginPath();c.moveTo(-6,-3);c.quadraticCurveTo(-12,-8,-10,-2);c.lineTo(10,-1);c.lineTo(6,-5);c.fill();glowOn(c,w);c.fillStyle=darkSteel(c,-5,5);c.beginPath();c.moveTo(-3,-4);
   for(let y=-4;y>-L+6;y-=6)c.lineTo((((y/6)|0)%2?-5:-1.5),y);c.lineTo(0,-L);for(let y=-L+6;y<-4;y+=6)c.lineTo((((y/6)|0)%2?5:1.5),y);c.lineTo(3,-4);c.fill();c.strokeStyle='rgba(200,210,230,.25)';c.lineWidth=.6;for(let y=-8;y>-L+8;y-=4){c.beginPath();c.moveTo(-2,y);c.lineTo(2,y-2);c.stroke()}}
  c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=.8;c.beginPath();c.moveTo(1.5,-5);c.lineTo(0,-L);c.stroke();edgeFx(c,w,L);VM.tip=pt(c,0,-L)}
-function orbCol(){return H.path==='lux'?'#ffd86a':H.path==='alc'?'#8dff6a':H.spec==='pyro'?'#ff8a3d':H.spec==='walker'?'#c79bff':H.path==='arc'?'#7fc8ff':'#9fe0c8'}
+function orbCol(){if(!H)return'#9fe0c8';return H.path==='lux'?'#ffd86a':H.path==='alc'?'#8dff6a':H.spec==='pyro'?'#ff8a3d':H.spec==='walker'?'#c79bff':H.path==='arc'?'#7fc8ff':'#9fe0c8'}
 function drawStaff(c,w,t,pow){const tr=tierOf(w),L=168+tr*6,oc=orbCol(),oy=-L-10;
  if(tr===0){c.strokeStyle='#5a3a20';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(0,80);for(let y=80;y>-L;y-=20)c.lineTo(Math.sin(y*.09)*2.5,y);c.stroke();c.strokeStyle='#3a2414';c.lineWidth=2;c.beginPath();c.moveTo(-2,60);c.lineTo(-1,-L*.6);c.stroke();
   c.strokeStyle='#5a3a20';c.lineWidth=4;c.beginPath();c.moveTo(0,-L);c.quadraticCurveTo(-12,-L-8,-8,-L-22);c.moveTo(0,-L);c.quadraticCurveTo(10,-L-10,7,-L-24);c.stroke();c.lineCap='butt';
@@ -703,11 +729,11 @@ function drawStaff(c,w,t,pow){const tr=tierOf(w),L=168+tr*6,oc=orbCol(),oy=-L-10
  c.save();c.globalCompositeOperation='lighter';c.globalAlpha=.55;const g=c.createRadialGradient(0,oy,0,0,oy,r*4*pu);g.addColorStop(0,oc);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(0,oy,r*4*pu,0,7);c.fill();c.restore();
  const g2=c.createRadialGradient(-2,oy-3,1,0,oy,r);g2.addColorStop(0,'#fff');g2.addColorStop(.5,oc);g2.addColorStop(1,shade(oc,.4));c.fillStyle=g2;c.beginPath();if(tr===0){c.moveTo(0,oy-r*1.4);c.lineTo(r,oy);c.lineTo(0,oy+r*1.2);c.lineTo(-r,oy)}else c.arc(0,oy,r,0,7);c.fill();
  if(tr===3){const a=t/700;c.strokeStyle='rgba(230,215,255,.8)';c.lineWidth=1.5;c.beginPath();c.ellipse(0,oy,r*2.2,r*.7,Math.sin(a)*.4,0,7);c.stroke();c.fillStyle='#fff';for(let i=0;i<3;i++){const b=a*2+i*2.1;c.beginPath();c.arc(Math.cos(b)*r*2.2,oy+Math.sin(b)*r*.7,1.8,0,7);c.fill()}}
- if(w.u==='mana'&&Math.random()<.3){const p=pt(c,(Math.random()-.5)*30,oy+(Math.random()-.5)*30);PT.push({x:p.x,y:p.y,vx:0,vy:-8,life:.8,age:0,def:{col:'240,230,255',add:1,a:1,s:1.5}})}
+ if(!ICON&&w.u==='mana'&&Math.random()<.3){const p=pt(c,(Math.random()-.5)*30,oy+(Math.random()-.5)*30);PT.push({x:p.x,y:p.y,vx:0,vy:-8,life:.8,age:0,def:{col:'240,230,255',add:1,a:1,s:1.5}})}
  VM.tip=pt(c,0,oy)}
 function drawPistol(c,w,t){const tr=tierOf(w);
  if(tr===0){const L=34;c.fillStyle=woodG(c,-3,3);c.fillRect(-3,-6,6,40);c.fillStyle='#3a3d42';c.beginPath();c.roundRect(-6.5,-L,13,L-2,3);c.fill();c.fillStyle='#24262a';for(const y of[-L+3,-L*.55,-8])c.fillRect(-7,y,14,3);c.fillStyle='#111';c.beginPath();c.arc(0,-L,4,0,7);c.fill();
-  const em=.6+.4*Math.sin(t/110);c.save();c.globalCompositeOperation='lighter';c.fillStyle=`rgba(255,120,30,${em})`;c.beginPath();c.arc(6,-12,2.4,0,7);c.fill();c.restore();if(Math.random()<.05){const p=pt(c,6,-14);PT.push({x:p.x,y:p.y,vx:(Math.random()-.5)*4,vy:-10,life:1.2,age:0,def:SMOKE,r:1.4})}VM.tip=pt(c,0,-L);return}
+  const em=.6+.4*Math.sin(t/110);c.save();c.globalCompositeOperation='lighter';c.fillStyle=`rgba(255,120,30,${em})`;c.beginPath();c.arc(6,-12,2.4,0,7);c.fill();c.restore();if(!ICON&&Math.random()<.05){const p=pt(c,6,-14);PT.push({x:p.x,y:p.y,vx:(Math.random()-.5)*4,vy:-10,life:1.2,age:0,def:SMOKE,r:1.4})}VM.tip=pt(c,0,-L);return}
  const L=50;c.fillStyle=woodG(c,-5,5);c.beginPath();c.moveTo(-4,-8);c.lineTo(5,-8);c.quadraticCurveTo(10,10,4,26);c.lineTo(-5,24);c.quadraticCurveTo(0,8,-4,-8);c.fill();c.fillStyle='#c9a24a';c.beginPath();c.arc(-1,26,4,0,7);c.fill();
  c.fillStyle='#5a5f66';c.fillRect(-6,-20,12,14);c.fillStyle=goldG(c,1,11);c.beginPath();c.arc(6,-13,5.5,0,7);c.fill();c.strokeStyle='#6b5020';c.lineWidth=1;for(let i=0;i<6;i++){const a=i*Math.PI/3+t/900;c.beginPath();c.moveTo(6,-13);c.lineTo(6+Math.cos(a)*5,-13+Math.sin(a)*5);c.stroke()}
  glowOn(c,w);c.fillStyle=steel(c,-4.5,4.5);c.beginPath();c.moveTo(-4.5,-18);c.lineTo(-3.5,-L);c.lineTo(3.5,-L);c.lineTo(4.5,-18);c.fill();c.shadowBlur=0;c.fillStyle='#c9a24a';for(const k of[.35,.7])c.fillRect(-4.5,-18-(L-18)*k,9,2.5);c.fillStyle='#3a3f46';c.fillRect(-4.5,-L-3,9,4);VM.tip=pt(c,0,-L-3)}
@@ -747,7 +773,7 @@ function drawVM(t){if(!H)return;const c=ctx,B=RH,w=H.eq.weapon,wt=w?w.wt:'fist',
  if(VM.hurt>t){bx+=(Math.random()-.5)*10;by+=Math.random()*8}
  let an={x:0,y:0,a:0,s:1},la={x:0,y:0,a:0,s:1},k=0;
  if(VM.an){k=(t-VM.an.t0)/VM.an.dur;if(k>=1)VM.an=null;else if(VM.an.k==='block')la=kf(LANIM,k);else an=kf(ANIMS[VM.an.k],k)}
- const vk=clamp(RH/240*.95,1.2,1.6);
+ const vk=clamp(RH/240*.95,1.2,1.6)*(long?.8:1);
  c.save();c.translate(RW/2,B);c.scale(vk,vk);c.translate(-RW/2,-B);c.translate(bx,by);
  if(long){c.save();c.translate(an.x,an.y);c.translate(300,B+20);c.rotate(an.a*.4);c.translate(-300,-B-20);drawLong(c,t,st,w);c.restore()}
  else{if(!two){if(H.spec==='knight')drawShield(c,la,st);else drawTorch(c,t,la,st)}
@@ -801,12 +827,13 @@ function ctrl(){
  const c=$('#ctrl');
  if(C){const d=D(H),abs=abilities(H),cnt=H.bag.filter(i=>i.k==='cons'&&i.c!=='recall').reduce((s,i)=>s+i.q,0);
   const reload=d.wt==='firearm'&&H.unl;
-  c.innerHTML=`<div class="cgrid"><button class="atk" data-a="atk">${reload?'Reload':'Attack'}<small>${reload?'Ram powder and shot':WTN[d.wt]+' '+d.lo+'–'+d.hi}</small></button>
+  c.innerHTML=`<div class="cgrid"><button class="atk" data-a="atk">${H.eq.weapon?ico(H.eq.weapon).replace('class="ic"','class="ic s"'):''}${reload?'Reload':'Attack'}<small>${reload?'Ram powder and shot':WTN[d.wt]+' '+d.lo+'–'+d.hi}</small></button>
   ${abs.map(k=>`<button data-a="ab" data-v="${k}" ${H.en<AB[k].c?'disabled':''}>${AB[k].n}<small>${AB[k].c} energy</small></button>`).join('')}
   <button data-a="defend">Defend<small>Halve damage, +2 energy</small></button><button data-a="items" ${cnt?'':'disabled'}>Items<small>${cnt} usable</small></button>
   <button data-a="flee">Flee<small>${fleeChance()}% chance</small></button></div>`;return}
  const o=objHere(),cx=o&&o.t==='exit'?'Extract':o&&o.t==='stairs'?'Descend':o&&o.t==='shrine'&&!o.u?'Pray':o&&o.t==='merchant'?'Trade':'Wait';
- c.innerHTML=`<div class="tools"><button data-a="map">Map</button><button data-a="bag">Pack</button><button data-a="sheet">Hero</button><button data-a="ctx" class="${cx!=='Wait'?'ctx':''}">${cx}</button></div>
+ const rl=rangedLabel(),tg=rl&&rl!=='Reload'&&rangedTarget();
+ c.innerHTML=`<div class="tools"><button data-a="map">Map</button><button data-a="bag">Pack</button><button data-a="sheet">Hero</button><button data-a="ranged" class="${tg?'aim':''}" ${rl?'':'disabled'}>${rl||'Shoot'}</button><button data-a="ctx" class="${cx!=='Wait'?'ctx':''}">${cx}</button></div>
  <div class="pad"><button data-a="tl" aria-label="Turn left">↶</button><button data-a="fwd" aria-label="Forward">↑</button><button data-a="tr" aria-label="Turn right">↷</button>
  <button data-a="sl" aria-label="Step left">←</button><button data-a="back" aria-label="Step back">↓</button><button data-a="sr" aria-label="Step right">→</button></div>`}
 function refreshDun(){if(!RUN||!H)return;hud();ctrl()}
@@ -859,7 +886,7 @@ function pray(){const o=objHere();if(!o||o.t!=='shrine'||o.u)return;o.u=1;const 
  else if(x<.85){const g=R(10,30)*RUN.dl;RUN.gold+=g;msg=`Coins rain from the altar: <b class="gold">+${g} gold</b>.`;snd('coin')}
  else{const dm=Math.round(d.maxHP*.2);H.hp=Math.max(1,H.hp-dm);flash();msg=`<b style="color:#ff6a5a">Cursed!</b> The glyph lashes you for ${dm}.`;snd('hurt')}
  boost([.7,.55,1],500);log(msg);closeAll();refreshDun();save()}
-function promptMerchant(){modal({render:()=>`<h2>A Wandering Trader</h2><p class="small mute">"Lost, are we? Prices are… adjusted for the location." You carry <b class="gold">${RUN.gold} gold</b>.</p>${['potion','tonic','bomb'].map(k=>{const c=CONS[k],p=c.p*2;return`<div class="item"><div><div class="nm">${c.n}</div><div class="ln">${k==='potion'?`Restore ${Math.round(potionPct()*100)}% of max HP.`:c.d}</div></div><div class="acts"><button data-a="mbuy" data-v="${k}" ${RUN.gold<p?'disabled':''}>${p}g</button></div></div>`}).join('')}<div class="foot"><button class="pri" data-a="close">Done</button></div>`})}
+function promptMerchant(){modal({render:()=>`<h2>A Wandering Trader</h2><p class="small mute">"Lost, are we? Prices are… adjusted for the location." You carry <b class="gold">${RUN.gold} gold</b>.</p>${['potion','tonic','bomb','knives'].map(k=>{const c=CONS[k],p=c.p*2;return`<div class="item">${ico({k:'cons',c:k})}<div class="tx"><div class="nm">${c.n}</div><div class="ln">${k==='potion'?`Restore ${Math.round(potionPct()*100)}% of max HP.`:c.d}</div></div><div class="acts"><button data-a="mbuy" data-v="${k}" ${RUN.gold<p?'disabled':''}>${p}g</button></div></div>`}).join('')}<div class="foot"><button class="pri" data-a="close">Done</button></div>`})}
 function promptStairs(){const boss=RUN.mobs.find(m=>m.boss);modal({render:()=>`<h2>Stairs Down</h2><p>Depth ${RUN.fl+1}${RUN.fl+1===3?' holds the plane\'s master':RUN.fl+1>3?' is the Deep: richer loot, nastier things':''}. Foes grow stronger, and the way home is a new rune somewhere below.</p>${boss?'<p class="mute small">The guardian of this depth still lives.</p>':''}<div class="foot"><button data-a="close">Not yet</button><button class="pri" data-a="descend">Descend</button></div>`})}
 
 /* ---------- loot ---------- */
@@ -867,11 +894,12 @@ let LOOT=[];
 function openChest(){const hunter=H.spec==='hunter',dl=RUN.dl;
  const g=Math.round(R(5,14)*dl*(hunter?1.4:1)*(uq('gold')?1.5:1));RUN.gold+=g;LOOT=[];if(Math.random()<.02+dl*.003)LOOT.push(mkUnique(dl));
  const n=1+(Math.random()<.45?1:0)+(hunter&&Math.random()<.5?1:0);for(let i=0;i<n;i++)LOOT.push(mkItem(dl,null,hunter?.05:0));
- if(Math.random()<.35)LOOT.push(cons(Math.random()<.6?'potion':Math.random()<.5?'tonic':'bomb'));
+ if(Math.random()<.35)LOOT.push(Math.random()<.2?cons('knives',5):cons(Math.random()<.6?'potion':Math.random()<.5?'tonic':'bomb'));
+ if(Math.random()<.2){const lk=nextLore(RUN.pi);if(lk)LOOT.push(loreItem(lk))}
  let sh=0;if(Math.random()<.22+dl*.01){sh=R(1,1+(dl>>2));RUN.shards+=sh}
  snd('chest');log(`You open a chest: <b class="gold">+${g} gold</b>${sh?`, <b>+${sh}◆</b>`:''}.`);showLoot('Chest')}
 function showLoot(title){if(!LOOT.length)return;modal({render:()=>`<h2>${title}</h2><p class="mute small">Pack ${H.bag.length}/${BAGMAX}. Whatever you leave stays in the dark.</p>
- ${LOOT.map((it,i)=>`<div class="item"><div><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)} · ${sellP(it)}g</div></div><div class="acts"><button data-a="ltake" data-v="${i}">Take</button></div></div>`).join('')}
+ ${LOOT.map((it,i)=>`<div class="item">${ico(it)}<div class="tx"><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)} · ${sellP(it)}g</div></div><div class="acts"><button data-a="ltake" data-v="${i}">Take</button></div></div>`).join('')}
  <div class="foot"><button data-a="lclose">Leave rest</button><button class="pri" data-a="lall">Take all</button></div>`,onclose:()=>{LOOT=[]}})}
 
 /* ---------- combat ---------- */
@@ -879,7 +907,7 @@ function startCombat(m){
  C={m,def:0,wall:0,rage:0,aim:0,stolen:0};
  let want=0;for(let k=0;k<4;k++)if(RUN.px+DX[k]===m.x&&RUN.py+DY[k]===m.y)want=k;
  let dlt=(want-RUN.dir+4)%4;if(dlt===3)dlt=-1;RUN.dir=want;
- if(m.boss)snd('roar');log(m.boss?`<b class="r3">${esc(m.n)}</b> rises to bar your way!`:`A <b>${esc(m.n)}</b> attacks!`);
+ if(m.boss){snd('roar');log(`<i>${BOSSLINE[RUN.pi]}</i>`);if(!S.met.includes(RUN.pi)){S.met.push(RUN.pi);modal({render:()=>`<h2>${esc(m.n)}</h2><p class="quote" style="font-size:18px">${BOSSLINE[RUN.pi]}</p><div class="foot"><button class="warn" data-a="close">Draw your weapon</button></div>`})}}log(m.boss?`<b class="r3">${esc(m.n)}</b> rises to bar your way!`:`A <b>${esc(m.n)}</b> attacks!`);
  refreshDun();if(dlt)tween({ta:cam.a+dlt*Math.PI/2,tx:cam.x,ty:cam.y,dur:220})}
 function fleeChance(){const d=D(H);return clamp(Math.round(45+d.dex*2-(C&&C.m.boss?30:0)),5,90)}
 function hitMob(dmg,crit,note){const m=C.m;if(m.sh>0&&dmg>0){m.sh=0;float('warded','m');log(`The ${esc(m.n)}'s ward absorbs the blow.`);snd('block');return}if(m.exp>0)dmg=Math.round(dmg*1.25);if(H.spec==='inquisitor'&&(m.elite||m.boss))dmg=Math.round(dmg*1.2);m.hp-=dmg;m.flash=performance.now()+140;float((crit?'✶':'')+dmg,crit?'c':'m');
@@ -966,7 +994,7 @@ function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;snd(m.boss?'roar':'kill'
  log(`The ${esc(m.n)} falls. <b>+${m.xp} xp</b>, <b class="gold">+${g}g</b>.`);
  if(Math.random()<(m.boss?.35:m.elite?.05:.008))LOOT.push(mkUnique(dl));
  const ch=m.boss?1:m.elite?.6:.2;if(Math.random()<ch)LOOT.push(mkItem(dl+(m.elite?1:0)+(m.boss?2:0),null,m.boss?.25:m.elite?.1:0));
- if(m.boss){LOOT.push(mkItem(dl+2,null,.3));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
+ if(m.boss){LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
  else if(Math.random()<.06){RUN.shards++;log('An aether shard glints among the remains.')}
  gainXP(m.xp);ctCheck();
  if(LOOT.length)showLoot(m.boss?'The Master\'s Hoard':'Spoils');
@@ -1003,18 +1031,127 @@ function extract(){let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c
  if(!S.contract)S.offers=null;
  const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);
  let sig='';if(RUN.sigil>=0){const before=S.planes;S.planes=Math.max(S.planes,Math.min(5,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>'}
+ const pages=bankLore(H.bag).concat(bankLore(H.pouch||[])),fin=RUN.sigil===4&&!S.won;if(fin)S.won=true;
  H.bless=null;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;H.fx={};H.unl=false;
  const k=RUN.kills,fl=RUN.fl;S.run=RUN=null;C=null;S.stock=null;save();
  closeAll();showGuild('hall');snd('portal');
- modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${ct}${sig}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`})}
+ modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${ct}${sig}${pages.length?`<p><b class="rl">${pages.length} journal page${pages.length>1?'s':''} added to the Chronicle.</b></p>`:''}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`});
+ if(fin)modal({render:()=>`<h2>Lanternfall</h2><div class="prose"><p>The Hungering Dark comes apart like smoke in a wind. Where it was, a woman kneels in the light of an old brass lantern: Aldis Venn, thirty years older and no less stubborn.</p><p>You carry her home. Warden Ilse weeps for the first time anyone can remember. The First Lantern is hung above the gate, and every lantern in Vessmoor burns a little brighter.</p><p>The story is told. The Deep is not done with you.</p></div><div class="foot"><button class="pri" data-a="close">The end, for now</button></div>`})}
 function die(cause){if(!H)return;if(RUN&&uq('phoenix')&&!RUN.phx){RUN.phx=1;const d=D(H);H.hp=Math.round(d.maxHP*.3);H.fx={};boost([1,.6,.2],700);snd('portal');log('<b class="r4">The Phoenix Feather flares! You rise from the brink.</b>');refreshDun();save();return false}const P=PLANES[RUN.pi];C=null;S.st.deaths++;snd('kill');const lostCt=S.contract;S.contract=null;S.offers=null;
- const saved=(H.pouch||[]).slice();saved.forEach(it=>S.vault.push(it));
+ const saved=(H.pouch||[]).slice();saved.forEach(it=>S.vault.push(it));bankLore(S.vault);
  S.fallen.unshift({n:H.name,lv:H.lv,c:className(H),w:`${P.n}, depth ${RUN.fl}`,by:cause});S.fallen=S.fallen.slice(0,12);
  const lost=H.bag.length+Object.values(H.eq).filter(Boolean).length,gold=RUN.gold,name=H.name;
  S.hero=H=null;S.run=RUN=null;S.recruits=null;S.stock=null;save();closeAll();$('#ctrl').innerHTML='';
  setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
 function descend(){const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log};
  S.run=RUN=Object.assign(genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
+
+/* ---------- story ---------- */
+const PROLOGUE=`<p>Vessmoor, the lantern city, stands where the planes touch. For three hundred years the Lantern Guild has walked through its gates and brought back whatever the other worlds leave lying in the dark.</p>
+<p>Thirty winters ago the guild's founder, <b>Mother Aldis Venn</b>, went through the last gate alone, carrying the First Lantern. Neither she nor the lantern came back.</p>
+<p>Now the gates are flickering. Bones walk beneath the city. Warden <b>Ilse Morrow</b>, who was Aldis's apprentice, says the planes are fraying, and that something on the far side is pulling at the threads.</p>
+<p>The guild needs blades, and fools, and you.</p>`;
+const CHAPTERS=[
+ {t:'I · Bones Beneath Vessmoor',w:'The crypts under this hall were sealed before I was born. Now the dead walk them. Go down, find whatever woke them, and put it back to sleep.',o:'Defeat the Bone Abbot at depth 3 of the Sunken Crypts and extract with his sigil.'},
+ {t:'II · The Ember Choir',w:"The Abbot carried a page in Aldis Venn's own hand. She went this way thirty years ago. Follow her, even through the fire.",o:'Slay Vyrmaxa, the Ember Wyrm, at depth 3 of the Ember Reach.'},
+ {t:'III · The Court of Thorns',w:"Roots in the Reach. Fey roots. Whatever Aldis was chasing ran through the Thornwild. Mind your manners there; the fey never forget a rude guest.",o:'Defeat the Antlered King at depth 3 of the Thornwild.'},
+ {t:'IV · The Engine That Counts',w:'A prison the size of a world, and its locks are slipping. If the Bastion falls, what it holds comes through every gate we have.',o:'Destroy the Iron Colossus at depth 3 of the Clockwork Bastion.'},
+ {t:'V · The Hungering Dark',w:'She is in there. Aldis. She has held it shut with her own light for thirty years. Bring her home. Or bring home the lantern.',o:'Face the Hungering Dark at depth 3 of the Hollow Void.'},
+ {t:'Epilogue · Lanternfall',w:'The First Lantern hangs above the gate again. Aldis sleeps in the infirmary, and the planes are quiet, for now. The Deep still calls to the brave and the greedy. This guild has never been short of either.',o:'The story is told. Push ever deeper into any plane.'}];
+const PINTRO=['The stairs under the guildhall go down further than the maps say. Water drips from bones that were not here last year. Somewhere below, a choir of the dead sings hymns backwards.',
+ 'Heat hits you like a wall. The Ember Reach is a cathedral of slag, and the imps that tend it whisper one name over and over: Aldis.',
+ 'The Thornwild changes when you blink. Paths fold into briars; lanterns hang from branches that were not there a moment ago. The fey are watching, and they keep score.',
+ 'Gears the size of houses turn in the dark. The Clockwork Bastion counts everything: steps, heartbeats, intruders. You have been counted.',
+ 'There is no floor here, only the idea of one. Stars drift past like ash. Far away something vast is breathing, and a single lantern flickers in its throat.'];
+const BOSSLINE=['"Another candle for my choir. Kneel, child. The dead pray better than you."','"The lantern-woman came this way. She burned so brightly. You will burn too."','"You trespass on a story that is not yours. I will write you out of it."','"INTRUDER COUNTED. INTRUDER WILL BE SUBTRACTED."','"…Venn\'s heir. She has held me thirty years. Let me show you what holding costs."'];
+const PAGES={
+ p00:['First night','The gates are failing. Ilse thinks it is age. It is not age. Something is pulling the threads from the far side, and I mean to find the hand.'],
+ p01:['On the Abbot','The old Abbot of Vessmoor asked to be buried with his choir. I did not understand then what he meant to sing.'],
+ p02:['A margin note','If anyone reads this: the crypts connect to the Ember Reach through the old bone-furnace. Bring water. Bring more than water.'],
+ b0:["The Abbot's page",'The Abbot did not wake on his own. Something sang to him from below, a voice like a lantern going out.'],
+ p10:['Fire-worship','The imps adore fire, and so they adore me. My lantern is the brightest thing they have ever seen. I fear what that makes me to them.'],
+ p11:['On dragons','Vyrmaxa does not hate the guild. She is afraid. Dragons can smell an ending coming.'],
+ p12:['Melted arquebuses','I found guild arquebuses here, melted into the rock. We have been here before. Why was it struck from the records?'],
+ b1:["The Wyrm's door",'The Wyrm guarded a door, not a hoard. Behind it: roots. The Thornwild grows into the Reach like a sickness.'],
+ p20:['A fey bargain','The fey offered me a bargain: a year of my life for a map. I took it. The map was true, and the year was the best one I had left.'],
+ p21:['The King remembers',"The Antlered King remembers the guild. He says we promised to come back. He says we lied."],
+ p22:['Every story','Every story in the Thornwild ends the same way, with someone carrying a lantern into the dark. I think they mean me.'],
+ b2:["The King's crown","The King's crown was a key. It turns in a lock of brass and order: the Clockwork Bastion, built to hold something shut."],
+ p30:['A prison','The Bastion is a prison. Every gear turns a lock. Every lock holds the same thing.'],
+ p31:['"Warden"',"The Colossus calls me Warden. It thinks I built it. Perhaps a woman like me did, long ago."],
+ p32:['Failing locks','The locks are failing faster than the engines can mend them. The Dark is learning the shape of the key.'],
+ b3:['A decision',"I understand now. I cannot destroy it. But a lantern can be a lock, if someone is willing to stay inside with it. Tell Ilse I am sorry."],
+ p40:['Voices',"It speaks in my mother's voice. It speaks in Ilse's. It has never once spoken in mine."],
+ p41:['Time','Thirty years? Thirty minutes? There is no time at the bottom of the dark, only the light I am holding.'],
+ p42:['To whoever comes','If you are reading this, you came for me. Do not. Come for the lantern. It needs a fresh hand.'],
+ b4:['Lanternfall','She is free. The First Lantern is warm in your hands, and for the first time in thirty years the dark is only dark.']};
+const chapter=()=>S.won?5:Math.min(4,S.planes-1);
+function loreItem(key){return{id:nid(),k:'lore',key,n:'Journal: '+PAGES[key][0],v:4}}
+function nextLore(pi){const have=new Set([...(S.lore||[]),...H.bag.filter(i=>i.k==='lore').map(i=>i.key),...LOOT.filter(i=>i.k==='lore').map(i=>i.key)]);const opts=[0,1,2].map(n=>'p'+pi+n).filter(k=>!have.has(k));return opts.length?pick(opts):null}
+function bankLore(list){const got=[];for(let i=list.length-1;i>=0;i--)if(list[i].k==='lore'){const k=list[i].key;list.splice(i,1);if(!S.lore.includes(k)){S.lore.push(k);got.push(k)}}return got}
+function storyCard(){const c=CHAPTERS[chapter()],n=(S.lore||[]).length;
+ return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of 6</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/20 pages</button></div>`}
+function chronHTML(){const n=(S.lore||[]).length;let h=`<h2>The Chronicle</h2><div class="prose">${PROLOGUE}</div>`;
+ for(let i=0;i<=chapter();i++){const c=CHAPTERS[i];h+=`<h3 style="margin-top:14px">${c.t}</h3><p class="quote small">“${c.w}”</p>`}
+ h+=`<h3 style="margin-top:16px">Journal of Aldis Venn · ${n}/20</h3><p class="small mute">Pages are found in chests and on plane masters. Carry them home: a page only counts once you extract with it.</p>`;
+ PLANES.forEach((p,pi)=>{h+=`<p class="small" style="color:${p.acc};margin-top:10px"><b>${p.n}</b></p>`;for(const k of['p'+pi+'0','p'+pi+'1','p'+pi+'2','b'+pi]){const has=(S.lore||[]).includes(k);h+=has?`<div class="page"><b>${PAGES[k][0]}</b><br>${PAGES[k][1]}</div>`:`<div class="page lost">${k[0]==='b'?"Carried by the plane's master":'A lost page'}…</div>`}});
+ return h+`<div class="foot"><button class="pri" data-a="close">Close the book</button></div>`}
+function prologueHTML(){return`<h2>The Lantern Guild</h2><div class="prose">${PROLOGUE}</div><div class="foot"><button data-a="help2">How to play</button><button class="pri" data-a="close">Take up the lantern</button></div>`}
+/* ---------- item icons ---------- */
+let ICON=false;const ICC={};
+const RCOL=['#8a8f98','#4a8ee0','#e0b43a','#ff7d45','#3fe0c5'];
+const hexA=(h,a)=>{const c=rgb(h);return`rgba(${c[0]},${c[1]},${c[2]},${a})`};
+function ico(it){if(!it)return'';const k=[it.k,it.wt,it.bn||it.n,it.r,it.u,it.c,it.key&&'l'].join('|');if(!(k in ICC)){try{const c=document.createElement('canvas');c.width=c.height=64;drawIcon(c.getContext('2d'),it);ICC[k]=c.toDataURL()}catch(e){ICC[k]=''}}
+ return ICC[k]?`<img class="ic" src="${ICC[k]}" alt="">`:''}
+function longIcon(x,tr){const W=tr===3?'#5c2a1c':'#6b4426';x.fillStyle=W;x.beginPath();x.moveTo(-9,44);x.lineTo(9,44);x.lineTo(5,8);x.lineTo(-5,8);x.fill();x.fillRect(-3.5,-40,7,50);
+ x.fillStyle=tr===3?'#5a606a':'#8d939c';x.fillRect(-2.2,-92,4.4,94);x.fillStyle='#c9a24a';for(const y of[-30,-60])x.fillRect(-3.5,y,7,3);x.fillStyle='#4e535a';x.fillRect(-5,-2,10,10);
+ if(tr===3){x.fillStyle=goldG(x,-8,8);x.beginPath();x.moveTo(-4,-90);x.lineTo(-9,-100);x.lineTo(-3,-104);x.lineTo(0,-100);x.lineTo(3,-104);x.lineTo(9,-100);x.lineTo(4,-90);x.fill()}else{x.fillStyle='#3a3f46';x.fillRect(-3.5,-96,7,4)}}
+function drawIcon(x,it){const rc=it.k==='val'?'#c070f0':it.k==='lore'?'#e8d3a0':RCOL[it.r||0];
+ const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,hexA(rc,.42));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
+ x.save();
+ if(it.k==='w'){const tr=tierOf(it),long=it.wt==='firearm'&&tr>=2;const ext=long?[-104,46]:it.wt==='blade'?[-[60,76,98,106][tr],(tr>=2?32:20)+12]:it.wt==='blunt'?[-[56,62,76,82][tr]-26,tr>=2?36:22]:it.wt==='dagger'?[-50,22]:it.wt==='staff'?[-168-tr*6-34,80]:[-56,30];
+  x.translate(32,32);x.rotate(Math.PI/4);const s=Math.min(1.1,80/(ext[1]-ext[0]));x.scale(s,s);x.translate(0,-(ext[0]+ext[1])/2);ICON=true;const tip=VM.tip;
+  try{if(long)longIcon(x,tr);else if(it.wt==='blade')drawBlade(x,it);else if(it.wt==='blunt')drawBlunt(x,it);else if(it.wt==='dagger')drawDagger(x,it);else if(it.wt==='staff')drawStaff(x,it,0,0);else drawPistol(x,it,0)}finally{ICON=false;VM.tip=tip;x.shadowBlur=0}}
+ else if(it.k==='a'){const n=it.n,st=/Gambeson/.test(n)?'quilt':/Brigandine/.test(n)?'brig':/Mail/.test(n)?'mail':/Aether/.test(n)?'aether':/Plate/.test(n)?'plate':'cloth',col=ARMC[st];
+  x.beginPath();x.moveTo(18,12);x.lineTo(26,16);x.quadraticCurveTo(32,20,38,16);x.lineTo(46,12);x.lineTo(54,20);x.lineTo(48,28);x.lineTo(47,52);x.quadraticCurveTo(32,58,17,52);x.lineTo(16,28);x.lineTo(10,20);x.closePath();
+  const gg=x.createLinearGradient(12,0,52,0);gg.addColorStop(0,shade(col,.55));gg.addColorStop(.45,shade(col,1.2));gg.addColorStop(1,shade(col,.45));x.fillStyle=gg;x.fill();x.save();x.clip();
+  if(st==='quilt'){x.strokeStyle='rgba(40,25,10,.4)';x.lineWidth=1;for(let i=-40;i<60;i+=6){x.beginPath();x.moveTo(i,10);x.lineTo(i+40,60);x.stroke()}}
+  else if(st==='mail'){x.fillStyle='rgba(20,22,26,.5)';for(let yy=12;yy<58;yy+=3)for(let xx=10;xx<56;xx+=3)x.fillRect(xx+(yy%6?1.5:0),yy,1.2,1.2)}
+  else if(st==='brig'){x.fillStyle='#e0bc60';for(let yy=22;yy<54;yy+=6)for(let xx=20;xx<46;xx+=6)x.fillRect(xx,yy,1.8,1.8)}
+  else if(st==='plate'||st==='aether'){x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=1.5;for(const yy of[34,42,49]){x.beginPath();x.moveTo(14,yy);x.quadraticCurveTo(32,yy+5,50,yy);x.stroke()}x.strokeStyle=st==='aether'?'rgba(190,160,255,.95)':'rgba(255,255,255,.5)';x.lineWidth=2;x.beginPath();x.moveTo(28,20);x.lineTo(27,50);x.stroke()}
+  x.restore();if(it.u==='thorns'){x.strokeStyle='#4c8a3c';x.lineWidth=2;x.beginPath();x.moveTo(14,30);for(let i=0;i<8;i++)x.lineTo(16+i*4,30+(i%2?-4:4));x.stroke()}}
+ else if(it.k==='t'){const n=it.n;
+  if(it.u==='phoenix'){x.translate(32,34);x.rotate(-.6);const fg=x.createLinearGradient(0,-24,0,24);fg.addColorStop(0,'#ffe07a');fg.addColorStop(.5,'#ff7a2a');fg.addColorStop(1,'#b02a10');x.fillStyle=fg;x.beginPath();x.moveTo(0,-26);x.quadraticCurveTo(12,-6,3,22);x.lineTo(-3,22);x.quadraticCurveTo(-12,-6,0,-26);x.fill();x.strokeStyle='#5a1a08';x.lineWidth=1.2;x.beginPath();x.moveTo(0,-22);x.lineTo(0,26);x.stroke()}
+  else if(it.u==='gold'){x.fillStyle=goldG(x,16,48);x.beginPath();x.arc(32,32,16,0,7);x.fill();x.strokeStyle='#7a5a18';x.lineWidth=2;x.beginPath();x.arc(32,32,12,0,7);x.stroke();x.fillStyle='#7a5a18';x.font='bold 14px serif';x.textAlign='center';x.fillText('7',32,37)}
+  else if(it.u==='light'){x.fillStyle='#3a3430';x.fillRect(24,16,16,4);x.fillRect(24,44,16,4);glowC(x,32,32,20,'rgba(255,200,90,.7)');x.fillStyle='#ffd88a';x.fillRect(26,20,12,24);x.strokeStyle='#3a3430';x.lineWidth=2;x.strokeRect(26,20,12,24);x.beginPath();x.arc(32,14,4,Math.PI,0);x.stroke()}
+  else{const gem=['#9aa3ad','#5aa0ff','#ffd24a','#ff7d45','#3fe0c5'][it.r||0];
+   if(/Ring|Signet/.test(n)){x.strokeStyle=goldG(x,16,48);x.lineWidth=6;x.beginPath();x.ellipse(32,38,13,11,0,0,7);x.stroke();x.fillStyle=/Signet/.test(n)?'#c9a24a':gem;x.beginPath();x.arc(32,24,/Signet/.test(n)?7:6,0,7);x.fill();if(/Signet/.test(n)){x.fillStyle='#7a5a18';x.fillRect(29,21,6,6)}}
+   else if(/Amulet/.test(n)){x.strokeStyle='#c9a24a';x.lineWidth=1.5;x.beginPath();x.moveTo(14,8);x.quadraticCurveTo(32,30,50,8);x.stroke();x.fillStyle=goldG(x,20,44);x.beginPath();x.moveTo(32,26);x.lineTo(44,38);x.lineTo(32,54);x.lineTo(20,38);x.fill();x.fillStyle=gem;x.beginPath();x.arc(32,39,6,0,7);x.fill()}
+   else if(/Talisman/.test(n)){x.fillStyle='#d6cfbb';x.beginPath();x.moveTo(32,10);x.lineTo(46,30);x.lineTo(32,54);x.lineTo(18,30);x.fill();x.strokeStyle=gem;x.lineWidth=2.5;x.beginPath();x.arc(32,32,7,0,7);x.stroke()}
+   else{x.strokeStyle='#8a5a32';x.lineWidth=2;x.beginPath();x.moveTo(32,8);x.lineTo(32,20);x.stroke();x.fillStyle='#6b4426';x.beginPath();x.arc(32,36,15,0,7);x.fill();x.fillStyle=gem;for(let i=0;i<5;i++){const a=i*1.256;x.beginPath();x.arc(32+Math.cos(a)*8,36+Math.sin(a)*8,2.6,0,7);x.fill()}}}}
+ else if(it.k==='cons'){const c=it.c;
+  if(c==='potion'||c==='tonic'){const lc=c==='potion'?['#ff6a5a','#a8201a']:['#7ab8ff','#1c4fa8'];x.fillStyle='#6b4426';x.fillRect(28,8,8,7);x.fillStyle='rgba(220,230,240,.35)';x.fillRect(27,14,10,8);x.beginPath();x.arc(32,38,16,0,7);x.fill();const lg=x.createLinearGradient(0,30,0,54);lg.addColorStop(0,lc[0]);lg.addColorStop(1,lc[1]);x.fillStyle=lg;x.beginPath();x.arc(32,38,14,.15,Math.PI-.15);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(25,32,3,6,.4,0,7);x.fill()}
+  else if(c==='bomb'){x.fillStyle='#1d1b1a';x.beginPath();x.arc(30,38,15,0,7);x.fill();x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(25,32,5,0,7);x.fill();x.fillStyle='#4a4f57';x.fillRect(34,20,8,8);x.strokeStyle='#8a6a3a';x.lineWidth=2;x.beginPath();x.moveTo(40,22);x.quadraticCurveTo(48,14,50,10);x.stroke();glowC(x,50,10,8,'rgba(255,180,60,.9)')}
+  else if(c==='recall'){x.fillStyle='#d8c8a0';x.fillRect(16,18,32,28);x.fillStyle='#a08a5a';x.beginPath();x.arc(16,32,5,0,7);x.arc(48,32,5,0,7);x.fill();x.strokeStyle='#4fc0a0';x.lineWidth=2;x.beginPath();x.arc(32,32,8,0,7);x.stroke();x.beginPath();x.moveTo(32,24);x.lineTo(32,40);x.stroke()}
+  else if(c==='knives'){for(const[a,o]of[[-.5,-6],[0,0],[.5,6]]){x.save();x.translate(32+o,40);x.rotate(a);x.fillStyle='#3a2414';x.fillRect(-2,0,4,12);x.fillStyle=steel(x,-3,3);x.beginPath();x.moveTo(-3,0);x.lineTo(0,-24);x.lineTo(3,0);x.fill();x.restore()}}}
+ else if(it.k==='val'){x.fillStyle=goldG(x,18,46);x.beginPath();x.moveTo(18,16);x.lineTo(46,16);x.quadraticCurveTo(44,34,32,36);x.quadraticCurveTo(20,34,18,16);x.fill();x.fillRect(30,36,4,10);x.fillRect(22,46,20,4);x.fillStyle='#c070f0';x.beginPath();x.arc(32,24,4,0,7);x.fill()}
+ else if(it.k==='lore'){x.translate(32,32);x.rotate(-.12);x.fillStyle='#e2d2a6';x.fillRect(-15,-20,30,40);x.fillStyle='#c4ae7c';x.beginPath();x.moveTo(15,12);x.lineTo(15,20);x.lineTo(7,20);x.fill();x.fillStyle='#5a4524';for(let y=-14;y<12;y+=5)x.fillRect(-10,y,y%2?16:20,1.5)}
+ x.restore();x.strokeStyle=hexA(rc,.85);x.lineWidth=2;x.strokeRect(1,1,62,62)}
+/* ---------- ranged attacks outside combat ---------- */
+function rangedMode(){const w=H.eq.weapon;if(w&&w.wt==='firearm')return'shoot';if(w&&w.wt==='staff')return'cast';if(H.bag.some(i=>i.k==='cons'&&i.c==='knives'))return'throw';return null}
+function rangeOf(mode){const w=H.eq.weapon;return mode==='shoot'?(/Arquebus|Musket/.test(w.bn||w.n)?6:4):mode==='cast'?4:mode==='throw'?3:0}
+function rangedTarget(){const mode=rangedMode(),r=rangeOf(mode);if(!r||!RUN)return null;for(let i=1;i<=r;i++){const x=RUN.px+DX[RUN.dir]*i,y=RUN.py+DY[RUN.dir]*i;if(RUN.g[x+y*MW]!==0)return null;const m=mobAt(x,y);if(m)return{m,dist:i}}return null}
+function rangedLabel(){const mode=rangedMode();if(!mode)return null;if(mode==='shoot')return H.unl?'Reload':'Shoot';return mode==='cast'?'Cast':'Throw'}
+function endRanged(){if(!RUN||!H)return;if(monstersAct())return;if(!C&&!modalOpen)checkEngage();refreshDun();save()}
+function rangedAttack(){if(busy||C||modalOpen||!RUN)return;const mode=rangedMode();if(!mode){log('You have nothing to strike from afar with. Equip a firearm or staff, or carry throwing knives.');return}
+ if(mode==='shoot'&&H.unl){H.unl=false;vmAnim('reload',650);snd('reload');log('You reload: powder, wad, ball.');endRanged();return}
+ const t=rangedTarget();if(!t){log(`Nothing in your line of fire (range ${rangeOf(mode)}). Face a foe in a straight, open corridor.`);snd('miss');return}
+ const d=D(H),m=t.m;C={m,ranged:1};
+ if(mode==='shoot'){weaponStrike({hit:-t.dist*4,note:'Your shot hits'})}
+ else if(mode==='cast'){if(H.en<2){C=null;log('Not enough energy to cast (2 needed).');return}H.en-=2;castFx(orbCol(),7,32);snd('spell');hitMob(spellDmg(3+d.sp*.8+H.lv*.6),false,'Your staff-bolt strikes')}
+ else{const k=H.bag.find(i=>i.k==='cons'&&i.c==='knives');k.q--;if(k.q<=0)H.bag.splice(H.bag.indexOf(k),1);vmAnim('throw',380);fxProj('#dfe4ea',{r:4,br:16,dur:200});snd('swing');
+  if(Math.random()*100<clamp(d.hit+10-m.eva-t.dist*3,10,97)){const dm=Math.max(1,Math.round(R(3,6)+d.dex*.7+H.lv*.4-m.def*.5));snd('hit');hitMob(dm,false,'Your knife strikes')}else{float('miss','m');log(`Your knife clatters past the ${esc(m.n)}.`)}}
+ m.awake=1;if(m.hp<=0){win();setTimeout(endRanged,50);return}C=null;endRanged()}
 
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
@@ -1040,7 +1177,7 @@ function sheetHTML(){if(!H)return'';const d=D(H),inDun=!!RUN;
  <div><span>To hit</span><b>${Math.round(d.hit)}%</b></div><div><span>Crit</span><b>${Math.round(d.crit)}%</b></div></div></div>`;
  const abs=abilities(H);
  h+=`<div class="card"><h3>Abilities</h3>${abs.length?abs.map(k=>`<p><b>${AB[k].n}</b> <span class="tag">${AB[k].c} EN</span><br><span class="small mute">${AB[k].d}</span></p>`).join(''):'<p class="small mute">None yet. Attack, Defend and Flee are always available.</p>'}${H.spec?`<p class="small">${SPECS[H.spec].p}</p>${H.lv<9?`<p class="small mute">At level 9: ${AB[SPECS[H.spec].cap].n}.</p>`:''}`:''}</div>`;
- h+=`<div class="card"><h3>Equipped</h3>${['weapon','armor','trinket'].map(s=>{const it=H.eq[s];return`<div class="item"><div><div class="ln">${s}</div><div class="nm">${it?iname(it):'<span class="mute">empty</span>'}</div>${it?`<div class="ln">${iline(it)}</div>`:''}</div><div class="acts">${it?`<button data-a="uneq" data-v="${s}">Remove</button>`:''}</div></div>`}).join('')}</div>`;
+ h+=`<div class="card"><h3>Equipped</h3>${['weapon','armor','trinket'].map(s=>{const it=H.eq[s];return`<div class="item">${it?ico(it):''}<div class="tx"><div class="ln">${s}</div><div class="nm">${it?iname(it):'<span class="mute">empty</span>'}</div>${it?`<div class="ln">${iline(it)}</div>`:''}</div><div class="acts">${it?`<button data-a="uneq" data-v="${s}">Remove</button>`:''}</div></div>`}).join('')}</div>`;
  if(!inDun)h+=`<div class="foot"><button data-a="close">Close</button></div>`;else h+=`${ctLine()}<div class="foot"><button data-a="sound">Sound ${S.snd===false?'off':'on'}</button><button class="pri" data-a="close">Back to the dark</button></div>`;
  return h}
 function bagHTML(){const inDun=!!RUN,pm=S.b.reliquary;
@@ -1048,7 +1185,7 @@ function bagHTML(){const inDun=!!RUN,pm=S.b.reliquary;
  if(pm)h+=`<div class="card"><h3>Secure pouch</h3>${H.pouch.length?H.pouch.map((it,i)=>row(it,`<button data-a="unpouch" data-v="${i}">To pack</button>`)).join(''):'<p class="small mute">Empty.</p>'}</div>`;
  h+=H.bag.length?H.bag.map((it,i)=>row(it,bagActs(it,i))).join(''):'<p class="mute">Your pack is empty.</p>';
  h+=`<div class="foot"><button class="pri" data-a="close">Close</button></div>`;return h}
-function row(it,acts){return`<div class="item"><div><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)}</div></div><div class="acts">${acts}</div></div>`}
+function row(it,acts){return`<div class="item">${ico(it)}<div class="tx"><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)}</div></div><div class="acts">${acts}</div></div>`}
 function bagActs(it,i){const inDun=!!RUN;let a='';
  if(SLOT[it.k])a+=`<button data-a="equip" data-v="${i}">Equip</button>`;
  if(it.k==='cons'&&inDun&&(it.c==='potion'||it.c==='tonic'||it.c==='recall'))a+=`<button data-a="use" data-v="${i}">Use</button>`;
@@ -1072,7 +1209,7 @@ function gateSVG(acc){let stars='';for(let i=0;i<26;i++)stars+=`<circle cx="${(i
  <path d="M118 96a62 62 0 0 1 124 0" fill="none" stroke="#4a505c" stroke-width="3"/><rect x="108" y="170" width="144" height="10" fill="#3a3f4a"/>
  <circle cx="104" cy="120" r="4" fill="#e7b955"/><circle cx="256" cy="120" r="4" fill="#e7b955"/><rect x="102" y="124" width="4" height="46" fill="#3a3f4a"/><rect x="254" y="124" width="4" height="46" fill="#3a3f4a"/></svg>`}
 function hallHTML(){const acc=PLANES[S.planes-1].acc;
- let h=gateSVG(acc);
+ let h=gateSVG(acc)+storyCard();
  h+=H?`<div class="card"><div class="row2" style="align-items:center"><div><h3>${esc(H.name)}</h3><div class="small mute">Level ${H.lv} ${className(H)} · ${D(H).maxHP} HP · pack ${H.bag.length}/${BAGMAX}</div></div><button style="flex:none" data-a="tab" data-v="hero">Hero</button></div>${H.pts||needChoice()?'<p class="small" style="color:#c8a8ff">Unspent points or a path choice are waiting.</p>':''}</div>`
  :`<div class="card"><h3>No adventurer on the roster</h3><p class="small mute">The guild needs a body to send through the gate.</p><button class="pri" data-a="tab" data-v="hero">Recruit someone</button></div>`;
  if(!S.offers&&!S.contract)genOffers();
@@ -1083,7 +1220,7 @@ function hallHTML(){const acc=PLANES[S.planes-1].acc;
  h+=`<div class="card"><h3>Guild ledger</h3><div class="stats small"><div><span>Expeditions</span><b>${S.st.runs}</b></div><div><span>Extractions</span><b>${S.st.ext}</b></div><div><span>Fallen</span><b>${S.st.deaths}</b></div><div><span>Foes slain</span><b>${S.st.kills}</b></div></div></div>`;
  if(S.fallen.length)h+=`<div class="card"><h3>Wall of the Fallen</h3>${S.fallen.map(f=>`<p class="small"><b>${esc(f.n)}</b>, Lv ${f.lv} ${f.c}<br><span class="mute">${f.w}, by ${esc(f.by)}</span></p>`).join('')}</div>`;
  h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
- <div class="row2" style="margin-top:10px"><button data-a="sound">Sound: ${S.snd===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
+ ${isApp()?`<div class="row2" style="margin-top:10px"><button class="pri" data-a="update">Check for updates</button></div><p class="small mute" style="margin-top:6px">Installed version ${VERSION}</p>`:''}<div class="row2" style="margin-top:10px"><button data-a="sound">Sound: ${S.snd===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
  return h}
 let wipeArm=false;
 function genRecruits(){const b=S.b.barracks;S.recruits=[0,1,2].map(()=>{const bg=pick(BG),s={str:3,dex:3,int:3,vit:3};s[bg.l]+=2;for(let i=0;i<3+b*2;i++)s[pick(['str','dex','int','vit'])]++;return{name:pick(FIRST)+' '+pick(LAST),bg:bg.n,wt:bg.wt,s,lv:1+b}});save()}
@@ -1099,7 +1236,7 @@ function vaultHTML(){let h=`<h2 style="margin-top:6px">Vault</h2><p class="small
 function stock(){if(!S.stock){const a=S.b.armory;S.stock=[];for(let i=0;i<6;i++)S.stock.push(mkItem(1+a*3+R(0,1),pick(['w','w','a','t']),a*.08));save()}return S.stock}
 function marketHTML(){const a=S.b.alchemist;
  let h=`<h2 style="margin-top:6px">Market</h2><p class="small mute">Purchases go to ${H?'your pack':'the vault'}. Stock refreshes after each expedition.</p><div class="card"><h3>Alchemist</h3>`;
- h+=Object.entries(CONS).map(([k,c])=>{const lock=(c.alch||0)>a;return`<div class="item"><div><div class="nm">${c.n}</div><div class="ln">${k==='potion'?`Restore ${Math.round(potionPct()*100)}% of max HP.`:c.d}${lock?` · needs Alchemist ${c.alch}`:''}</div></div><div class="acts"><button data-a="buyc" data-v="${k}" ${lock||S.gold<c.p?'disabled':''}>${c.p}g</button></div></div>`}).join('')+'</div>';
+ h+=Object.entries(CONS).map(([k,c])=>{const lock=(c.alch||0)>a;return`<div class="item">${ico({k:'cons',c:k})}<div class="tx"><div class="nm">${c.n}</div><div class="ln">${k==='potion'?`Restore ${Math.round(potionPct()*100)}% of max HP.`:c.d}${lock?` · needs Alchemist ${c.alch}`:''}</div></div><div class="acts"><button data-a="buyc" data-v="${k}" ${lock||S.gold<c.p?'disabled':''}>${c.p}g</button></div></div>`}).join('')+'</div>';
  h+=`<div class="card"><h3>Armory stock</h3>${stock().map((it,i)=>row(it,`<button data-a="buyg" data-v="${i}" ${S.gold<buyP(it)?'disabled':''}>${buyP(it)}g</button>`)).join('')||'<p class="small mute">Sold out.</p>'}</div>`;return h}
 function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class="small mute">Gold and aether shards build the guild. Buildings survive every death.</p>`+Object.entries(BUILD).map(([k,b])=>{const l=S.b[k],mx=l>=b.max,c=mx?null:b.cost[l],ok=c&&S.gold>=c[0]&&S.shards>=c[1];
  return`<div class="card"><div class="row2" style="align-items:center"><div><h3>${b.n} <span class="tag">${l}/${b.max}</span></h3><div class="small">${b.d(l)}</div>${mx?'':`<div class="small mute">Next: ${b.d(l+1)}</div>`}</div><button style="flex:none" class="${ok?'pri':''}" data-a="build" data-v="${k}" ${ok?'':'disabled'}>${mx?'Complete':`${c[0]}g${c[1]?' · '+c[1]+'◆':''}`}</button></div></div>`}).join('')}
@@ -1108,7 +1245,7 @@ function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class=
 function initDun(){if(!RUN.wv)decorate(RUN);FOGD=RUN.mod==='dark'?4.2:7.5;TEX=buildTex(RUN.pi);buildLight();cam.x=RUN.px+.5;cam.y=RUN.py+.5;cam.a=dirA(RUN.dir);C=null;tw=null;busy=false;show('dun');initPT();
  $('#log').innerHTML=RUN.log.slice(-3).map(x=>`<div>${x}</div>`).join('');refreshDun();if(RUN.mod&&!RUN.modLog){RUN.modLog=1;log(MODT[RUN.mod])}setTimeout(()=>{if(RUN&&!C&&!modalOpen)checkEngage()},300)}
 function deploy(pi){if(!H||pi>=S.planes)return;H.bless=null;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
- RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
+ RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);if(!S.seenP.includes(pi)){S.seenP.push(pi);setTimeout(()=>modal({render:()=>`<h2>${PLANES[pi].n}</h2><p class="quote">${PINTRO[pi]}</p><div class="foot"><button class="pri" data-a="close">Onward</button></div>`}),50)}if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
 
 /* ---------- actions ---------- */
 const A={
@@ -1138,16 +1275,20 @@ const A={
  sellvals:()=>{for(const L of [S.vault,H?H.bag:[]])for(let i=L.length-1;i>=0;i--)if(L[i].k==='val'){S.gold+=sellP(L[i]);L.splice(i,1)}upd()},
  vtake:v=>{const it=S.vault[+v];if(it&&addTo(H.bag,it,BAGMAX))S.vault.splice(+v,1);upd()},
  vequip:v=>{const it=S.vault[+v];if(!it||!H)return;const s=SLOT[it.k],old=H.eq[s];H.eq[s]=it;S.vault.splice(+v,1);if(old)S.vault.push(old);fixHP();upd()},
- buyc:v=>{const c=CONS[v];if(S.gold<c.p)return;const it=cons(v);if(H?addTo(H.bag,it,BAGMAX):addTo(S.vault,it,vaultMax()))S.gold-=c.p;upd()},
+ buyc:v=>{const c=CONS[v];if(S.gold<c.p)return;const it=cons(v,v==='knives'?5:1);if(H?addTo(H.bag,it,BAGMAX):addTo(S.vault,it,vaultMax()))S.gold-=c.p;upd()},
  buyg:v=>{const it=S.stock[+v],p=buyP(it);if(!it||S.gold<p)return;if(H?addTo(H.bag,it,BAGMAX):addTo(S.vault,it,vaultMax())){S.gold-=p;S.stock.splice(+v,1)}upd()},
  build:v=>{const b=BUILD[v],l=S.b[v];if(l>=b.max)return;const c=b.cost[l];if(S.gold<c[0]||S.shards<c[1])return;S.gold-=c[0];S.shards-=c[1];S.b[v]++;if(v==='barracks'&&!H)S.recruits=null;if(v==='armory')S.stock=null;upd()},
  hire:v=>{const r=S.recruits[+v];const nm=($('#rn'+v).value||r.name).trim().slice(0,24)||r.name;
-  const h={name:nm,bg:r.bg,lv:r.lv,xp:0,pts:(r.lv-1)*2,s:r.s,path:null,spec:null,eq:{weapon:starter(r.wt),armor:{id:nid(),k:'a',r:0,il:1,b:{},n:'Padded Gambeson',ar:2,v:6},trinket:null},bag:[cons('potion',2+S.b.barracks)],pouch:[],fx:{},unl:false,hp:1,en:1};
+  const h={name:nm,bg:r.bg,lv:r.lv,xp:0,pts:(r.lv-1)*2,s:r.s,path:null,spec:null,eq:{weapon:starter(r.wt),armor:{id:nid(),k:'a',r:0,il:1,b:{},n:'Padded Gambeson',ar:2,v:6},trinket:null},bag:[cons('potion',2+S.b.barracks),...(r.wt==='dagger'?[cons('knives',5)]:[])],pouch:[],fx:{},unl:false,hp:1,en:1};
   S.hero=H=h;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;S.recruits=null;upd();if(H.pts||needChoice())modal({render:sheetHTML})},
  reroll:()=>{genRecruits();upd()},
  deploy:v=>deploy(+v),
+ ranged:()=>rangedAttack(),
+ chron:()=>modal({render:chronHTML}),
+ help2:()=>{nextModal();modal({render:helpHTML})},
+ update:async(v,b)=>{if(!isApp())return;b.disabled=true;b.textContent='Checking…';try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v===VERSION){b.textContent='Up to date';b.disabled=false;return}b.textContent='Installing update…';save();try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update()}catch(e){}location.reload()}catch(e){b.textContent='No connection. Try again online';b.disabled=false}},
  pray:()=>pray(),
- mbuy:v=>{const c=CONS[v],p=c.p*2;if(!RUN||RUN.gold<p)return;if(addTo(H.bag,cons(v),BAGMAX)){RUN.gold-=p;snd('coin')}else log('Your pack is full.');upd()},
+ mbuy:v=>{const c=CONS[v],p=c.p*2;if(!RUN||RUN.gold<p)return;if(addTo(H.bag,cons(v,v==='knives'?5:1),BAGMAX)){RUN.gold-=p;snd('coin')}else log('Your pack is full.');upd()},
  ctake:v=>{const c=S.offers&&S.offers[+v];if(!c)return;S.contract=c;S.offers=null;snd('contract');upd()},
  ctdrop:()=>{S.contract=null;genOffers();upd()},
  sound:()=>{S.snd=!S.snd;if(!S.snd)stopAmb();else if(screen==='dun')startAmb();upd()},
@@ -1168,6 +1309,8 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <p><b>Extract</b> by finding the glowing <b>return rune</b> on each depth. You keep everything you carry. <b>Stairs</b> lead deeper: stronger foes, better loot.</p>
  <p><b>Die</b> and that hero is gone, along with everything they wore and carried. Your vault, gold, shards and buildings stay. Build the Reliquary for a secure pouch that survives death.</p>
  <p><b>Grow</b>: everyone starts as a Recruit. At level 3 choose one of six paths (Sellsword, Arcanist, Cutpurse, Arquebusier, Lightbearer, Alchemist), at level 6 a specialisation that locks in new abilities.</p>
+ <p><b>Strike from afar</b>: with a firearm or staff equipped, or throwing knives in your pack, face a foe down an open corridor and tap Shoot, Cast or Throw before it reaches you. The button glows when a target is in range.</p>
+ <p><b>The story</b>: read the Chronicle in the Hall. Pages of Aldis Venn's journal turn up in chests; carry them home to read them.</p>
  <p><b>On your travels</b> you'll meet shrines (pray, if you dare), wandering traders who take your run gold, and rare unique items with special powers. Some depths are dark, haunted, infested or full of treasure.</p>
  <p><b>Contracts</b> on the guild board pay extra gold and shards. Specialists unlock a third, signature ability at level 9.</p>
  <p><b>Progress</b>: the master of each plane waits at depth 3. Extract with its sigil to open the next gate.</p>
@@ -1177,7 +1320,7 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
 document.addEventListener('click',e=>{if(screen==='dun'&&!SFX.amb)startAmb();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&cur&&!cur.sticky)nextModal()});
 document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(screen!=='dun'||modalOpen)return;
- const k=e.key.toLowerCase(),m={arrowup:'fwd',w:'fwd',arrowdown:'back',s:'back',arrowleft:'tl',arrowright:'tr',q:'sl',e:'sr',a:'tl',d:'tr',m:'map',i:'bag',' ':'ctx'};
+ const k=e.key.toLowerCase(),m={arrowup:'fwd',w:'fwd',arrowdown:'back',s:'back',arrowleft:'tl',arrowright:'tr',q:'sl',e:'sr',a:'tl',d:'tr',m:'map',i:'bag',f:'ranged',' ':'ctx'};
  if(C){if(k==='1'||k===' ')A.atk();return}if(m[k]){e.preventDefault();A[m[k]]()}});
 let ts=null;const vw=$('#vw');
 vw.addEventListener('touchstart',e=>{const t=e.touches[0];ts={x:t.clientX,y:t.clientY}},{passive:true});
@@ -1188,7 +1331,7 @@ vw.addEventListener('touchend',e=>{if(!ts)return;const t=e.changedTouches[0],dx=
 load();
 if(H){H.pouch=H.pouch||[];H.fx=H.fx||{}}
 if(RUN&&H){initDun()}else{S.run=RUN=null;showGuild(H?'hall':'hero')}
-if(!S.intro){S.intro=true;save();modal({render:helpHTML})}
+if(!S.intro){S.intro=true;save();modal({render:prologueHTML})}
 requestAnimationFrame(loop);
 
 }
