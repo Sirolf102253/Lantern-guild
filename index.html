@@ -74,7 +74,7 @@ p{margin:4px 0 8px}
 .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .tools button{font-size:14px;padding:6px 2px}
 .tools button.ctx{background:var(--noise),linear-gradient(#2f6c58,#173b30);border-color:#5aa88c}
-.tools button.aim{background:var(--noise),linear-gradient(#7a3a1c,#3e1a0c);border-color:#d0763a;color:#fff0dc;animation:pulse 1.2s infinite}
+.cgrid button.aim,.tools button.aim{background:var(--noise),linear-gradient(#7a3a1c,#3e1a0c);border-color:#d0763a;color:#fff0dc;animation:pulse 1.2s infinite}
 @keyframes pulse{50%{box-shadow:0 0 12px rgba(255,140,60,.7),inset 0 1px 0 rgba(255,228,170,.16)}}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pad button{min-height:56px;font-size:26px;line-height:1;background:var(--noise),linear-gradient(#45403a,#24211d);border-color:#5f574c;color:#e8dcc0;border-radius:8px}
@@ -183,8 +183,9 @@ const WEAP={
  blunt:[['Cudgel',2,7,0],['Flanged Mace',4,9,3],['Warhammer',6,13,6],['Starfall Maul',8,16,10]],
  dagger:[['Dirk',2,5,0],['Stiletto',3,6,3],['Rondel Dagger',4,8,6],['Kris of Whispers',6,10,10]],
  staff:[['Ashwood Staff',1,4,0],['Runed Staff',2,5,3],['Archmage Rod',3,6,6],['Planar Sceptre',4,8,10]],
- firearm:[['Hand Cannon',6,11,0],['Wheellock Pistol',7,12,3],['Arquebus',10,17,5],['Dragon Musket',14,23,9]]};
-const WTN={blade:'Blade',blunt:'Mace',dagger:'Dagger',staff:'Staff',firearm:'Firearm',fist:'Fists'};
+ firearm:[['Hand Cannon',6,11,0],['Wheellock Pistol',7,12,3],['Arquebus',10,17,5],['Dragon Musket',14,23,9]],
+ polearm:[['Boar Spear',4,9,0],['Glaive',6,12,3],['Halberd',8,15,6],['Lantern Halberd',10,19,10]]};
+const WTN={blade:'Blade',blunt:'Mace',dagger:'Dagger',staff:'Staff',firearm:'Firearm',polearm:'Polearm',fist:'Fists'};
 const ARM=[['Padded Gambeson',2,0],['Brigandine',3,3],['Mail Hauberk',5,6],['Plate Harness',7,9],['Aetherweave Plate',9,12]];
 const TRK=['Ring','Amulet','Charm','Signet','Talisman'];
 const AFX={str:['Brutal',' of the Ox'],dex:['Swift',' of the Fox'],int:['Arcane',' of Stars'],vit:['Stalwart',' of the Bear'],crit:['Keen',' of Ruin'],ls:['Vampiric',' of Thirst'],hp:['Hale',' of Vigor'],en:['Focused',' of the Mind']};
@@ -250,12 +251,12 @@ const BUILD={
  reliquary:{n:'Reliquary',max:3,cost:[[200,2],[500,4],[1000,8]],d:l=>l?`Secure pouch: ${l} slot${l>1?'s':''}. Items in it return to the vault if you die.`:'No secure pouch yet. Build to keep items safe on death.'}};
 const FIRST=['Aldric','Brenna','Corwin','Dagny','Edric','Fenna','Garrick','Hild','Isolde','Jory','Kestrel','Leofric','Maren','Nyle','Osric','Petra','Quill','Rowan','Sigrun','Tamsin','Ulric','Wren','Ysolde','Bram','Agna','Tobin'];
 const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Grimsby','Holloway','Ironside','Marsh','Thorne','Vane','Hollins','Crowe'];
-const BG=[{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
+const BG=[{n:'Militia Pikeman',l:'str',wt:'polearm'},{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';const VERSION='20261122-194111';const isApp=()=>/github\.io$/.test(location.hostname);
+const KEY='lanternGuild.v1';const VERSION='20261122-204156';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
-function fresh(){return{mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
+function fresh(){return{best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const t=localStorage.getItem(KEY);if(t){S=Object.assign(fresh(),JSON.parse(t));}}catch(e){}if(!S)S=fresh();S.b=Object.assign(fresh().b,S.b||{});H=S.hero;RUN=S.run}
 const nid=()=>S.uid++;
@@ -267,10 +268,10 @@ function D(h){
  const w=h.eq.weapon,wt=w?w.wt:'fist';
  const bl=h.bless||{},bs=k=>(bl.k===k?bl.v:0)+(k==='str'&&setN('ember',h)>=2?3:0)+(k==='dex'&&setN('thorn',h)>=2?3:0)+(k==='int'&&setN('voidw',h)>=2?4:0),str=h.s.str+bon(h,'str')+bs('str'),dex=h.s.dex+bon(h,'dex')+bs('dex'),int=h.s.int+bon(h,'int')+bs('int'),vit=h.s.vit+bon(h,'vit')+bs('vit');
  let lo=1,hi=3;if(w){lo=w.d[0];hi=w.d[1]}
- const sb=wt==='blade'||wt==='blunt'?str*.8:wt==='dagger'?dex*.75:wt==='staff'?(int+str)*.3:wt==='firearm'?dex*.5:str*.5;
+ const sb=wt==='blade'||wt==='blunt'||wt==='polearm'?str*.8:wt==='dagger'?dex*.75:wt==='staff'?(int+str)*.3:wt==='firearm'?dex*.5:str*.5;
  let mult=1;
  if(wt==='firearm'&&h.path==='arq')mult=1.2;
- if((wt==='blade'||wt==='blunt')&&h.path==='sell')mult=1.1;
+ if((wt==='blade'||wt==='blunt'||wt==='polearm')&&h.path==='sell')mult=1.1;
  if(wt==='dagger'&&h.path==='cut')mult=1.1;
  return{str,dex,int,vit,wt,lo:Math.round(lo+sb*.6),hi:Math.round(hi+sb),mult,
   maxHP:18+vit*6+h.lv*4+bon(h,'hp')+(setN('warden',h)>=2?15:0),maxEN:8+int*2+h.lv+bon(h,'en'),
@@ -314,6 +315,7 @@ const UNIQ=[
  {n:'Thornmail of the Antlered King',k:'a',bn:'Mail Hauberk',ar:7,il:6,u:'thorns',ud:'Foes that hit you take damage back.'},
  {n:"Gambler's Coin",k:'t',il:2,u:'gold',b:{crit:5},ud:'+50% gold from foes and chests.'},
  {n:'Phoenix Feather',k:'t',il:6,u:'phoenix',b:{vit:2},ud:'Once per expedition, cheat death.'},
+ {n:"Warden's Oath",k:'w',wt:'polearm',bn:'Halberd',d:[10,17],il:6,u:'stun',ud:'Hits may stagger foes.'},
  {n:"First Guildmaster's Lantern",k:'t',il:4,u:'light',b:{vit:1,int:1},ud:'Shows nearby foes on your minimap.'}];
 function mkUnique(dl){const pool=UNIQ.filter(u=>u.il<=dl+2),u=pick(pool.length?pool:UNIQ),it=JSON.parse(JSON.stringify(u));it.id=nid();it.r=4;it.b=it.b||{};it.v=60+u.il*25;const sc=1+Math.max(0,dl-u.il)*.05;if(it.d)it.d=it.d.map(x=>Math.round(x*sc));return it}
 const uq=k=>!!H&&Object.values(H.eq).some(i=>i&&i.u===k);
@@ -325,13 +327,14 @@ function iname(it){return`<span class="${it.k==='val'?'rv':it.k==='lore'?'rl':'r
 function iline(it){
  let s='';
  if(it.k==='w')s=`${WTN[it.wt]} · ${it.d[0]}–${it.d[1]} dmg${it.sp?` · +${it.sp} spell`:''}`;
- else if(it.k==='a')s=`Armor ${it.ar}`;else if(it.k==='h')s=`Helmet · armor ${it.ar}`;else if(it.k==='s')s=`Shield · armor ${it.ar} · ${it.blk}% block`;else if(it.k==='mat')s='Crafting material · used at the Forge';else if(it.k==='t')s='Trinket';
+ else if(it.k==='a')s=`Armor ${it.ar}`;else if(it.k==='h')s=`Helmet · armor ${it.ar}`;else if(it.k==='s')s=`Shield · armor ${it.ar} · ${it.blk}% block`;else if(it.k==='mat')s='Crafting material · used at the Forge';else if(it.k==='key')s='Opens a locked vault door. Crumbles when you leave the dungeon.';else if(it.k==='t')s='Trinket';
  else if(it.k==='cons')s=CONS[it.c].d;else if(it.k==='val')s='Valuable · sell at the guild';else if(it.k==='lore')s="A page of Aldis Venn's journal · extract with it to add it to the Chronicle";
  const b=bstr(it.b);return s+(b?(s?' · ':'')+b:'')+(it.ud?` · <i style="color:#3fe0c5">${it.ud}</i>`:'')+(it.set?` · <b style="color:${SETS[it.set].col}">${SETS[it.set].n} set</b>`:'');
 }
 const sellP=it=>it.k==='mat'?it.v*it.q:it.k==='cons'?Math.round(CONS[it.c].p*.4)*it.q:it.k==='val'&&H&&H.spec==='transmuter'?Math.round(it.v*1.5):it.v;
 const buyP=it=>Math.round(it.v*2.5);
 const SLOT={w:'weapon',a:'armor',t:'trinket',h:'helm',s:'shield'};
+function nowWorn(it){if(!H||!SLOT[it.k])return'';const cur=H.eq[SLOT[it.k]];return cur?`<div class="ln">Now wearing: ${iname(cur)} · ${cur.d?cur.d[0]+'–'+cur.d[1]+' dmg':cur.ar!=null?'armor '+cur.ar:bstr(cur.b)}</div>`:''}
 function cmpLine(it){if(!H||!SLOT[it.k])return'';const cur=H.eq[SLOT[it.k]];if(!cur)return' <span class="tag">empty slot</span>';
  const sc=x=>x.k==='w'?(x.d[0]+x.d[1])/2+(x.sp||0)*.7:(x.k==='a'||x.k==='h'||x.k==='s')?x.ar*2+(x.blk||0)*.3:0;const diff=sc(it)-sc(cur);
  return diff>.4?' <span class="tag" style="color:#8ff0b0">▲ upgrade</span>':diff<-.4?' <span class="tag">▼ weaker</span>':''}
@@ -350,6 +353,7 @@ function genFloor(pi,fl){
  rooms.sort((a,b)=>a.cx-b.cx);
  for(let i=1;i<rooms.length;i++)carve(rooms[i-1],rooms[i]);
  for(let i=0;i<2;i++)carve(pick(rooms),pick(rooms));
+ addPillars(g,rooms);
  const st=rooms[R(0,rooms.length-1)],dist=bfs(g,st.cx,st.cy);
  const others=rooms.filter(r=>r!==st).sort((a,b)=>dist[b.cy*MW+b.cx]-dist[a.cy*MW+a.cx]);
  const exitR=others[0],stairR=others[1]||others[0];
@@ -368,12 +372,13 @@ function genFloor(pi,fl){
  for(let i=R(2,4);i>0;i--){let c=-1;for(let t=0;t<40;t++){c=free(3);if(c>=0&&!inRoom(c))break}if(c>=0)put('trap',c%MW,(c/MW)|0)}
  const dl=pi*3+fl,P=PLANES[pi];
  const mk=(def,x,y,boss,elite)=>{const f=1+.32*(dl-1),fa=1+.2*(dl-1),em=elite?1.6:1;
-  return{n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*(dl-1))),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0}};
+  return{bn:def[0],n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*(dl-1))),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0}};
  const nm=5+Math.min(fl,6)+pi+(mod==='infested'?4:0);
  for(let i=0;i<nm;i++){const c=free(5);if(c<0)continue;taken.add(c);mobs.push(mk(pick(P.mobs),c%MW,(c/MW)|0,0,Math.random()<.08+fl*.02+(mod==='haunted'?.25:0)))}
  if(fl===3){const sx=stairR.cx,sy=stairR.cy;let bx=sx,by=sy;for(let k=0;k<4;k++){const n=(sx+DX[k])+(sy+DY[k])*MW;if(g[n]===0&&!taken.has(n)){bx=sx+DX[k];by=sy+DY[k];break}}
   if(bx===sx&&by===sy){const o=objs.find(o=>o.t==='stairs');o.x=stairR.x;o.y=stairR.y}
   mobs.push(mk(P.boss,bx,by,1,0))}
+ addSecrets(g,objs,mobs,fl);
  let dir=0;for(let k=0;k<4;k++)if(g[(st.cx+DX[k])+(st.cy+DY[k])*MW]===0){dir=k;break}
  const run={mod,pi,fl,dl,g,seen:new Array(MW*MW).fill(0),objs,mobs,px:st.cx,py:st.cy,dir,steps:0,log:[],gold:0,shards:0,sigil:-1,kills:0};decorate(run);return run
 }
@@ -532,7 +537,7 @@ function detailV(B,pi){const T=B.slice();
  else if(pi===3){circF(T,32,24,10,[120,90,40],1);circF(T,32,24,8,[232,226,204],1);for(let s=0;s<7;s++)sp(T,32+s*.6,24-s,[30,30,30],1);rectF(T,0,46,64,5,[176,104,60],1);rectF(T,0,46,64,1,[230,160,110],1)}
  else{for(let a=0;a<64;a++){const an=a/64*Math.PI*2;sp(T,32+Math.cos(an)*11,30+Math.sin(an)*11,[190,140,255],1,255)}for(let s=-6;s<=6;s++){sp(T,32+s,30,[190,140,255],1,230);sp(T,32,30+s,[190,140,255],1,230)}}
  return T}
-function buildTex(pi){const P=PLANES[pi],w=wallT(P);return{w:[w,torchV(w,0),bannerV(w,P.acc),detailV(w,pi),torchV(w,1)],f:floorT(P),c:ceilT(P),fog:P.fog}}
+function buildTex(pi){const P=PLANES[pi],w=wallT(P);return{w:[w,torchV(w,0),bannerV(w,P.acc),detailV(w,pi),torchV(w,1),pillarT(w,P)],door:doorT(P,w),crack:crackT(w),f:floorT(P),c:ceilT(P),fog:P.fog}}
 
 /* ---------- sprites ---------- */
 let FOGD=7.5;
@@ -579,15 +584,16 @@ function portalDraw(acc){return x=>{const g=x.createRadialGradient(48,51,3,48,51
 const LS=4,LW=MW*LS;let LM=null;
 function decorate(r){const g=r.g,P=PLANES[r.pi];r.wv=new Array(MW*MW).fill(0);r.props=[];r.lights=[];
  const taken=new Set(r.objs.map(o=>o.x+o.y*MW));taken.add(r.px+r.py*MW);
- for(let y=1;y<MW-1;y++)for(let x=1;x<MW-1;x++){const i=x+y*MW;if(g[i]!==1)continue;const nb=[];for(let k=0;k<4;k++)if(g[(x+DX[k])+(y+DY[k])*MW]===0)nb.push(k);if(nb.length!==1)continue;const q=Math.random(),k=nb[0];
+ for(let y=1;y<MW-1;y++)for(let x=1;x<MW-1;x++){const i=x+y*MW;if(g[i]!==1)continue;const nb=[];for(let k=0;k<4;k++)if(g[(x+DX[k])+(y+DY[k])*MW]===0)nb.push(k);if(nb.length>=3){r.wv[i]=5;continue}if(nb.length!==1)continue;const q=Math.random(),k=nb[0];
   if(q<.12){r.wv[i]=1;r.lights.push({x:x+.5+DX[k]*.62,y:y+.5+DY[k]*.62,r:3.6,c:[1,.62,.28],i:1})}else if(q<.18)r.wv[i]=2;else if(q<.26)r.wv[i]=3}
  const ex=r.objs.find(o=>o.t==='exit');if(ex)r.lights.push({x:ex.x+.5,y:ex.y+.5,r:3.4,c:rgb(P.acc).map(v=>v/255),i:1.2});
+ for(const o of r.objs)if(o.rich)r.lights.push({x:o.x+.5,y:o.y+.5,r:2.2,c:[1,.8,.35],i:.7});
  const fo=r.objs.find(o=>o.t==='fountain');if(fo)r.lights.push({x:fo.x+.5,y:fo.y+.5,r:2.4,c:[.35,.6,1],i:.8});
  for(const o of r.objs){if(o.t==='shrine')r.lights.push({x:o.x+.5,y:o.y+.5,r:2.6,c:[.75,.6,1],i:.9});if(o.t==='merchant')r.lights.push({x:o.x+.5,y:o.y+.5,r:3,c:[1,.75,.4],i:1})}
  const cand=[];for(let y=1;y<MW-1;y++)for(let x=1;x<MW-1;x++){const i=x+y*MW;if(g[i]||taken.has(i))continue;const w=[];for(let k=0;k<4;k++)if(g[(x+DX[k])+(y+DY[k])*MW]===1)w.push(k);if(w.length===1)cand.push([x,y,w[0]])}
  for(let n=R(9,15);n>0&&cand.length;n--){const[x,y,k]=cand.splice(R(0,cand.length-1),1)[0];const kind=pick(P.props),j=(Math.random()-.5)*.35;
   const pr={k:kind,x:x+.5+DX[k]*.3+(DX[k]?0:j),y:y+.5+DY[k]*.3+(DY[k]?0:j)};r.props.push(pr);const l=PL[kind];if(l)r.lights.push({x:pr.x,y:pr.y,r:l[1],c:l[0],i:l[2]})}}
-function los(x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,n=Math.ceil(Math.hypot(dx,dy)*4);for(let s=1;s<n;s++){const x=x0+dx*s/n,y=y0+dy*s/n;if(RUN.g[(y|0)*MW+(x|0)]===1)return false}return true}
+function los(x0,y0,x1,y1){const dx=x1-x0,dy=y1-y0,n=Math.ceil(Math.hypot(dx,dy)*4);for(let s=1;s<n;s++){const x=x0+dx*s/n,y=y0+dy*s/n;if(RUN.g[(y|0)*MW+(x|0)]!==0)return false}return true}
 function buildLight(){const r=RUN,amb=PLANES[r.pi].amb,L=new Float32Array(LW*LW*3);
  for(let j=0;j<LW;j++)for(let i=0;i<LW;i++){const x=(i+.5)/LS,y=(j+.5)/LS,o=(j*LW+i)*3;L[o]=amb[0];L[o+1]=amb[1];L[o+2]=amb[2];
   if(r.g[(y|0)*MW+(x|0)]===1)continue;
@@ -637,9 +643,9 @@ function render(t){
   if(ry<0){sty=-1;sdy=(py-my)*ddy}else{sty=1;sdy=(my+1-py)*ddy}
   seen[my*MW+mx]=1;
   for(let i=0;i<48;i++){if(sdx<sdy){sdx+=ddx;mx+=stx;side=0}else{sdy+=ddy;my+=sty;side=1}
-   if(mx<0||my<0||mx>=MW||my>=MW)break;const dd=side?sdy-ddy:sdx-ddx;if(dd<6.5)seen[my*MW+mx]=1;if(g[my*MW+mx]===1)break}
+   if(mx<0||my<0||mx>=MW||my>=MW)break;const dd=side?sdy-ddy:sdx-ddx;if(dd<6.5)seen[my*MW+mx]=1;if(g[my*MW+mx]!==0)break}
   const pd=Math.max(.05,side?sdy-ddy:sdx-ddx);zb[x]=pd;
-  const v=wv&&mx>=0&&my>=0&&mx<MW&&my<MW?wv[my*MW+mx]:0,W=v===1&&tf?T.w[4]:(T.w[v]||T.w[0]);
+  const inb=mx>=0&&my>=0&&mx<MW&&my<MW,gv=inb?g[my*MW+mx]:1,v=wv&&inb?wv[my*MW+mx]:0,W=gv===2?T.door:gv===3?T.crack:v===1&&tf?T.w[4]:(T.w[v]||T.w[0]);
   const lh=U/pd,ds=Math.max(0,(h2-lh/2)|0),de=Math.min(RH,(h2+lh/2)|0);
   let wx=side?px+pd*rx:py+pd*ry;wx-=Math.floor(wx);let tx=(wx*TS)|0;if(!side&&rx>0)tx=TM-tx;if(side&&ry<0)tx=TM-tx;
   const il=.1/Math.hypot(rx,ry),li=lightAt(px+pd*rx-rx*il,py+pd*ry-ry*il);
@@ -826,7 +832,7 @@ const ANIMS={swing:[[0,0,0,0],[.22,14,-26,.55],[.5,-95,6,-1.5],[.62,-100,10,-1.6
  shoot:[[0,0,0,0],[.07,10,16,.18],[1,0,0,0]],reload:[[0,0,0,0],[.3,10,90,.5],[.7,10,90,.5],[1,0,0,0]],throw:[[0,0,0,0],[.25,20,34,.3],[.5,-40,-50,-.4],[1,0,0,0]],punch:[[0,0,0,0],[.2,6,10,0],[.45,-50,-40,0,.8],[1,0,0,0]]};
 const LANIM=[[0,0,0,0],[.25,70,-60,-.15],[.75,70,-60,-.15],[1,0,0,0]];
 function vmAnim(k,dur){VM.an={k,t0:performance.now(),dur:dur||380}}
-function drawVM(t){if(!H)return;const c=ctx,B=RH,w=H.eq.weapon,wt=w?w.wt:'fist',long=w&&wt==='firearm'&&/Arquebus|Musket/.test(w.bn||w.n),st=armorStyle(),two=w&&(wt==='blade'||wt==='blunt')&&tierOf(w)>=2;
+function drawVM(t){if(!H)return;const c=ctx,B=RH,w=H.eq.weapon,wt=w?w.wt:'fist',long=w&&wt==='firearm'&&/Arquebus|Musket/.test(w.bn||w.n),st=armorStyle(),two=w&&!long&&isTwo(w);
  let bx=Math.sin(t/1100)*2,by=Math.sin(t/800)*1.8+(C?-4:10);
  if(tw&&!tw.bump){const p=clamp((t-tw.t0)/tw.dur,0,1);if(tw.tx!==tw.fx||tw.ty!==tw.fy){by+=Math.sin(p*Math.PI)*8;bx+=Math.sin(p*Math.PI*2)*4}if(tw.ta!==tw.fa)bx-=Math.sign(tw.ta-tw.fa)*Math.sin(p*Math.PI)*20}
  if(VM.hurt>t){bx+=(Math.random()-.5)*10;by+=Math.random()*8}
@@ -836,13 +842,13 @@ function drawVM(t){if(!H)return;const c=ctx,B=RH,w=H.eq.weapon,wt=w?w.wt:'fist',
  c.save();c.translate(RW/2,B);c.scale(vk,vk);c.translate(-RW/2,-B);c.translate(bx,by);
  if(long){c.save();c.translate(an.x,an.y);c.translate(300,B+20);c.rotate(an.a*.4);c.translate(-300,-B-20);drawLong(c,t,st,w);c.restore()}
  else{if(!two){if(shieldOK(H))drawShield(c,la,st,H.eq.shield);else drawTorch(c,t,la,st)}
-  const rest=two?[212,B-30,-.34]:wt==='staff'?[238,B-56,-.12]:wt==='firearm'?[236,B-40,-.85]:wt==='fist'?[230,B-40,0]:wt==='dagger'?[232,B-40,-.35]:[234,B-46,-.5];
+  const rest=two?(wt==='polearm'?[206,B-14,-.6]:[212,B-30,-.34]):wt==='staff'?[238,B-56,-.12]:wt==='firearm'?[236,B-40,-.85]:wt==='fist'?[230,B-40,0]:wt==='dagger'?[232,B-40,-.35]:[234,B-46,-.5];
   const hx=rest[0]+an.x,hy=rest[1]+an.y,ang=rest[2]+an.a;
   drawArm(c,RW+30,B+50,hx+8,hy+10,30,14,st);
   if(VM.an&&VM.an.k==='swing'&&k>.25&&k<.62){c.save();c.globalCompositeOperation='lighter';c.strokeStyle=`rgba(255,255,255,${.35*Math.sin((k-.25)/.37*Math.PI)})`;c.lineWidth=14;c.beginPath();c.arc(210,B-20,110,-2.3,-1.05);c.stroke();c.restore()}
   c.save();c.translate(hx,hy);c.rotate(ang);c.scale(an.s,an.s);
-  if(wt==='blade')drawBlade(c,w);else if(wt==='blunt')drawBlunt(c,w);else if(wt==='dagger')drawDagger(c,w);else if(wt==='staff')drawStaff(c,w,t,VM.an&&VM.an.k==='staff'?Math.sin(k*Math.PI)*.8:0);else if(wt==='firearm')drawPistol(c,w,t);else VM.tip=pt(c,0,-14);
-  const lp=two?pt(c,0,wt==='blade'?24:28):null;c.restore();
+  if(wt==='blade')drawBlade(c,w);else if(wt==='blunt')drawBlunt(c,w);else if(wt==='dagger')drawDagger(c,w);else if(wt==='staff')drawStaff(c,w,t,VM.an&&VM.an.k==='staff'?Math.sin(k*Math.PI)*.8:0);else if(wt==='polearm')drawPolearm(c,w);else if(wt==='firearm')drawPistol(c,w,t);else VM.tip=pt(c,0,-14);
+  const lp=two?pt(c,0,wt==='blade'?24:wt==='polearm'?44:28):null;c.restore();
   if(lp){drawArm(c,-24,B+56,lp.x-8,lp.y+8,28,13,st);fist(c,lp.x,lp.y,ang*.6,an.s,st,true)}
   fist(c,hx,hy,ang*.6,an.s,st)}
  if(VM.an&&VM.an.k==='shoot'&&k<.14&&VM.tip){const m=VM.tip;c.save();c.globalCompositeOperation='lighter';const g=c.createRadialGradient(m.x,m.y,0,m.x,m.y,46);g.addColorStop(0,'rgba(255,250,220,1)');g.addColorStop(.3,'rgba(255,190,80,.85)');g.addColorStop(1,'rgba(255,100,20,0)');c.fillStyle=g;c.beginPath();c.arc(m.x,m.y,46,0,7);c.fill();c.restore();
@@ -853,7 +859,7 @@ function drawMap(c,sc,full){
  const x=c.getContext('2d'),g=RUN.g,seen=RUN.seen,P=PLANES[RUN.pi];
  x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
  const walker=H&&H.spec==='walker',hunter=H&&H.spec==='hunter';
- for(let i=0;i<MW*MW;i++){if(!seen[i])continue;const cx=(i%MW)*sc,cy=((i/MW)|0)*sc;x.fillStyle=g[i]?'#4a4f5c':'#1d2027';x.fillRect(cx,cy,sc,sc)}
+ for(let i=0;i<MW*MW;i++){if(!seen[i])continue;const cx=(i%MW)*sc,cy=((i/MW)|0)*sc;x.fillStyle=g[i]===2?'#b07a3a':g[i]===3&&H&&H.spec==='hunter'?'#9a8660':g[i]?'#4a4f5c':'#1d2027';x.fillRect(cx,cy,sc,sc)}
  for(const o of RUN.objs){const i=o.x+o.y*MW;const show=seen[i]||(walker&&(o.t==='exit'||o.t==='stairs'))||(hunter&&(o.t==='chest'||o.t==='trap'));if(!show)continue;
   if(o.u&&(o.t==='chest'||o.t==='trap'||o.t==='fountain'||o.t==='shrine'))continue;if(o.t==='trap'&&!hunter)continue;
   x.fillStyle={exit:P.acc,stairs:'#e8e2d0',chest:'#e7b955',fountain:'#5fa8ff',trap:'#ff5a4a',shrine:'#c79bff',merchant:'#ff9f6b'}[o.t];
@@ -879,7 +885,7 @@ function hud(){if(!H||!RUN)return;const d=D(H),P=PLANES[RUN.pi];
  $('#hud').innerHTML=`<div><div class="row"><b style="overflow:hidden;text-overflow:ellipsis">${esc(H.name)}</b><span class="mute">Lv ${H.lv}</span></div><div class="row small"><span>HP ${Math.max(0,Math.ceil(H.hp))}/${d.maxHP}</span><span>${fxTags()}</span></div><div class="bar"><i style="width:${clamp(H.hp/d.maxHP*100,0,100)}%"></i></div></div>
  <div><div class="row"><span style="color:${P.acc}">${P.n.replace('The ','')}</span><span>${RUN.fl>3?'Deep ':''}Depth ${RUN.fl}</span></div><div class="row small"><span>EN ${H.en}/${d.maxEN}</span><span class="gold">${RUN.gold}g${RUN.shards?` · ${RUN.shards}◆`:''}</span></div><div class="bar en"><i style="width:${clamp(H.en/d.maxEN*100,0,100)}%"></i></div></div>`;
  $('#comp').textContent=DIRN[RUN.dir];
- if(C){const m=C.m;$('#ebar').hidden=false;$('#ebar').innerHTML=`<div class="row" style="display:flex;justify-content:space-between"><b class="${m.boss?'r3':m.elite?'r2':''}">${esc(m.n)}</b><span>${Math.max(0,m.hp)}/${m.mx}${m.burn?' 🔥':''}${m.stun?' ✶':''}</span></div><div class="bar"><i style="width:${clamp(m.hp/m.mx*100,0,100)}%"></i></div>`}else $('#ebar').hidden=true}
+ if(C){const m=C.m;$('#ebar').hidden=false;$('#ebar').innerHTML=`<div class="row" style="display:flex;justify-content:space-between"><b class="${m.boss?'r3':m.elite?'r2':''}">${esc(m.n)}</b><span>${Math.max(0,m.hp)}/${m.mx}${m.burn?' 🔥':''}${m.stun?' ✶':''}${C.wind?' <b style="color:#ff6a5a">⚠ winding up</b>':''}</span></div><div class="bar"><i style="width:${clamp(m.hp/m.mx*100,0,100)}%"></i></div>`}else $('#ebar').hidden=true}
 function fxTags(){const f=H.fx||{};return(f.poison?'<span style="color:#8fd16a">poisoned</span> ':'')+(f.burn?'<span style="color:#ff8a3d">burning</span>':'')}
 function objHere(){return RUN.objs.find(o=>o.x===RUN.px&&o.y===RUN.py)}
 function ctrl(){
@@ -888,9 +894,9 @@ function ctrl(){
   const reload=d.wt==='firearm'&&H.unl;
   c.innerHTML=`<div class="cgrid"><button class="atk" data-a="atk">${H.eq.weapon?ico(H.eq.weapon).replace('class="ic"','class="ic s"'):''}${reload?'Reload':'Attack'}<small>${reload?'Ram powder and shot':WTN[d.wt]+' '+d.lo+'–'+d.hi}</small></button>
   ${abs.map(k=>`<button data-a="ab" data-v="${k}" ${H.en<abCost(k)?'disabled':''}>${AB[k].n}<small>${abCost(k)} energy</small></button>`).join('')}
-  <button data-a="defend">Defend<small>Halve damage, +2 energy</small></button><button data-a="items" ${cnt?'':'disabled'}>Items<small>${cnt} usable</small></button>
+  <button data-a="defend" class="${C.wind?'aim':''}">Defend<small>Halve damage, +2 energy</small></button><button data-a="items" ${cnt?'':'disabled'}>Items<small>${cnt} usable</small></button>
   <button data-a="flee">Flee<small>${fleeChance()}% chance</small></button></div>`;return}
- const o=objHere(),cx=o&&o.t==='exit'?'Extract':o&&o.t==='stairs'?'Descend':o&&o.t==='shrine'&&!o.u?'Pray':o&&o.t==='merchant'?'Trade':'Wait';
+ const o=objHere(),cx=o&&o.t==='exit'?'Extract':o&&o.t==='stairs'?'Descend':o&&o.t==='shrine'&&!o.u?'Pray':o&&o.t==='merchant'?'Trade':RUN.g[faceIdx()]===3?'Break':RUN.g[faceIdx()]===2?'Unlock':'Wait';
  const rl=rangedLabel(),tg=rl&&rl!=='Reload'&&rangedTarget();
  c.innerHTML=`<div class="tools"><button data-a="map">Map</button><button data-a="bag">Pack</button><button data-a="sheet">Hero</button><button data-a="ranged" class="${tg?'aim':''}" ${rl?'':'disabled'}>${rl||'Shoot'}</button><button data-a="ctx" class="${cx!=='Wait'?'ctx':''}">${cx}</button></div>
  <div class="pad"><button data-a="tl" aria-label="Turn left">↶</button><button data-a="fwd" aria-label="Forward">↑</button><button data-a="tr" aria-label="Turn right">↷</button>
@@ -902,10 +908,10 @@ const mobAt=(x,y)=>RUN.mobs.find(m=>m.x===x&&m.y===y);
 function move(rel){
  if(busy||C||modalOpen||!RUN)return;
  const d=(RUN.dir+rel)%4,nx=RUN.px+DX[d],ny=RUN.py+DY[d];
- if(RUN.g[nx+ny*MW]===1){snd('bump');tween({bump:1,bx:DX[d],by:DY[d],dur:200});return}
+ const gt=RUN.g[nx+ny*MW];if(gt!==0){if(gt===3&&rel===0)log('The masonry here is cracked and sounds hollow. Tap <b>Break</b>.');else if(gt===2&&rel===0)log(H.bag.some(i=>i.k==='key')?'A locked vault door. Your key might fit: tap <b>Unlock</b>.':'A locked vault door, banded with iron. Dread foes sometimes carry the key.');snd('bump');tween({bump:1,bx:DX[d],by:DY[d],dur:200});return}
  const m=mobAt(nx,ny);if(m){startCombat(m);return}
  RUN.px=nx;RUN.py=ny;snd('step');tween({},afterStep)}
-function turn(s){if(busy||C||modalOpen||!RUN)return;RUN.dir=(RUN.dir+s+4)%4;tween({ta:cam.a+s*Math.PI/2,tx:cam.x,ty:cam.y},()=>{$('#comp').textContent=DIRN[RUN.dir];save()})}
+function turn(s){if(busy||C||modalOpen||!RUN)return;RUN.dir=(RUN.dir+s+4)%4;tween({ta:cam.a+s*Math.PI/2,tx:cam.x,ty:cam.y},()=>{$('#comp').textContent=DIRN[RUN.dir];ctrl();save()})}
 function afterStep(){
  RUN.steps++;H.unl=false;const d=D(H);
  if(RUN.steps%2===0)H.en=Math.min(d.maxEN,H.en+1);
@@ -917,7 +923,7 @@ function afterStep(){
 function tickFx(){const f=H.fx||(H.fx={});let dead=false;
  for(const k of ['poison','burn']){if(f[k]){H.hp-=f[k].d;float('-'+f[k].d,'h');if(--f[k].t<=0)delete f[k]}}
  if(H.hp<=0)dead=die(f.burn?'burned':'poison')!==false;return dead}
-function lineClear(x0,y0,x1,y1,r){if(x0!==x1&&y0!==y1)return false;const n=Math.abs(x1-x0)+Math.abs(y1-y0);if(n>r||n<2)return false;const sx=Math.sign(x1-x0),sy=Math.sign(y1-y0);for(let i=1;i<n;i++)if(RUN.g[(x0+sx*i)+(y0+sy*i)*MW]===1)return false;return true}
+function lineClear(x0,y0,x1,y1,r){if(x0!==x1&&y0!==y1)return false;const n=Math.abs(x1-x0)+Math.abs(y1-y0);if(n>r||n<2)return false;const sx=Math.sign(x1-x0),sy=Math.sign(y1-y0);for(let i=1;i<n;i++)if(RUN.g[(x0+sx*i)+(y0+sy*i)*MW]!==0)return false;return true}
 function shoot(m){const d=D(H),acc=clamp(70-d.dex*1.5-(H.spec==='oracle'?15:0),15,90);m.lg=performance.now();
  if(Math.random()*100<acc){const dm=Math.max(1,Math.round(m.atk*.7*(.8+Math.random()*.4)-d.armor*.5));H.hp-=dm;flash();VM.hurt=performance.now()+250;snd('hurt');float('-'+dm,'h');log(`The ${esc(m.n)} strikes you from range for <b style="color:#ff6a5a">${dm}</b>.`)}
  else{log(`Something whistles past you in the dark.`);snd('miss')}}
@@ -928,9 +934,9 @@ function monstersAct(){const dist=bfs(RUN.g,RUN.px,RUN.py);
   if(dd<0||dd>7||dd<=1)continue;
   const opts=[];for(let k=0;k<4;k++){const nx=m.x+DX[k],ny=m.y+DY[k],n=nx+ny*MW;if(dist[n]===dd-1&&!mobAt(nx,ny)&&!(nx===RUN.px&&ny===RUN.py))opts.push([nx,ny])}
   if(opts.length){const o=pick(opts);m.x=o[0];m.y=o[1]}}return false}
-function checkEngage(){const m=RUN.mobs.find(m=>m.stun<=0&&Math.abs(m.x-RUN.px)+Math.abs(m.y-RUN.py)===1);if(m){startCombat(m);return true}return false}
+function checkEngage(){const m=RUN.mobs.find(m=>m.stun<=0&&Math.abs(m.x-RUN.px)+Math.abs(m.y-RUN.py)===1);if(m){startCombat(m,true);return true}return false}
 function processTile(){const o=objHere();if(!o)return;const d=D(H);
- if(o.t==='chest'&&!o.u){o.u=1;openChest()}
+ if(o.t==='chest'&&!o.u){o.u=1;openChest(o)}
  else if(o.t==='fountain'&&!o.u){o.u=1;const h=Math.round(d.maxHP*.5);H.hp=Math.min(d.maxHP,H.hp+h);H.en=d.maxEN;H.fx={};boost([.3,.5,1],600);snd('drink');float('+'+h,'g');log('You drink from a <b>planar spring</b>. Wounds close, poisons wash away.')}
  else if(o.t==='trap'&&!o.u){o.u=1;if(H.spec==='hunter'){log('You spot a spike trap and disarm it.')}else{const dm=Math.round((3+RUN.dl*2)*(.8+Math.random()*.4));H.hp-=dm;flash();VM.hurt=performance.now()+280;snd('trap');float('-'+dm,'h');log(`Spikes! A hidden trap hits for <b>${dm}</b>.`);if(H.hp<=0)die('trap')}}
  else if(o.t==='exit')promptExit();
@@ -950,31 +956,32 @@ function promptStairs(){const boss=RUN.mobs.find(m=>m.boss);modal({render:()=>`<
 
 /* ---------- loot ---------- */
 let LOOT=[];
-function openChest(){const hunter=H.spec==='hunter',dl=RUN.dl;
- const g=Math.round(R(5,14)*dl*(hunter?1.4:1)*(uq('gold')?1.5:1));RUN.gold+=g;LOOT=[];if(Math.random()<.02+dl*.003)LOOT.push(mkUnique(dl));
- const n=1+(Math.random()<.45?1:0)+(hunter&&Math.random()<.5?1:0);for(let i=0;i<n;i++)LOOT.push(mkItem(dl,null,hunter?.05:0));
+function openChest(o){const hunter=H.spec==='hunter',dl=RUN.dl,rich=(o&&o.rich)||0;
+ const g=Math.round(R(5,14)*dl*(hunter?1.4:1)*(uq('gold')?1.5:1)*(1+rich*.6));RUN.gold+=g;LOOT=[];if(o&&o.key)LOOT.push(keyItem());if(Math.random()<.02+dl*.003+rich*.05)LOOT.push(mkUnique(dl));
+ const n=1+rich+(Math.random()<.45?1:0)+(hunter&&Math.random()<.5?1:0);for(let i=0;i<n;i++)LOOT.push(mkItem(dl+rich,null,(hunter?.05:0)+rich*.1));
  if(Math.random()<.35)LOOT.push(Math.random()<.2?cons('knives',5):cons(Math.random()<.6?'potion':Math.random()<.5?'tonic':'bomb'));
  if(Math.random()<.3)LOOT.push(mat(RUN.pi,R(1,2)));
  if(Math.random()<.2){const lk=nextLore(RUN.pi);if(lk)LOOT.push(loreItem(lk))}
  let sh=0;if(Math.random()<.22+dl*.01){sh=R(1,1+(dl>>2));RUN.shards+=sh}
- snd('chest');log(`You open a chest: <b class="gold">+${g} gold</b>${sh?`, <b>+${sh}◆</b>`:''}.`);showLoot('Chest')}
+ snd('chest');log(`You open ${rich===2?'a vault coffer':rich?'a hidden cache':'a chest'}: <b class="gold">+${g} gold</b>${sh?`, <b>+${sh}◆</b>`:''}.`);showLoot(rich===2?'Vault Coffer':rich?'Hidden Cache':'Chest')}
 function showLoot(title){if(!LOOT.length)return;modal({render:()=>`<h2>${title}</h2><p class="mute small">Pack ${H.bag.length}/${BAGMAX}. Whatever you leave stays in the dark.</p>${H.bag.length>=BAGMAX?'<p class="small" style="color:#ff8a6a">Your pack is full. Drop something from your Pack to make room.</p>':''}
- ${LOOT.map((it,i)=>`<div class="item">${ico(it)}<div class="tx"><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)} · ${sellP(it)}g</div></div><div class="acts"><button data-a="ltake" data-v="${i}">Take</button></div></div>`).join('')}
+ ${LOOT.map((it,i)=>`<div class="item">${ico(it)}<div class="tx"><div class="nm">${iname(it)}${cmpLine(it)}</div><div class="ln">${iline(it)} · ${sellP(it)}g</div>${nowWorn(it)}</div><div class="acts">${SLOT[it.k]?`<button class="pri" data-a="lequip" data-v="${i}">Equip</button>`:''}<button data-a="ltake" data-v="${i}">Take</button></div></div>`).join('')}
  <div class="foot"><button data-a="lclose">Leave rest</button><button class="pri" data-a="lall">Take all</button></div>`,onclose:()=>{LOOT=[]}})}
 
 /* ---------- combat ---------- */
-function startCombat(m){
- C={m,def:0,wall:0,rage:0,aim:0,stolen:0};musSync();
+function startCombat(m,amb){
+ C={m,def:0,wall:0,rage:0,aim:0,stolen:0};musSync();seeFoe(m);
+ if(amb&&H.eq.weapon&&H.eq.weapon.wt==='polearm')setTimeout(()=>{if(!C||C.m!==m||C.lock)return;weaponStrike({mul:.6,note:'Your polearm meets the charge of'});refreshDun();if(m.hp<=0)win();save()},280);
  let want=0;for(let k=0;k<4;k++)if(RUN.px+DX[k]===m.x&&RUN.py+DY[k]===m.y)want=k;
  let dlt=(want-RUN.dir+4)%4;if(dlt===3)dlt=-1;RUN.dir=want;
  if(m.boss){snd('roar');log(`<i>${BOSSLINE[RUN.pi]}</i>`);if(!S.met.includes(RUN.pi)){S.met.push(RUN.pi);modal({render:()=>`<h2>${esc(m.n)}</h2><p class="quote" style="font-size:18px">${BOSSLINE[RUN.pi]}</p><div class="foot"><button class="warn" data-a="close">Draw your weapon</button></div>`})}}log(m.boss?`<b class="r3">${esc(m.n)}</b> rises to bar your way!`:`A <b>${esc(m.n)}</b> attacks!`);
  refreshDun();if(dlt)tween({ta:cam.a+dlt*Math.PI/2,tx:cam.x,ty:cam.y,dur:220})}
 function fleeChance(){const d=D(H);return clamp(Math.round(50+d.dex*2-(C&&C.m.boss?30:0)),5,90)}
-function hitMob(dmg,crit,note){const m=C.m;if(m.sh>0&&dmg>0){m.sh=0;float('warded','m');log(`The ${esc(m.n)}'s ward absorbs the blow.`);snd('block');return}if(m.exp>0)dmg=Math.round(dmg*1.25);if(H.spec==='inquisitor'&&(m.elite||m.boss))dmg=Math.round(dmg*1.2);m.hp-=dmg;m.flash=performance.now()+140;float((crit?'✶':'')+dmg,crit?'c':'m');
+function hitMob(dmg,crit,note){const m=C.m;if(m.sh>0&&dmg>0){m.sh=0;float('warded','m');log(`The ${esc(m.n)}'s ward absorbs the blow.`);snd('block');return}if(m.exp>0)dmg=Math.round(dmg*1.25);dmg=Math.round(dmg*mastery(m));if(H.spec==='inquisitor'&&(m.elite||m.boss))dmg=Math.round(dmg*1.2);m.hp-=dmg;m.flash=performance.now()+140;float((crit?'✶':'')+dmg,crit?'c':'m');
  log(`${note||'You hit'} the ${esc(m.n)} for <b>${dmg}</b>${crit?' (critical!)':''}.`);
  const d=D(H);if(d.ls&&dmg>0){const h=Math.max(1,Math.round(dmg*d.ls/100));H.hp=Math.min(d.maxHP,H.hp+h)}}
 function weaponStrike(o={}){
- const d=D(H),m=C.m;vmAnim(d.wt==='firearm'?'shoot':d.wt==='dagger'?'thrust':d.wt==='staff'?'staff':d.wt==='fist'?'punch':'swing',d.wt==='firearm'?480:380);if(d.wt==='firearm'){boost([.9,.6,.25],160);snd('shot')}else snd('swing');const hit=clamp(d.hit+(o.hit||0)-m.eva+(C.aim?40:0),10,97);
+ const d=D(H),m=C.m;vmAnim(d.wt==='firearm'?'shoot':d.wt==='dagger'||d.wt==='polearm'?'thrust':d.wt==='staff'?'staff':d.wt==='fist'?'punch':'swing',d.wt==='firearm'?480:380);if(d.wt==='firearm'){boost([.9,.6,.25],160);snd('shot')}else snd('swing');const hit=clamp(d.hit+(o.hit||0)-m.eva+(C.aim?40:0),10,97);
  if(o.sure||Math.random()*100<hit){let dmg=R(d.lo,d.hi)*d.mult*(o.mul||1);let crit=false;if(C.aim)dmg*=1.5;
   if(Math.random()*100<d.crit+(o.crit||0)){dmg*=o.cm||1.75;crit=true}if(C.rage>0)dmg*=1.6;
   dmg=Math.max(1,Math.round(dmg-m.def));snd(crit?'crit':'hit');hitMob(dmg,crit,o.note);if(crit&&setN('thorn')>=3&&m.hp>0)m.pois={t:3,d:2+RUN.dl};const w=H.eq.weapon;if(w&&w.u){if(m.hp>0&&w.u==='burn'&&Math.random()<.35)m.burn={t:3,d:3+RUN.dl};if(m.hp>0&&w.u==='poison'&&Math.random()<.4)m.pois={t:3,d:2+RUN.dl};if(m.hp>0&&w.u==='stun'&&Math.random()<.3){m.stun=Math.max(m.stun,1);log('The blast staggers it!')}if(w.u==='mana')H.en=Math.min(d.maxEN,H.en+2)}}else{float('miss','m');snd('miss');log(`You miss the ${esc(C.m.n)}.`)}
@@ -1030,12 +1037,14 @@ function afterHero(free){refreshDun();if(C.m.hp<=0){win();return}if(free){save()
 function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
  if(m.burn){m.hp-=m.burn.d;float('🔥'+m.burn.d,'m');if(--m.burn.t<=0)m.burn=null;if(m.hp<=0){refreshDun();win();return}}
  if(m.pois){m.hp-=m.pois.d;float('☠'+m.pois.d,'m');if(--m.pois.t<=0)m.pois=null;if(m.hp<=0){refreshDun();win();return}}
+ if(m.boss&&!m.ph2&&m.hp<m.mx*.5){m.ph2=1;m.atk=Math.round(m.atk*1.25*10)/10;snd('roar');boost([1,.15,.1],700);log(`<b class="r3">${PHASE2[RUN.pi]}</b> It strikes harder now.`)}
  if(m.sp==='regen'&&m.hp<m.mx){const rg=Math.max(1,Math.round(m.mx*.07));m.hp=Math.min(m.mx,m.hp+rg);log(`The ${esc(m.n)} knits its wounds (+${rg}).`)}
  if(m.stun>0){m.stun--;log(`The ${esc(m.n)} is stunned.`)}
  else if(C.dodge>0){C.dodge--;log('You saw it coming. The blow misses.');snd('miss')}
- else{const acc=clamp(78+RUN.dl*.5-d.dex*1.5-(m.sp==='heavy'?15:0)-(m.boss?-8:0)-(H.spec==='oracle'?15:0),15,95);
+ else if(!C.wind&&(m.sp==='heavy'||m.boss)&&Math.random()<(m.boss?.22:.3)){C.wind=1;log(`<b style="color:#ff9a6a">The ${esc(m.n)} winds up a devastating blow!</b> Defend, or trust your shield.`);snd('block')}
+ else{const wnd=C.wind;C.wind=0;const acc=clamp(78+(wnd?10:0)+RUN.dl*.5-d.dex*1.5-(m.sp==='heavy'?15:0)-(m.boss?-8:0)-(H.spec==='oracle'?15:0),15,95);
   const hr=Math.random()*100<acc;if(hr&&tryBlock(m)){}
-  else if(hr){let dm=m.atk*(.8+Math.random()*.4)*(m.sp==='heavy'?1.5:1)*(m.sp==='enrage'&&m.hp<m.mx*.35?1.5:1)-d.armor*.5;if(C.def)dm*=.5;if(C.wall>0)dm*=.3;if(C.rage>0)dm*=1.25;dm=Math.max(1,Math.round(dm));
+  else if(hr){let dm=m.atk*(wnd?2.2:1)*(.8+Math.random()*.4)*(m.sp==='heavy'?1.5:1)*(m.sp==='enrage'&&m.hp<m.mx*.35?1.5:1)-d.armor*.5;if(C.def)dm*=.5;if(C.wall>0)dm*=.3;if(C.rage>0)dm*=1.25;dm=Math.max(1,Math.round(dm));
    H.hp-=dm;flash();float('-'+dm,'h');VM.hurt=performance.now()+280;fxSlash();snd('hurt');let extra='';
    if(setN('ember')>=3&&m.hp>0){m.burn={t:3,d:2+RUN.dl};extra+=' Your Emberforged armour sets it alight.'}
    if(uq('thorns')){const th=4+RUN.dl*2;m.hp-=th;extra+=` Thorns bite back for ${th}.`}
@@ -1051,10 +1060,11 @@ function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
  if(m.hp<=0){refreshDun();win();return}
  if(tickFx())return;
  refreshDun();save()}
-function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;musSync();snd(m.boss?'roar':'kill');if(m.elite)RUN.elites=(RUN.elites||0)+1;DYING.push({e:m.e,fly:m.fly,x:m.x,y:m.y,t0:performance.now(),boss:m.boss,elite:m.elite});RUN.mobs.splice(RUN.mobs.indexOf(m),1);RUN.kills++;S.st.kills++;
+function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;musSync();recordKill(m);snd(m.boss?'roar':'kill');if(m.elite)RUN.elites=(RUN.elites||0)+1;DYING.push({e:m.e,fly:m.fly,x:m.x,y:m.y,t0:performance.now(),boss:m.boss,elite:m.elite});RUN.mobs.splice(RUN.mobs.indexOf(m),1);RUN.kills++;S.st.kills++;
  let g=Math.round(R(1,4)*dl*(m.elite?3:1)*(m.boss?8:1)*(H.spec==='hunter'?1.4:1)*(jack?2:1)*(uq('gold')?1.5:1));RUN.gold+=g;if(jack)LOOT.push(mkItem(dl+1,null,.1));
  log(`The ${esc(m.n)} falls. <b>+${m.xp} xp</b>, <b class="gold">+${g}g</b>.`);
  if(Math.random()<(m.boss?.35:m.elite?.05:.008))LOOT.push(mkUnique(dl));
+ if(m.key){LOOT.push(keyItem());log('It carried a heavy iron <b>vault key</b>.')}
  if(Math.random()<(m.boss?1:m.elite?.8:.3))LOOT.push(mat(RUN.pi,m.boss?5:m.elite?R(2,3):1));
  const ch=m.boss?1:m.elite?.6:.2;if(Math.random()<ch)LOOT.push(mkItem(dl+(m.elite?1:0)+(m.boss?2:0),null,m.boss?.25:m.elite?.1:0));
  if(m.boss){LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
@@ -1090,7 +1100,7 @@ function ctCheck(){const c=S.contract;if(!c||!RUN||RUN.ctDone)return;if(ctProg()
 function ctLine(){const c=S.contract;if(!c)return'';const here=RUN&&RUN.pi===c.pi,p=here?Math.min(ctProg(),c.n):0;return`<p class="small"><b>Contract:</b> ${ctText(c)} <span class="tag">${RUN?(here?p+'/'+c.n:'other plane'):'active'}</span></p>`}
 
 /* ---------- run end ---------- */
-function extract(){let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
+function extract(){H.bag=H.bag.filter(i=>i.k!=='key');let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
  if(!S.contract)S.offers=null;
  const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);
  let sig='';if(RUN.sigil>=0){const before=S.planes;S.planes=Math.max(S.planes,Math.min(5,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>'}
@@ -1153,7 +1163,7 @@ function loreItem(key){return{id:nid(),k:'lore',key,n:'Journal: '+PAGES[key][0],
 function nextLore(pi){const have=new Set([...(S.lore||[]),...H.bag.filter(i=>i.k==='lore').map(i=>i.key),...LOOT.filter(i=>i.k==='lore').map(i=>i.key)]);const opts=[0,1,2].map(n=>'p'+pi+n).filter(k=>!have.has(k));return opts.length?pick(opts):null}
 function bankLore(list){const got=[];for(let i=list.length-1;i>=0;i--)if(list[i].k==='lore'){const k=list[i].key;list.splice(i,1);if(!S.lore.includes(k)){S.lore.push(k);got.push(k)}}return got}
 function storyCard(){const c=CHAPTERS[chapter()],n=(S.lore||[]).length;
- return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of 6</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/20 pages</button></div>`}
+ return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of 6</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/20 pages</button><button data-a="best" style="margin-top:8px">Bestiary · ${bestCount()}/40 foes</button></div>`}
 function chronHTML(){const n=(S.lore||[]).length;let h=`<h2>The Chronicle</h2><div class="prose">${PROLOGUE}</div>`;
  for(let i=0;i<=chapter();i++){const c=CHAPTERS[i];h+=`<h3 style="margin-top:14px">${c.t}</h3><p class="quote small">“${c.w}”</p>`}
  h+=`<h3 style="margin-top:16px">Journal of Aldis Venn · ${n}/20</h3><p class="small mute">Pages are found in chests and on plane masters. Carry them home: a page only counts once you extract with it.</p>`;
@@ -1172,9 +1182,9 @@ function longIcon(x,tr){const W=tr===3?'#5c2a1c':'#6b4426';x.fillStyle=W;x.begin
 function drawIcon(x,it){const rc=it.k==='val'?'#c070f0':it.k==='lore'?'#e8d3a0':RCOL[it.r||0];
  const g=x.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,hexA(rc,.42));g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);
  x.save();
- if(it.k==='w'){const tr=tierOf(it),long=it.wt==='firearm'&&tr>=2;const ext=long?[-104,46]:it.wt==='blade'?[-[60,76,98,106][tr],(tr>=2?32:20)+12]:it.wt==='blunt'?[-[56,62,76,82][tr]-26,tr>=2?36:22]:it.wt==='dagger'?[-50,22]:it.wt==='staff'?[-168-tr*6-34,80]:[-56,30];
+ if(it.k==='w'){const tr=tierOf(it),long=it.wt==='firearm'&&tr>=2;const ext=long?[-104,46]:it.wt==='polearm'?[-(150+tr*8)-56,72]:it.wt==='blade'?[-[60,76,98,106][tr],(tr>=2?32:20)+12]:it.wt==='blunt'?[-[56,62,76,82][tr]-26,tr>=2?36:22]:it.wt==='dagger'?[-50,22]:it.wt==='staff'?[-168-tr*6-34,80]:[-56,30];
   x.translate(32,32);x.rotate(Math.PI/4);const s=Math.min(1.1,80/(ext[1]-ext[0]));x.scale(s,s);x.translate(0,-(ext[0]+ext[1])/2);ICON=true;const tip=VM.tip;
-  try{if(long)longIcon(x,tr);else if(it.wt==='blade')drawBlade(x,it);else if(it.wt==='blunt')drawBlunt(x,it);else if(it.wt==='dagger')drawDagger(x,it);else if(it.wt==='staff')drawStaff(x,it,0,0);else drawPistol(x,it,0)}finally{ICON=false;VM.tip=tip;x.shadowBlur=0}}
+  try{if(long)longIcon(x,tr);else if(it.wt==='blade')drawBlade(x,it);else if(it.wt==='blunt')drawBlunt(x,it);else if(it.wt==='dagger')drawDagger(x,it);else if(it.wt==='staff')drawStaff(x,it,0,0);else if(it.wt==='polearm')drawPolearm(x,it);else drawPistol(x,it,0)}finally{ICON=false;VM.tip=tip;x.shadowBlur=0}}
  else if(it.k==='a'){const n=it.n,st=/Gambeson/.test(n)?'quilt':/Brigandine/.test(n)?'brig':/Mail/.test(n)?'mail':/Aether/.test(n)?'aether':/Plate/.test(n)?'plate':'cloth',col=ARMC[st];
   x.beginPath();x.moveTo(18,12);x.lineTo(26,16);x.quadraticCurveTo(32,20,38,16);x.lineTo(46,12);x.lineTo(54,20);x.lineTo(48,28);x.lineTo(47,52);x.quadraticCurveTo(32,58,17,52);x.lineTo(16,28);x.lineTo(10,20);x.closePath();
   const gg=x.createLinearGradient(12,0,52,0);gg.addColorStop(0,shade(col,.55));gg.addColorStop(.45,shade(col,1.2));gg.addColorStop(1,shade(col,.45));x.fillStyle=gg;x.fill();x.save();x.clip();
@@ -1193,6 +1203,7 @@ function drawIcon(x,it){const rc=it.k==='val'?'#c070f0':it.k==='lore'?'#e8d3a0':
    else if(/Talisman/.test(n)){x.fillStyle='#d6cfbb';x.beginPath();x.moveTo(32,10);x.lineTo(46,30);x.lineTo(32,54);x.lineTo(18,30);x.fill();x.strokeStyle=gem;x.lineWidth=2.5;x.beginPath();x.arc(32,32,7,0,7);x.stroke()}
    else{x.strokeStyle='#8a5a32';x.lineWidth=2;x.beginPath();x.moveTo(32,8);x.lineTo(32,20);x.stroke();x.fillStyle='#6b4426';x.beginPath();x.arc(32,36,15,0,7);x.fill();x.fillStyle=gem;for(let i=0;i<5;i++){const a=i*1.256;x.beginPath();x.arc(32+Math.cos(a)*8,36+Math.sin(a)*8,2.6,0,7);x.fill()}}}}
  else if(it.k==='h'||it.k==='s'||it.k==='mat')gearIcon(x,it);
+ else if(it.k==='key'){x.translate(32,32);x.rotate(-.7);x.strokeStyle=goldG(x,-20,20);x.lineWidth=5;x.beginPath();x.arc(-12,0,8,0,7);x.stroke();x.fillStyle=goldG(x,-20,20);x.fillRect(-4,-2.5,26,5);x.fillRect(14,0,4,9);x.fillRect(20,0,3,7)}
  else if(it.k==='cons'){const c=it.c;
   if(c==='potion'||c==='tonic'){const lc=c==='potion'?['#ff6a5a','#a8201a']:['#7ab8ff','#1c4fa8'];x.fillStyle='#6b4426';x.fillRect(28,8,8,7);x.fillStyle='rgba(220,230,240,.35)';x.fillRect(27,14,10,8);x.beginPath();x.arc(32,38,16,0,7);x.fill();const lg=x.createLinearGradient(0,30,0,54);lg.addColorStop(0,lc[0]);lg.addColorStop(1,lc[1]);x.fillStyle=lg;x.beginPath();x.arc(32,38,14,.15,Math.PI-.15);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(25,32,3,6,.4,0,7);x.fill()}
   else if(c==='bomb'){x.fillStyle='#1d1b1a';x.beginPath();x.arc(30,38,15,0,7);x.fill();x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.arc(25,32,5,0,7);x.fill();x.fillStyle='#4a4f57';x.fillRect(34,20,8,8);x.strokeStyle='#8a6a3a';x.lineWidth=2;x.beginPath();x.moveTo(40,22);x.quadraticCurveTo(48,14,50,10);x.stroke();glowC(x,50,10,8,'rgba(255,180,60,.9)')}
@@ -1202,16 +1213,17 @@ function drawIcon(x,it){const rc=it.k==='val'?'#c070f0':it.k==='lore'?'#e8d3a0':
  else if(it.k==='lore'){x.translate(32,32);x.rotate(-.12);x.fillStyle='#e2d2a6';x.fillRect(-15,-20,30,40);x.fillStyle='#c4ae7c';x.beginPath();x.moveTo(15,12);x.lineTo(15,20);x.lineTo(7,20);x.fill();x.fillStyle='#5a4524';for(let y=-14;y<12;y+=5)x.fillRect(-10,y,y%2?16:20,1.5)}
  x.restore();x.strokeStyle=hexA(rc,.85);x.lineWidth=2;x.strokeRect(1,1,62,62)}
 /* ---------- ranged attacks outside combat ---------- */
-function rangedMode(){const w=H.eq.weapon;if(w&&w.wt==='firearm')return'shoot';if(w&&w.wt==='staff')return'cast';if(H.bag.some(i=>i.k==='cons'&&i.c==='knives'))return'throw';return null}
-function rangeOf(mode){const w=H.eq.weapon;return mode==='shoot'?(/Arquebus|Musket/.test(w.bn||w.n)?6:4):mode==='cast'?4:mode==='throw'?3:0}
+function rangedMode(){const w=H.eq.weapon;if(w&&w.wt==='firearm')return'shoot';if(w&&w.wt==='staff')return'cast';if(w&&w.wt==='polearm')return'reach';if(H.bag.some(i=>i.k==='cons'&&i.c==='knives'))return'throw';return null}
+function rangeOf(mode){const w=H.eq.weapon;return mode==='shoot'?(/Arquebus|Musket/.test(w.bn||w.n)?6:4):mode==='cast'?4:mode==='throw'?3:mode==='reach'?2:0}
 function rangedTarget(){const mode=rangedMode(),r=rangeOf(mode);if(!r||!RUN)return null;for(let i=1;i<=r;i++){const x=RUN.px+DX[RUN.dir]*i,y=RUN.py+DY[RUN.dir]*i;if(RUN.g[x+y*MW]!==0)return null;const m=mobAt(x,y);if(m)return{m,dist:i}}return null}
-function rangedLabel(){const mode=rangedMode();if(!mode)return null;if(mode==='shoot')return H.unl?'Reload':'Shoot';return mode==='cast'?'Cast':'Throw'}
+function rangedLabel(){const mode=rangedMode();if(!mode)return null;if(mode==='shoot')return H.unl?'Reload':'Shoot';return mode==='cast'?'Cast':mode==='reach'?'Thrust':'Throw'}
 function endRanged(){if(!RUN||!H)return;if(monstersAct())return;if(!C&&!modalOpen)checkEngage();refreshDun();save()}
 function rangedAttack(){if(busy||C||modalOpen||!RUN)return;const mode=rangedMode();if(!mode){log('You have nothing to strike from afar with. Equip a firearm or staff, or carry throwing knives.');return}
  if(mode==='shoot'&&H.unl){H.unl=false;vmAnim('reload',650);snd('reload');log('You reload: powder, wad, ball.');endRanged();return}
  const t=rangedTarget();if(!t){log(`Nothing in your line of fire (range ${rangeOf(mode)}). Face a foe in a straight, open corridor.`);snd('miss');return}
  const d=D(H),m=t.m;C={m,ranged:1};
  if(mode==='shoot'){weaponStrike({hit:-t.dist*4,note:'Your shot hits'})}
+ else if(mode==='reach'){weaponStrike({mul:.9,note:'Your polearm skewers'})}
  else if(mode==='cast'){if(H.en<2){C=null;log('Not enough energy to cast (2 needed).');return}H.en-=2;castFx(orbCol(),7,32);snd('spell');hitMob(spellDmg(3+d.sp*.8+H.lv*.6),false,'Your staff-bolt strikes')}
  else{const k=H.bag.find(i=>i.k==='cons'&&i.c==='knives');k.q--;if(k.q<=0)H.bag.splice(H.bag.indexOf(k),1);vmAnim('throw',380);fxProj('#dfe4ea',{r:4,br:16,dur:200});snd('swing');
   if(Math.random()*100<clamp(d.hit+10-m.eva-t.dist*3,10,97)){const dm=Math.max(1,Math.round(R(3,6)+d.dex*.7+H.lv*.4-m.def*.5));snd('hit');hitMob(dm,false,'Your knife strikes')}else{float('miss','m');log(`Your knife clatters past the ${esc(m.n)}.`)}}
@@ -1227,7 +1239,7 @@ const SETS={
  brass:{n:'Brass Bulwark',pi:3,col:'#e3b45a',two:'+3 armor',three:'The first blow of every fight is turned aside',names:{h:['Bulwark Great Helm',3],a:['Bulwark Cuirass',0],s:['Bulwark Tower Shield',3]}},
  voidw:{n:'Voidwalker',pi:4,col:'#b48cff',two:'+4 Intellect',three:'Abilities cost 1 less energy; spells deal 15% more',names:{h:['Voidwalker Crown',4],a:['Voidwalker Mantle',0],s:['Void Mirror',2]}}};
 const SLOTS=['weapon','helm','armor','shield','trinket'];
-function isTwo(w){return!!w&&(((w.wt==='blade'||w.wt==='blunt')&&tierOf(w)>=2)||(w.wt==='firearm'&&/Arquebus|Musket/.test(w.bn||w.n)))}
+function isTwo(w){return!!w&&(w.wt==='polearm'||((w.wt==='blade'||w.wt==='blunt')&&tierOf(w)>=2)||(w.wt==='firearm'&&/Arquebus|Musket/.test(w.bn||w.n)))}
 const shieldOK=h=>!!h.eq.shield&&!isTwo(h.eq.weapon);
 function setN(k,h=H){if(!h)return 0;let n=0;for(const s of['helm','armor','shield'])if(h.eq[s]&&h.eq[s].set===k&&(s!=='shield'||shieldOK(h)))n++;return n}
 function gearPiece(kind,il,r){const tiers=(kind==='h'?HELMS:SHIELDS).map((b,i)=>[...b,i]).filter(x=>x[2]<=il),base=Math.random()<.6?tiers[tiers.length-1]:pick(tiers);
@@ -1292,8 +1304,8 @@ function drawPortrait(cv,h){const x=cv.getContext('2d'),W=cv.width,Hh=cv.height;
  x.fillStyle='#c8956c';x.beginPath();x.arc(0,26,15,0,7);x.fill();x.fillStyle='#2a1a10';x.fillRect(-7,24,3,2.5);x.fillRect(4,24,3,2.5);
  if(!h.eq.helm){x.fillStyle='#3a2414';x.beginPath();x.arc(0,20,15.5,Math.PI*1.05,Math.PI*1.95);x.fill()}else{x.save();x.translate(0,20);x.scale(.95,.95);helmBody(x,h.eq.helm);x.restore()}
  // weapon in right hand (viewer's left)
- const w=h.eq.weapon;if(w){x.save();x.translate(-40,108);x.rotate(-.35);const tr=tierOf(w),len=w.wt==='staff'?260:w.wt==='firearm'?(tr>=2?150:90):w.wt==='dagger'?70:w.wt==='blunt'?120:130;const sc=Math.min(.75,(w.wt==='staff'?150:110)/len);x.scale(sc,sc);ICON=true;const tip=VM.tip;
-  try{if(w.wt==='firearm'&&tr>=2)longIcon(x,tr);else if(w.wt==='blade')drawBlade(x,w);else if(w.wt==='blunt')drawBlunt(x,w);else if(w.wt==='dagger')drawDagger(x,w);else if(w.wt==='staff')drawStaff(x,w,0,0);else drawPistol(x,w,0)}finally{ICON=false;VM.tip=tip;x.shadowBlur=0}x.restore()}
+ const w=h.eq.weapon;if(w){x.save();x.translate(-40,108);x.rotate(-.35);const tr=tierOf(w),len=w.wt==='staff'||w.wt==='polearm'?250:w.wt==='firearm'?(tr>=2?150:90):w.wt==='dagger'?70:w.wt==='blunt'?120:130;const sc=Math.min(.75,(w.wt==='staff'?150:110)/len);x.scale(sc,sc);ICON=true;const tip=VM.tip;
+  try{if(w.wt==='firearm'&&tr>=2)longIcon(x,tr);else if(w.wt==='blade')drawBlade(x,w);else if(w.wt==='blunt')drawBlunt(x,w);else if(w.wt==='dagger')drawDagger(x,w);else if(w.wt==='staff')drawStaff(x,w,0,0);else if(w.wt==='polearm')drawPolearm(x,w);else drawPistol(x,w,0)}finally{ICON=false;VM.tip=tip;x.shadowBlur=0}x.restore()}
  // shield on left arm (viewer's right)
  if(h.eq.shield){x.save();x.translate(42,100);x.globalAlpha=shieldOK(h)?1:.35;x.scale(.55,.55);shieldBody(x,h.eq.shield);x.restore()}
  x.restore()}
@@ -1323,6 +1335,109 @@ function forgeHTML(){const mu=maxUp();let h=`<h2>The Forge</h2><p class="small m
   <div class="ln">${u>=mu?(u>=5?'Fully upgraded':`Build the Forge higher to go past +${mu}`):`Upgrade: ${uc.g}g · ${uc.m} ${MATS[uc.pi]}${uc.sh?` · ${uc.sh}◆`:''}`}</div></div>
   <div class="acts"><button data-a="fup" data-v="${v}" ${okU?'':'disabled'}>+${u+1}</button>${canReforge(it)?`<button data-a="fre" data-v="${v}" ${okR?'':'disabled'} title="${rc.g}g · 1◆">Reforge</button>`:''}${where!=='worn'?`<button data-a="fsal" data-v="${v}" class="${FSAL===v?'warn':''}">${FSAL===v?'Confirm':'Salvage'}</button>`:''}</div></div>`}).join('');
  return h+`<p class="small mute">Reforge rerolls an item's magic properties for gold and 1 shard. Salvage breaks an item down into ${'materials'}.</p><div class="foot"><button class="pri" data-a="close">Leave the forge</button></div>`}
+
+/* ---------- secret rooms, vaults, pillars ---------- */
+function addPillars(g,rooms){for(const r of rooms){if(r.w<5||r.h<5||Math.random()<.25)continue;for(const[x,y]of[[r.x+1,r.y+1],[r.x+r.w-2,r.y+1],[r.x+1,r.y+r.h-2],[r.x+r.w-2,r.y+r.h-2]])if(!(x===r.cx||y===r.cy))g[y*MW+x]=1}}
+function carveHidden(g,dep,wid){for(let t=0;t<260;t++){const x=R(2,MW-3),y=R(2,MW-3),i=x+y*MW;if(g[i]!==1)continue;
+ let fk=-1,nf=0;for(let k=0;k<4;k++)if(g[(x+DX[k])+(y+DY[k])*MW]===0){nf++;fk=k}if(nf!==1)continue;
+ const ok=(fk+2)%4,px=DY[ok]!==0?1:0,py=DX[ok]!==0?1:0,cells=[];let good=true;
+ for(let a=1;a<=dep&&good;a++)for(let b=-(wid>>1);b<=((wid-1)>>1);b++){const cx=x+DX[ok]*a+px*b,cy=y+DY[ok]*a+py*b;if(cx<1||cy<1||cx>MW-2||cy>MW-2||g[cx+cy*MW]!==1){good=false;break}cells.push([cx,cy])}
+ if(!good)continue;const set=new Set(cells.map(([a,b])=>a+b*MW));
+ for(const[cx,cy]of cells){for(let k=0;k<4;k++){const n=(cx+DX[k])+(cy+DY[k])*MW;if(set.has(n)||n===i)continue;if(g[n]!==1){good=false;break}}if(!good)break}
+ if(!good)continue;cells.forEach(([a,b])=>g[a+b*MW]=0);return{cells,wall:i}}return null}
+function addSecrets(g,objs,mobs,fl){
+ const sr=Math.random()<.7?carveHidden(g,2,R(1,2)):null;
+ if(sr){g[sr.wall]=3;const c=sr.cells[sr.cells.length-1];objs.push({t:'chest',x:c[0],y:c[1],u:0,rich:1})}
+ const vr=(fl>=2||Math.random()<.45)?carveHidden(g,3,3):null;
+ if(vr){g[vr.wall]=2;const back=vr.cells.slice(-3);for(const c of[back[0],back[2]])objs.push({t:'chest',x:c[0],y:c[1],u:0,rich:2});
+  const el=mobs.filter(m=>m.elite&&!m.boss);if(el.length)pick(el).key=1;else{const ch=objs.filter(o=>o.t==='chest'&&!o.rich);if(ch.length)pick(ch).key=1;else if(mobs.length)pick(mobs).key=1}}}
+const keyItem=()=>({id:nid(),k:'key',n:'Vault Key',v:0});
+const faceIdx=()=>(RUN.px+DX[RUN.dir])+(RUN.py+DY[RUN.dir])*MW;
+SND.crumble=()=>{noise({dur:.9,vol:.45,f:420,f2:70,type:'lowpass'});noise({dur:.35,vol:.15,f:1800,q:1,delay:.08})};
+SND.unlock=()=>{tone({f:900,type:'square',dur:.04,vol:.05});tone({f:520,type:'square',dur:.06,vol:.06,delay:.12});noise({dur:.5,vol:.18,f:260,type:'lowpass',delay:.2})};
+function breakWall(){const f=faceIdx();if(RUN.g[f]!==3)return;RUN.g[f]=0;snd('crumble');boost([.6,.5,.35],300);
+ for(let i=0;i<14;i++)PT.push({x:RW/2+(Math.random()-.5)*120,y:h2+(Math.random()-.5)*60,vx:(Math.random()-.5)*30,vy:-5-Math.random()*15,life:1+Math.random(),age:0,def:SMOKE,r:3+Math.random()*5});
+ log('<b>The cracked wall gives way</b>, revealing a hidden alcove!');buildLight();endRanged()}
+function unlockDoor(){const f=faceIdx();if(RUN.g[f]!==2)return;const k=H.bag.findIndex(i=>i.k==='key');
+ if(k<0){log('A locked vault door, banded with iron. Dread foes sometimes carry the key.');snd('bump');return}
+ H.bag.splice(k,1);RUN.g[f]=0;snd('unlock');boost([1,.8,.4],400);log('<b>The key turns with a heavy clunk.</b> The vault lies open.');buildLight();endRanged()}
+/* textures for doors, cracked walls and pillars */
+function doorT(P,B){const T=B.slice(),wood=[110,72,40];
+ for(let y=4;y<TS;y++)for(let x=6;x<58;x++){const pl=((x-6)/9)|0,lx=(x-6)%9;let m=(.75+hsh(pl,3)*.3)*nz()*(lx===0?.55:lx===8?.8:1);if((x*7+y*3+pl*11)%17===0)m*=.8;sp(T,x,y,wood,m)}
+ for(let x=4;x<60;x++)for(let y=0;y<4;y++)sp(T,x,y,P.wc,.6);for(let y=0;y<TS;y++){for(let x=2;x<6;x++)sp(T,x,y,P.wc,.55);for(let x=58;x<62;x++)sp(T,x,y,P.wc,.55)}
+ for(const y0 of[14,46]){rectF(T,6,y0,52,4,[60,60,64],1);for(let x=10;x<56;x+=8)sp(T,x,y0+1,[170,170,175],1.1)}
+ rectF(T,27,28,10,12,[50,50,54],1);rectF(T,28,29,8,10,[200,160,70],1);sp(T,32,32,[10,8,6],1);sp(T,32,33,[10,8,6],1);sp(T,32,34,[10,8,6],1);sp(T,31,35,[10,8,6],1);sp(T,33,35,[10,8,6],1);return T}
+function crackT(B){const T=B.slice();for(let i=0;i<5;i++){let x=R(14,50),y=R(6,20);for(let s=0;s<R(26,40);s++){dk(T,x,y,.25);dk(T,x+1,y,.45);if(Math.random()<.15)dk(T,x-1,y,.5);x+=R(-1,1);y+=Math.random()<.8?1:0;if(y>62)break}}
+ for(let i=0;i<4;i++)circF(T,R(18,46),R(18,46),1,[8,8,8],1);
+ for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){const i=(y*TS+x)*4;if(!T[i+3]){T[i]=Math.min(255,T[i]*1.06+6);T[i+1]=Math.min(255,T[i+1]*1.04+4)}}return T}
+function pillarT(B,P){const T=T0();for(let y=0;y<TS;y++)for(let x=0;x<TS;x++){let m=(.72+.36*Math.cos(((x%16)/16)*Math.PI*2))*nz();if(y<6||y>57)m=(y===5||y===58?.5:1.15)*nz();sp(T,x,y,P.wc,m)}return T}
+/* ---------- bestiary ---------- */
+const BEST={
+ 'Crypt Rat':'Fat on grave-offerings and bold in packs. They know the tunnels better than you.',
+ 'Skeleton':'Old soldiers of Vessmoor, still keeping a watch nobody remembers posting.',
+ 'Ghoul':'It eats what the rats leave. Its claws carry the rot of a hundred graves.',
+ 'Grave Spider':'Spins its webs across coffin lids, waiting for the next mourner.',
+ 'Gloom Bat':'Hard to hit, harder to see, and always somewhere above you.',
+ 'Bone Archer':'Its bowstring is a dead man\'s sinew. It never misses on purpose.',
+ 'Wraith':'A grief that forgot its owner. Wounds close on it like smoke.',
+ 'The Bone Abbot':'He asked to be buried with his choir. They are still singing for him.',
+ 'Cinder Imp':'Small, spiteful, and very fond of setting things on fire.',
+ 'Salamander':'Its skin is hot enough to light a pipe. Its bite is worse.',
+ 'Magma Golem':'A walking furnace. It winds up slowly and hits like a collapsing kiln.',
+ 'Ash Cultist':'Mortals who came to worship the fire and stayed to become fuel.',
+ 'Fire Drake':'A dragon in all but size, and it would very much like you to forget that.',
+ 'Flame Spitter':'Coils in the slag and spits molten gobbets down the corridors.',
+ 'Ifrit':'A spirit of the forge. Wound it and it burns twice as bright.',
+ 'Vyrmaxa, Ember Wyrm':'Guardian of a door, not a hoard. She can smell an ending coming.',
+ 'Thorn Sprite':'Pretty, fast and cruel. Its thorns are coated in something sweet and deadly.',
+ 'Dire Wolf':'The Thornwild\'s hunters. They test you before they commit.',
+ 'Mycelid':'A walking colony of spores. Do not breathe near it, or at all, ideally.',
+ 'Elder Treant':'Older than the guild. Slow to anger, slower to forgive, and very heavy.',
+ 'Briar Spider':'Its web is woven from briars. Struggling only tightens it.',
+ 'Fey Archer':'They shoot from the trees and laugh about it afterwards.',
+ 'Bog Ogre':'Grows back whatever you cut off. Burn it, if you can.',
+ 'The Antlered King':'He remembers the guild\'s broken promise, and he keeps score.',
+ 'Automaton':'A soldier of brass and clockwork. It counts every step you take.',
+ 'Brass Scorpion':'Its sting is a hollow needle full of something the Bastion brewed.',
+ 'Powder Golem':'A barrel of black powder that learned to walk. Keep torches away.',
+ 'Gear Hound':'Built to hunt intruders. It whines like a winding spring.',
+ 'Iron Sentinel':'A wall with legs. When it raises its fists, get your shield up.',
+ 'Musket Drone':'Hovers at the edge of the light and fires on a schedule.',
+ 'Aegis Construct':'Its ward turns the first blow of every fight. Make your second count.',
+ 'The Iron Colossus':'The Bastion\'s jailer. It thinks Aldis Venn built it.',
+ 'Void Eye':'An eye that floats where no head ever was. It drinks your focus.',
+ 'Abyssal Squid':'It swims through the dark as if the dark were water.',
+ 'Shade':'A shadow with nobody to cast it. It feeds on your resolve.',
+ 'Star Spawn':'Born where a star went out. It still remembers the heat.',
+ 'Mind Eater':'It tastes your memories while it feeds on your blood.',
+ 'Gazer':'It watches from afar and strikes with a look.',
+ 'The Thing That Waits':'It has waited a very long time. It can wait for its wounds to heal too.',
+ 'The Hungering Dark':'The thing every gate was built to keep shut. It speaks in borrowed voices.'};
+const SPT={poison:'poisonous',burn:'sets you alight',heavy:'heavy, telegraphed blows',leech:'drains your life',drain:'saps your energy',ranged:'strikes from range',regen:'regenerates',enrage:'enrages when wounded',shield:'wards off the first blow'};
+const bKey=m=>m.bn||m.n.replace(/^Dread /,'');
+function seeFoe(m){S.best=S.best||{};const k=bKey(m);if(!S.best[k])S.best[k]={k:0,pi:RUN?RUN.pi:0}}
+function recordKill(m){seeFoe(m);const e=S.best[bKey(m)];e.k++;if(e.k===10)log(`<b style="color:#f0d79a">Hunter's insight:</b> you now deal 10% more damage to every ${esc(bKey(m))}.`)}
+const mastery=m=>{const e=S.best&&S.best[bKey(m)];return e&&e.k>=10?1.1:1};
+function bestCount(){return Object.keys(S.best||{}).length}
+function bestHTML(){let h=`<h2>Bestiary</h2><p class="small mute">Every foe you have faced. Slay ten of a kind to learn its weak points: +10% damage against it forever. ${bestCount()}/40 recorded.</p>`;
+ PLANES.forEach((p,pi)=>{h+=`<h3 style="margin-top:14px;-webkit-text-fill-color:${p.acc};color:${p.acc}">${p.n}</h3>`;
+  for(const d of[...p.mobs,p.boss]){const e=(S.best||{})[d[0]],boss=d===p.boss;
+   if(!e){h+=`<div class="item"><div class="ic" style="display:grid;place-items:center;font-size:22px;color:#4a3f2e">?</div><div class="tx"><div class="nm mute">${boss?'A plane master':'Unknown foe'}</div><div class="ln">Not yet encountered.</div></div></div>`;continue}
+   h+=`<div class="item"><div class="ic" style="display:grid;place-items:center;font-size:26px">${d[1]}</div><div class="tx"><div class="nm ${boss?'r3':''}">${esc(d[0])} ${e.k>=10?'<span class="tag" style="color:#f0d79a">mastered</span>':''}</div><div class="ln">${BEST[d[0]]||''}</div><div class="ln">${d[7]?SPT[d[7]]+' · ':''}${d[8]?'flies · ':''}slain ${e.k}${e.k<10?` · ${10-e.k} more to master`:''}</div></div></div>`}});
+ return h+`<div class="foot"><button class="pri" data-a="close">Close</button></div>`}
+const PHASE2=['The Bone Abbot tears open his robes and the dead choir shrieks with him!','Vyrmaxa\'s scales split and pour fire. The Reach itself is burning!','The Antlered King casts off his crown. Something older looks out through his eyes.','The Iron Colossus vents scalding steam. OVERDRIVE ENGAGED.','The Hungering Dark opens a thousand mouths. The light around you gutters.'];
+function drawPolearm(c,w){const tr=tierOf(w),L=150+tr*8;
+ c.fillStyle=woodG(c,-3,3);c.fillRect(-3,-L,6,L+72);c.fillStyle='#2b1a0e';for(const y0 of[-2,38])for(let y=y0;y<y0+12;y+=3)c.fillRect(-3.2,y,6.4,1.4);
+ c.fillStyle='#6b7078';c.fillRect(-3.8,-L,7.6,10);c.fillStyle='#4a4f57';c.fillRect(-3.5,66,7,6);
+ glowOn(c,w);const sg=tr===3?darkSteel:steel;
+ if(tr===0){c.fillStyle=sg(c,-7,7);c.beginPath();c.moveTo(0,-L-2);c.quadraticCurveTo(-8,-L-14,0,-L-38);c.quadraticCurveTo(8,-L-14,0,-L-2);c.fill();c.shadowBlur=0;c.fillStyle='#6b7078';c.fillRect(-10,-L-3,20,3);c.strokeStyle='rgba(0,0,0,.3)';c.lineWidth=1;c.beginPath();c.moveTo(0,-L-4);c.lineTo(0,-L-34);c.stroke()}
+ else if(tr===1){c.fillStyle=sg(c,-4,12);c.beginPath();c.moveTo(-3,-L);c.lineTo(-3,-L-40);c.quadraticCurveTo(0,-L-50,10,-L-52);c.quadraticCurveTo(14,-L-30,4,-L);c.closePath();c.fill();c.shadowBlur=0;c.fillStyle='#8d939c';c.beginPath();c.moveTo(-3,-L-14);c.lineTo(-10,-L-20);c.lineTo(-3,-L-20);c.fill();c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=.8;c.beginPath();c.moveTo(4,-L-2);c.quadraticCurveTo(13,-L-28,10,-L-50);c.stroke()}
+ else{c.fillStyle=sg(c,-24,0);c.beginPath();c.moveTo(-3,-L-4);c.lineTo(-16,-L);c.quadraticCurveTo(-28,-L-16,-18,-L-34);c.lineTo(-3,-L-28);c.closePath();c.fill();
+  c.fillStyle=sg(c,0,14);c.beginPath();c.moveTo(3,-L-10);c.lineTo(14,-L-16);c.lineTo(3,-L-20);c.fill();
+  c.fillStyle=sg(c,-3,3);c.beginPath();c.moveTo(-3,-L-28);c.lineTo(0,-L-54);c.lineTo(3,-L-28);c.fill();c.shadowBlur=0;
+  c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1;c.beginPath();c.moveTo(-17,-L-1);c.quadraticCurveTo(-28,-L-16,-18,-L-33);c.stroke();
+  if(tr===3){c.strokeStyle='#3a3430';c.lineWidth=1;c.beginPath();c.moveTo(6,-L+2);c.lineTo(10,-L+10);c.stroke();c.save();c.globalCompositeOperation='lighter';glowC(c,10,-L+16,16,'rgba(127,240,255,.55)');c.restore();c.fillStyle='#2a2e3a';c.fillRect(6,-L+10,8,2);c.fillRect(6,-L+20,8,2);c.fillStyle='#bff8ff';c.fillRect(7,-L+12,6,8)}}
+ VM.tip=pt(c,0,-L-30)}
 
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
@@ -1410,7 +1525,7 @@ function stock(){if(!S.stock){const a=S.b.armory;S.stock=[];for(let i=0;i<6;i++)
 function marketHTML(){const a=S.b.alchemist;
  let h=`<h2 style="margin-top:6px">Market</h2><p class="small mute">Purchases go to ${H?'your pack':'the vault'}. Stock refreshes after each expedition.</p><div class="card"><h3>Alchemist</h3>`;
  h+=Object.entries(CONS).map(([k,c])=>{const lock=(c.alch||0)>a;return`<div class="item">${ico({k:'cons',c:k})}<div class="tx"><div class="nm">${c.n}</div><div class="ln">${k==='potion'?`Restore ${Math.round(potionPct()*100)}% of max HP.`:c.d}${lock?` · needs Alchemist ${c.alch}`:''}</div></div><div class="acts"><button data-a="buyc" data-v="${k}" ${lock||S.gold<c.p?'disabled':''}>${c.p}g</button></div></div>`}).join('')+'</div>';
- h+=`<div class="card"><h3>Armory stock</h3>${stock().map((it,i)=>row(it,`<button data-a="buyg" data-v="${i}" ${S.gold<buyP(it)?'disabled':''}>${buyP(it)}g</button>`)).join('')||'<p class="small mute">Sold out.</p>'}</div>`;return h}
+ h+=`<div class="card"><h3>Armory stock</h3>${stock().map((it,i)=>row(it,`${H&&SLOT[it.k]?`<button class="pri" data-a="buyeq" data-v="${i}" ${S.gold<buyP(it)?'disabled':''}>Buy &amp; equip</button>`:''}<button data-a="buyg" data-v="${i}" ${S.gold<buyP(it)?'disabled':''}>${buyP(it)}g</button>`)).join('')||'<p class="small mute">Sold out.</p>'}</div>`;return h}
 function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class="small mute">Gold and aether shards build the guild. Buildings survive every death.</p>`+(S.b.forge?`<div class="card"><h3>The Forge</h3><p class="small">Upgrade, reforge and salvage gear with materials from the planes.</p><button class="pri" style="width:100%" data-a="forge" ${H?'':'disabled'}>Open the Forge</button></div>`:'')+Object.entries(BUILD).map(([k,b])=>{const l=S.b[k],mx=l>=b.max,c=mx?null:b.cost[l],ok=c&&S.gold>=c[0]&&S.shards>=c[1];
  return`<div class="card"><div class="row2" style="align-items:center"><div><h3>${b.n} <span class="tag">${l}/${b.max}</span></h3><div class="small">${b.d(l)}</div>${mx?'':`<div class="small mute">Next: ${b.d(l+1)}</div>`}</div><button style="flex:none" class="${ok?'pri':''}" data-a="build" data-v="${k}" ${ok?'':'disabled'}>${mx?'Complete':`${c[0]}g${c[1]?' · '+c[1]+'◆':''}`}</button></div></div>`}).join('')}
 
@@ -1424,7 +1539,7 @@ function deploy(pi){if(!H||pi>=S.planes)return;H.bless=null;H.pouch=H.pouch||[];
 const A={
  tab:v=>{TAB=v;wipeArm=false;renderGuild();$('#gmain').scrollTop=0},
  fwd:()=>move(0),back:()=>move(2),sl:()=>move(3),sr:()=>move(1),tl:()=>turn(-1),tr:()=>turn(1),
- ctx:()=>{if(busy||C)return;const o=objHere();if(o&&o.t==='exit')promptExit();else if(o&&o.t==='stairs')promptStairs();else if(o&&o.t==='shrine'&&!o.u)promptShrine();else if(o&&o.t==='merchant')promptMerchant();else{log('You wait, listening.');afterStep()}},
+ ctx:()=>{if(busy||C)return;const o=objHere();if(o&&o.t==='exit')promptExit();else if(o&&o.t==='stairs')promptStairs();else if(o&&o.t==='shrine'&&!o.u)promptShrine();else if(o&&o.t==='merchant')promptMerchant();else if(RUN.g[faceIdx()]===3)breakWall();else if(RUN.g[faceIdx()]===2)unlockDoor();else{log('You wait, listening.');afterStep()}},
  map:()=>modal({render:()=>`<h2>${PLANES[RUN.pi].n} · Depth ${RUN.fl}</h2><canvas id="bigmap" width="${MW*14}" height="${MW*14}"></canvas><p class="small mute"><span style="color:${PLANES[RUN.pi].acc}">■</span> return rune · <span style="color:#e8e2d0">■</span> stairs · <span class="gold">■</span> chest · <span style="color:#5fa8ff">■</span> spring · <span style="color:#c0504a">●</span> nearby foe</p>${ctLine()}<div class="foot"><button class="pri" data-a="close">Close</button></div>`,after:()=>drawMap($('#bigmap'),14,true)}),
  bag:()=>modal({render:bagHTML}),sheet:()=>modal({render:sheetHTML}),
  close:()=>nextModal(),
@@ -1456,6 +1571,8 @@ const A={
   S.hero=H=h;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;S.recruits=null;upd();if(H.pts||needChoice())modal({render:sheetHTML})},
  reroll:()=>{genRecruits();upd()},
  deploy:v=>deploy(+v),
+ lequip:v=>{const it=LOOT[+v];if(!it||!SLOT[it.k]||!H)return;const s=SLOT[it.k],old=H.eq[s];H.eq[s]=it;LOOT.splice(+v,1);let where='';if(old){if(addTo(H.bag,old,BAGMAX))where=' and stow the old one in your pack';else{LOOT.push(old);where=' and leave the old one on the floor'}}H.unl=false;fixHP();snd('block');log(`You equip the ${esc(it.n)}${where}.`);if(!LOOT.length){nextModal();refreshDun();save();return}upd()},
+ buyeq:v=>{const it=S.stock[+v],p=buyP(it);if(!it||!H||S.gold<p||!SLOT[it.k])return;const s=SLOT[it.k],old=H.eq[s];if(old&&!addTo(H.bag,old,BAGMAX)&&!addTo(S.vault,old,vaultMax()))return;S.gold-=p;S.stock.splice(+v,1);H.eq[s]=it;fixHP();snd('coin');upd()},
  forge:()=>{FSAL=null;modal({render:forgeHTML})},
  fup:v=>{const it=forgeGet(v);if(!it)return;const c=upCost(it);if((it.up||0)>=maxUp()||S.gold<c.g||matCount(c.pi)<c.m||S.shards<c.sh)return;S.gold-=c.g;S.shards-=c.sh;takeMats(c.pi,c.m);doUpgrade(it);FSAL=null;snd('block');fixHP();upd()},
  fre:v=>{const it=forgeGet(v);if(!it||!canReforge(it))return;const c=reCost(it);if(S.gold<c.g||S.shards<c.sh)return;S.gold-=c.g;S.shards-=c.sh;doReforge(it);FSAL=null;snd('spell');fixHP();upd()},
@@ -1463,6 +1580,7 @@ const A={
  sellplain:()=>{for(let i=S.vault.length-1;i>=0;i--){const x=S.vault[i];if(SLOT[x.k]&&!x.r&&!x.up){S.gold+=sellP(x);S.vault.splice(i,1)}}snd('coin');upd()},
  ranged:()=>rangedAttack(),
  chron:()=>modal({render:chronHTML}),
+ best:()=>modal({render:bestHTML}),
  help2:()=>{nextModal();modal({render:helpHTML})},
  update:async(v,b)=>{if(!isApp())return;b.disabled=true;b.textContent='Checking…';try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const j=await r.json();if(j.v===VERSION){b.textContent='Up to date';b.disabled=false;return}b.textContent='Installing update…';save();try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}try{const rg=await navigator.serviceWorker.getRegistration();if(rg)await rg.update()}catch(e){}location.reload()}catch(e){b.textContent='No connection. Try again online';b.disabled=false}},
  pray:()=>pray(),
@@ -1489,6 +1607,7 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <p><b>Die</b> and that hero is gone, along with everything they wore and carried. Your vault, gold, shards and buildings stay. Build the Reliquary for a secure pouch that survives death.</p>
  <p><b>Grow</b>: everyone starts as a Recruit. At level 3 choose one of six paths (Sellsword, Arcanist, Cutpurse, Arquebusier, Lightbearer, Alchemist), at level 6 a specialisation that locks in new abilities.</p>
  <p><b>Strike from afar</b>: with a firearm or staff equipped, or throwing knives in your pack, face a foe down an open corridor and tap Shoot, Cast or Throw before it reaches you. The button glows when a target is in range.</p>
+ <p><b>Secrets</b>: cracked walls hide caches (face one and tap Break). Iron vault doors need a key carried by a Dread foe. Polearms strike two squares away and hit foes as they close in. The Bestiary rewards you for hunting each kind of foe.</p>
  <p><b>Gear</b>: helmets and shields join weapons and armour. Shields block blows but need a free hand. Matching pieces of the five plane sets grant bonuses. Build the <b>Forge</b> to upgrade gear with materials monsters drop.</p>
  <p><b>The story</b>: read the Chronicle in the Hall. Pages of Aldis Venn's journal turn up in chests; carry them home to read them.</p>
  <p><b>On your travels</b> you'll meet shrines (pray, if you dare), wandering traders who take your run gold, and rare unique items with special powers. Some depths are dark, haunted, infested or full of treasure.</p>
