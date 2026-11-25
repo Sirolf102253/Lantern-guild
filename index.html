@@ -67,6 +67,7 @@ p{margin:4px 0 8px}
 #ebar{position:absolute;left:10px;right:98px;top:10px;background:var(--noise),linear-gradient(rgba(40,30,20,.9),rgba(20,14,10,.9));border:1px solid #8a6a2e;border-radius:4px;padding:5px 9px;font-size:13px;box-shadow:0 2px 6px #000}
 #ebar[hidden]{display:none}
 #ebar .bar i{background:linear-gradient(#ff7a6a,#9a1c12)}
+.mate{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap;margin-top:2px}.mate img{width:22px;height:22px;image-rendering:pixelated;flex:none}.mate .bar{flex:1;margin:0;height:8px}.mate b{font-size:13px}
 .log{padding:7px 14px 0;font-size:14px;font-style:italic;line-height:1.35;color:#a8987a;height:66px;overflow:hidden;flex:none;background:linear-gradient(#17120d,#0f0c09);border-bottom:1px solid #3a3022}
 .log div:last-child{color:#f0e2c2}
 .log b{font-style:normal}
@@ -259,7 +260,7 @@ const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Gr
 const BG=[{n:'Militia Pikeman',l:'str',wt:'polearm'},{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';const VERSION='20261123-094147';const isApp=()=>/github\.io$/.test(location.hostname);
+const KEY='lanternGuild.v1';const VERSION='20261125-224645';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
 function fresh(){return{ach:[],best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{checkAch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -347,7 +348,7 @@ function cmpLine(it){if(!H||!SLOT[it.k])return'';const cur=H.eq[SLOT[it.k]];if(!
 /* ---------- dungeon generation ---------- */
 function bfs(g,sx,sy){const d=new Int16Array(MW*MW).fill(-1),q=[sx+sy*MW];d[q[0]]=0;
  for(let h=0;h<q.length;h++){const c=q[h],x=c%MW,y=(c/MW)|0;for(let k=0;k<4;k++){const n=(x+DX[k])+(y+DY[k])*MW;if(g[n]===0&&d[n]<0){d[n]=d[c]+1;q.push(n)}}}return d}
-function genFloor(pi,fl){
+function genFloor(pi,fl,dlo){
  const g=new Array(MW*MW).fill(1),rooms=[];
  for(let t=0;t<300&&rooms.length<10;t++){const w=R(3,6),h=R(3,6),x=R(1,MW-w-1),y=R(1,MW-h-1);
   if(rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y))continue;rooms.push({x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)})}
@@ -376,7 +377,7 @@ function genFloor(pi,fl){
  if(Math.random()<(fl>1?.35:.15)){const c=free(4);if(c>=0)put('merchant',c%MW,(c/MW)|0)}
  for(const ch of[.7,.25])if(Math.random()<ch){const c=free(4);if(c>=0){put('event',c%MW,(c/MW)|0);objs[objs.length-1].ek=pick(Object.keys(EVENTS))}}
  for(let i=R(2,4);i>0;i--){let c=-1;for(let t=0;t<40;t++){c=free(3);if(c>=0&&!inRoom(c))break}if(c>=0)put('trap',c%MW,(c/MW)|0)}
- const dl=pi*3+fl,P=PLANES[pi];
+ const dl=dlo||pi*3+fl,P=PLANES[pi];
  const mk=(def,x,y,boss,elite)=>{const f=1+.32*(dl-1),fa=1+.2*(dl-1),em=elite?1.6:1;
   return{bn:def[0],n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*(dl-1))),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0,sc:boss?1:.9+Math.random()*.18,ph:Math.random()*2}};
  const nm=5+Math.min(fl,6)+pi+(mod==='infested'?4:0);
@@ -884,6 +885,7 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-lastT)/100
   if(tw.bump){const o=Math.sin(Math.PI*p)*.13;cam.x=tw.fx+tw.bx*o;cam.y=tw.fy+tw.by*o}
   else{cam.x=tw.fx+(tw.tx-tw.fx)*e;cam.y=tw.fy+(tw.ty-tw.fy)*e;cam.a=tw.fa+(tw.ta-tw.fa)*e}
   if(p>=1){if(!tw.bump){cam.x=tw.tx;cam.y=tw.ty;cam.a=tw.ta}else{cam.x=tw.fx;cam.y=tw.fy}const d=tw.done;tw=null;busy=false;d&&d()}}
+ if(screen!=='dun'||!RUN||!RUN.g)return;
  render(t);drawPT(t,dt);drawVM(t);drawFX(t);drawMap(mini,4,false);}
 function tween(o,done){busy=true;tw=Object.assign({t0:performance.now(),dur:170,fx:cam.x,fy:cam.y,fa:cam.a,tx:RUN.px+.5,ty:RUN.py+.5,ta:cam.a},o,{done})}
 
@@ -893,7 +895,7 @@ function float(t,c){const d=document.createElement('div');d.className='flt '+c;d
 function flash(){const f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
 function hud(){if(!H||!RUN)return;const d=D(H),P=PLANES[RUN.pi];
  $('#hud').innerHTML=`<div><div class="row"><b style="overflow:hidden;text-overflow:ellipsis">${esc(H.name)}</b><span class="mute">Lv ${H.lv}</span></div><div class="row small"><span>HP ${Math.max(0,Math.ceil(H.hp))}/${d.maxHP}</span><span>${fxTags()}</span></div><div class="bar"><i style="width:${clamp(H.hp/d.maxHP*100,0,100)}%"></i></div></div>
- <div><div class="row"><span style="color:${P.acc}">${P.n.replace('The ','')}</span><span>${RUN.fl>3?'Deep ':''}Depth ${RUN.fl}</span></div><div class="row small"><span>EN ${H.en}/${d.maxEN}</span><span class="gold">${RUN.gold}g${RUN.shards?` · ${RUN.shards}◆`:''}</span></div><div class="bar en"><i style="width:${clamp(H.en/d.maxEN*100,0,100)}%"></i></div></div>`;
+ <div><div class="row"><span style="color:${P.acc}">${P.n.replace('The ','')}</span><span>${RUN.fl>3?'Deep ':''}Depth ${RUN.fl}</span></div><div class="row small"><span>EN ${H.en}/${d.maxEN}</span><span class="gold">${RUN.gold}g${RUN.shards?` · ${RUN.shards}◆`:''}</span></div><div class="bar en"><i style="width:${clamp(H.en/d.maxEN*100,0,100)}%"></i></div></div>${mateHTML()}`;
  $('#comp').textContent=DIRN[RUN.dir];
  if(C){const m=C.m;$('#ebar').hidden=false;$('#ebar').innerHTML=`<div class="row" style="display:flex;justify-content:space-between"><b class="${m.boss?'r3':m.elite?'r2':''}">${esc(m.n)}${m.afx?` <span class="tag" style="color:${AFX2[m.afx].col}">${AFX2[m.afx].n}</span>`:''}</b><span>${Math.max(0,m.hp)}/${m.mx}${m.burn?' 🔥':''}${m.stun?' ✶':''}${C.wind?' <b style="color:#ff6a5a">⚠ winding up</b>':''}</span></div><div class="bar"><i style="width:${clamp(m.hp/m.mx*100,0,100)}%"></i></div>`}else $('#ebar').hidden=true}
 function fxTags(){const f=H.fx||{};return(f.poison?'<span style="color:#8fd16a">poisoned</span> ':'')+(f.burn?'<span style="color:#ff8a3d">burning</span>':'')}
@@ -926,6 +928,7 @@ function afterStep(){
  RUN.steps++;H.unl=false;const d=D(H);
  if(RUN.steps%2===0)H.en=Math.min(d.maxEN,H.en+1);
  if(RUN.steps%5===0)H.hp=Math.min(d.maxHP,H.hp+1);
+ if(RUN.steps%4===0&&CP())healComp(.04);
  if(tickFx())return;
  if(monstersAct())return;
  if(!checkEngage())processTile();
@@ -947,7 +950,7 @@ function monstersAct(){const dist=bfs(RUN.g,RUN.px,RUN.py);
 function checkEngage(){const m=RUN.mobs.find(m=>m.stun<=0&&Math.abs(m.x-RUN.px)+Math.abs(m.y-RUN.py)===1);if(m){startCombat(m,true);return true}return false}
 function processTile(){const o=objHere();if(!o)return;const d=D(H);
  if(o.t==='chest'&&!o.u){o.u=1;openChest(o)}
- else if(o.t==='fountain'&&!o.u){o.u=1;const h=Math.round(d.maxHP*.5);H.hp=Math.min(d.maxHP,H.hp+h);H.en=d.maxEN;H.fx={};boost([.3,.5,1],600);snd('drink');float('+'+h,'g');log('You drink from a <b>planar spring</b>. Wounds close, poisons wash away.')}
+ else if(o.t==='fountain'&&!o.u){o.u=1;const h=Math.round(d.maxHP*.5);H.hp=Math.min(d.maxHP,H.hp+h);H.en=d.maxEN;healComp(1);H.fx={};boost([.3,.5,1],600);snd('drink');float('+'+h,'g');log('You drink from a <b>planar spring</b>. Wounds close, poisons wash away.')}
  else if(o.t==='trap'&&!o.u){o.u=1;if(H.spec==='hunter'){log('You spot a spike trap and disarm it.')}else{const dm=Math.round((3+RUN.dl*2)*(.8+Math.random()*.4));H.hp-=dm;flash();VM.hurt=performance.now()+280;snd('trap');float('-'+dm,'h');log(`Spikes! A hidden trap hits for <b>${dm}</b>.`);if(H.hp<=0)die('trap')}}
  else if(o.t==='exit')promptExit();
  else if(o.t==='stairs')promptStairs()
@@ -1044,7 +1047,7 @@ function useCombatItem(it){const d=D(H),m=C.m;
  else if(it.c==='bomb'){vmAnim('throw',420);fxProj('#ff9a30',{dark:1,arc:40,r:8,dur:400,br:76});setTimeout(()=>boost([1,.6,.2],320),400);snd('boom');hitMob(Math.round((18+RUN.dl*4)*(H.spec==='grenadier'?2:1)*(.85+Math.random()*.3)),false,'The powder bomb blasts');it.q--;m.burn={t:2,d:3+RUN.dl}}
  if(it.q<=0)H.bag.splice(H.bag.indexOf(it),1);closeAll();afterHero(false)}
 function afterHero(free){refreshDun();if(C.m.hp<=0){win();return}if(free){save();return}
- C.lock=1;setTimeout(()=>{if(!C)return;C.lock=0;enemyTurn()},420)}
+ C.lock=1;const cp=CP();setTimeout(()=>{if(!C)return;if(cp){compAct();refreshDun();if(C.m.hp<=0){C.lock=0;win();return}}setTimeout(()=>{if(!C)return;C.lock=0;enemyTurn()},cp?380:0)},cp?360:420)}
 function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
  if(m.burn){m.hp-=m.burn.d;float('🔥'+m.burn.d,'m');if(--m.burn.t<=0)m.burn=null;if(m.hp<=0){refreshDun();win();return}}
  if(m.pois){m.hp-=m.pois.d;float('☠'+m.pois.d,'m');if(--m.pois.t<=0)m.pois=null;if(m.hp<=0){refreshDun();win();return}}
@@ -1053,9 +1056,9 @@ function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
  if(m.stun>0){m.stun--;log(`The ${esc(m.n)} is stunned.`)}
  else if(C.dodge>0){C.dodge--;log('You saw it coming. The blow misses.');snd('miss')}
  else if(!C.wind&&(m.sp==='heavy'||m.boss)&&Math.random()<(m.boss?.22:.3)){C.wind=1;log(`<b style="color:#ff9a6a">The ${esc(m.n)} winds up a devastating blow!</b> Defend, or trust your shield.`);snd('block')}
- else{const wnd=C.wind;C.wind=0;const acc=clamp(78+(wnd?10:0)+RUN.dl*.5-d.dex*1.5-(m.sp==='heavy'?15:0)-(m.boss?-8:0)-(H.spec==='oracle'?15:0),15,95);
+ else{const wnd=C.wind;C.wind=0;const cp=CP();if(cp&&Math.random()<(C.guard?.85:cp.cls==='shield'?.45:cp.cls==='hound'?.35:.25)){C.guard=0;hitComp(m,wnd)}else{const acc=clamp(78+(wnd?10:0)+RUN.dl*.5-d.dex*1.5-(m.sp==='heavy'?15:0)-(m.boss?-8:0)-(H.spec==='oracle'?15:0),15,95);
   const hr=Math.random()*100<acc;if(hr&&tryBlock(m)){}
-  else if(hr){let dm=m.atk*(wnd?2.2:1)*(.8+Math.random()*.4)*(m.sp==='heavy'?1.5:1)*(m.sp==='enrage'&&m.hp<m.mx*.35?1.5:1)-d.armor*.5;if(C.def)dm*=.5;if(C.wall>0)dm*=.3;if(C.rage>0)dm*=1.25;dm=Math.max(1,Math.round(dm));
+  else if(hr){let dm=m.atk*(m.hex?.75:1)*(wnd?2.2:1)*(.8+Math.random()*.4)*(m.sp==='heavy'?1.5:1)*(m.sp==='enrage'&&m.hp<m.mx*.35?1.5:1)-d.armor*.5;if(C.def)dm*=.5;if(C.wall>0)dm*=.3;if(C.rage>0)dm*=1.25;dm=Math.max(1,Math.round(dm));
    H.hp-=dm;flash();float('-'+dm,'h');VM.hurt=performance.now()+280;fxSlash();snd('hurt');let extra='';
    if(m.afx==='vampiric'){m.hp=Math.min(m.mx,m.hp+Math.round(dm*.4));extra+=' It drinks deep.'}
    if(m.afx==='burning'&&Math.random()<.5){H.fx.burn={t:3,d:Math.round(2+RUN.dl*.7)};extra+=' Flames lick at you.'}
@@ -1068,7 +1071,7 @@ function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
    if(m.sp==='leech'){m.hp=Math.min(m.mx,m.hp+Math.round(dm*.5));extra=' It drinks your life.'}
    if(m.sp==='drain'){H.en=Math.max(0,H.en-3);extra=' Your mind frays (−3 energy).'}
    log(`The ${esc(m.n)} hits you for <b style="color:#ff6a5a">${dm}</b>.${extra}`)}
-  else{log(`The ${esc(m.n)} misses.`);snd('miss')}}
+  else{log(`The ${esc(m.n)} misses.`);snd('miss')}}}
  C.def=0;if(C.wall>0)C.wall--;if(C.rage>0)C.rage--;H.en=Math.min(d.maxEN,H.en+1);
  if(m.exp>0)m.exp--;
  if(H.hp<=0){die(m.n);return}
@@ -1083,7 +1086,7 @@ function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;musSync();recordKill(m);
  if(Math.random()<(m.boss?1:m.elite?.8:.3))LOOT.push(mat(RUN.pi,m.boss?5:m.elite?R(2,3):1));
  const ch=m.boss?1:m.elite?.6:.2;if(Math.random()<ch)LOOT.push(mkItem(dl+(m.elite?1:0)+(m.boss?2:0),null,m.boss?.25:m.elite?.1:0));
  if(m.rich){LOOT.push(mkItem(dl+1,null,.15),mkItem(dl+1,null,.15))}
- if(m.boss){S.st.bk=S.st.bk||{};S.st.bk[RUN.pi]=1;LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(RUN.pi<4||true)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
+ if(m.boss){S.st.bk=S.st.bk||{};S.st.bk[RUN.pi]=1;LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(!RUN.daily)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
  else if(Math.random()<.06){RUN.shards++;log('An aether shard glints among the remains.')}
  gainXP(m.xp);ctCheck();
  if(LOOT.length)showLoot(m.boss?'The Master\'s Hoard':'Spoils');
@@ -1101,7 +1104,7 @@ function blink(){const m=C.m;C=null;musSync();snd('portal');boost([.6,.4,1],500)
 
 /* ---------- consumables ---------- */
 function potionPct(){return .45+S.b.alchemist*.1+(H&&H.path==='alc'?.2:0)}
-function drink(it){snd('drink');const d=D(H),h=Math.round(d.maxHP*potionPct());H.hp=Math.min(d.maxHP,H.hp+h);it.q--;float('+'+h,'g');log(`You drink a Healing Draught (+${h}).`);if(H.fx)delete H.fx.poison}
+function drink(it){snd('drink');healComp(.4);const d=D(H),h=Math.round(d.maxHP*potionPct());H.hp=Math.min(d.maxHP,H.hp+h);it.q--;float('+'+h,'g');log(`You drink a Healing Draught (+${h}).`);if(H.fx)delete H.fx.poison}
 function tonic(it){const d=D(H);H.en=Math.min(d.maxEN,H.en+8);it.q--;log('The Ether Tonic sharpens your mind (+8 energy).')}
 
 /* ---------- contracts ---------- */
@@ -1118,22 +1121,22 @@ function ctLine(){const c=S.contract;if(!c)return'';const here=RUN&&RUN.pi===c.p
 /* ---------- run end ---------- */
 function extract(){H.bag=H.bag.filter(i=>i.k!=='key');let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;S.st.contracts=(S.st.contracts||0)+1;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
  if(!S.contract)S.offers=null;
- const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);
+ const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);const dly=dailyEnd(true);if(CP()){S.st.compRuns=(S.st.compRuns||0)+1;healComp(1)}S.tavern=null;
  let sig='';if(RUN.sigil>=0){const before=S.planes;S.planes=Math.max(S.planes,Math.min(5,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>'}
  const pages=bankLore(H.bag).concat(bankLore(H.pouch||[])),fin=RUN.sigil===4&&!S.won;if(fin)S.won=true;
  H.bless=null;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;H.fx={};H.unl=false;
  const k=RUN.kills,fl=RUN.fl;S.run=RUN=null;C=null;S.stock=null;save();
  closeAll();showGuild('hall');snd('portal');
- modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${ct}${sig}${pages.length?`<p><b class="rl">${pages.length} journal page${pages.length>1?'s':''} added to the Chronicle.</b></p>`:''}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`});
+ modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${ct}${dly}${sig}${pages.length?`<p><b class="rl">${pages.length} journal page${pages.length>1?'s':''} added to the Chronicle.</b></p>`:''}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`});
  if(fin)modal({render:()=>`<h2>Lanternfall</h2><div class="prose"><p>The Hungering Dark comes apart like smoke in a wind. Where it was, a woman kneels in the light of an old brass lantern: Aldis Venn, thirty years older and no less stubborn.</p><p>You carry her home. Warden Ilse weeps for the first time anyone can remember. The First Lantern is hung above the gate, and every lantern in Vessmoor burns a little brighter.</p><p>The story is told. The Deep is not done with you.</p></div><div class="foot"><button class="pri" data-a="close">The end, for now</button></div>`})}
-function die(cause){if(!H)return;if(RUN&&uq('phoenix')&&!RUN.phx){RUN.phx=1;const d=D(H);H.hp=Math.round(d.maxHP*.3);H.fx={};boost([1,.6,.2],700);snd('portal');log('<b class="r4">The Phoenix Feather flares! You rise from the brink.</b>');refreshDun();save();return false}const P=PLANES[RUN.pi];C=null;S.st.deaths++;snd('kill');const lostCt=S.contract;S.contract=null;S.offers=null;
+function die(cause){if(!H)return;if(RUN&&uq('phoenix')&&!RUN.phx){RUN.phx=1;const d=D(H);H.hp=Math.round(d.maxHP*.3);H.fx={};boost([1,.6,.2],700);snd('portal');log('<b class="r4">The Phoenix Feather flares! You rise from the brink.</b>');refreshDun();save();return false}const P=PLANES[RUN.pi];if(RUN.daily)dailyEnd(false);const mate=CP();if(mate)healComp(1);S.tavern=null;C=null;S.st.deaths++;snd('kill');const lostCt=S.contract;S.contract=null;S.offers=null;
  const saved=(H.pouch||[]).slice();saved.forEach(it=>S.vault.push(it));bankLore(S.vault);
  S.fallen.unshift({n:fullName(H),lv:H.lv,c:className(H),w:`${P.n}, depth ${RUN.fl}`,by:cause});S.fallen=S.fallen.slice(0,12);
  const lost=H.bag.length+Object.values(H.eq).filter(Boolean).length,gold=RUN.gold,name=H.name;
  S.hero=H=null;S.run=RUN=null;S.recruits=null;S.stock=null;save();closeAll();$('#ctrl').innerHTML='';
- setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
-function descend(){S.st.maxfl=Math.max(S.st.maxfl||0,RUN.fl+1);const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log};
- S.run=RUN=Object.assign(genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
+ setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}${mate?`<p><b>${esc(mate.name)}</b> dragged themselves back through the gate, battered but alive, and waits for the next hero.</p>`:''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
+function descend(){S.st.maxfl=Math.max(S.st.maxfl||0,RUN.fl+1);const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log,daily:RUN.daily};
+ S.run=RUN=Object.assign(RUN.daily?genDaily(RUN.daily,fl):genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
 
 /* ---------- story ---------- */
 const PROLOGUE=`<p>Vessmoor, the lantern city, stands where the planes touch. For three hundred years the Lantern Guild has walked through its gates and brought back whatever the other worlds leave lying in the dark.</p>
@@ -1531,6 +1534,8 @@ const ACH=[
  ['lv10','Veteran','Raise a hero to level 10.',3,'the Veteran',()=>!!H&&H.lv>=10],
  ['lv15','Living Legend','Raise a hero to level 15.',5,'the Legend',()=>!!H&&H.lv>=15],
  ['contracts','Contractor','Complete ten contracts.',3,null,()=>(S.st.contracts||0)>=10],
+ ['allies','Brothers in Arms','Extract five times with a companion at your side.',2,'the Steadfast',()=>(S.st.compRuns||0)>=5],
+ ['dailies','Daily Delver','Survive three daily expeditions.',2,null,()=>(S.st.dailies||0)>=3],
  ['events','Curious','Resolve fifteen dungeon encounters.',2,'the Curious',()=>(S.st.events||0)>=15]];
 let achBusy=false;
 function checkAch(){if(!S||achBusy)return;achBusy=true;try{S.ach=S.ach||[];for(const a of ACH){if(S.ach.includes(a[0]))continue;let ok=false;try{ok=a[5]()}catch(e){}if(ok){S.ach.push(a[0]);S.shards+=a[3];toast(`<b>Deed: ${a[1]}</b><br>${a[2]} +${a[3]}◆${a[4]?`<br>Title unlocked: “${a[4]}”`:''}`);try{snd('contract')}catch(e){}}}}finally{achBusy=false}}
@@ -1785,6 +1790,89 @@ function applyAfx(m){const k=pick(Object.keys(AFX2));m.afx=k;if(k==='ironhide')m
 const AURA={};
 function auraSpr(col){if(AURA[col])return AURA[col];const c=document.createElement('canvas');c.width=c.height=SZ;const x=c.getContext('2d'),g=x.createRadialGradient(48,56,6,48,56,46);g.addColorStop(0,hexA(col,.0));g.addColorStop(.55,hexA(col,.35));g.addColorStop(.8,hexA(col,.18));g.addColorStop(1,hexA(col,0));x.fillStyle=g;x.fillRect(0,0,SZ,SZ);return AURA[col]=c}
 
+/* ---------- companions ---------- */
+const COMP={
+ shield:{n:'Shieldmaiden',d:'Draws blows to herself and turns them on her shield.',hp:[30,8],lo:[3,1],hi:[6,1.5],ar:[4,.5],cost:70,v:'strikes'},
+ bow:{n:'Crossbowman',d:'Hits hard from behind you, but cannot take much punishment.',hp:[18,5],lo:[5,1.4],hi:[9,2],ar:[1,.3],cost:80,v:'shoots'},
+ priest:{n:'Hedge Priest',d:'Mends your wounds when you falter, and smites in between.',hp:[22,6],lo:[2,.8],hi:[5,1],ar:[2,.3],cost:90,v:'smites'},
+ hound:{n:'War Hound',d:'Cheap, loyal, and bites twice as often as you would expect.',hp:[20,5],lo:[3,1],hi:[6,1.3],ar:[1,.2],cost:45,v:'savages'},
+ hexer:{n:'Hexer',d:'Curses the foe so it hits softer, then rots it from within.',hp:[18,5],lo:[3,1.1],hi:[6,1.5],ar:[1,.3],cost:85,v:'curses'}};
+const CNAMES={shield:['Brenna','Sigrun','Hilde','Astrid','Maud'],bow:['Tobin','Corwin','Ned','Jory','Pell'],priest:['Brother Aldo','Sister Wynn','Father Cole','Mother Bess'],hound:['Biscuit','Grim','Ash','Patch','Brutus'],hexer:['Old Maggot','Vesna','Crooked Ida','Silas Rook']};
+Object.assign(MART,{
+ 'Companion:shield':['h',{col:'#e0b89a',head:'helm',ocol:'#7a8a9a',outfit:'armor',item:'shield',shield:'#2f8a72',eye:'#9fe0c8',cape:'#2f6b58',plume:'#2f8a72'}],
+ 'Companion:bow':['h',{col:'#d8b090',head:'hood',hcol:'#4a5a3a',ocol:'#5a6a3a',outfit:'leather',item:'bow',eye:'#ffe9a8',boot:'#3a2414'}],
+ 'Companion:priest':['h',{col:'#e0c0a0',outfit:'robe',ocol:'#e8e0c8',trim:'#c9a24a',legs:'robe',item:'staff',orb:'#ffe9a8',eye:'#3a2a1a'}],
+ 'Companion:hound':['q',{s:.8,col:'#7a5a3a',belly:'#b08a5a',ears:'point',tail:'thin',eye:'#ffcf40',hw:1.05}],
+ 'Companion:hexer':['h',{col:'#a8a090',head:'hood',hcol:'#3a1a3a',ocol:'#2a1a2a',outfit:'robe',trim:'#a070ff',legs:'robe',item:'staff',orb:'#c060ff',eye:'#c060ff'}]});
+const CP=()=>S&&S.comp&&S.comp.hp>0?S.comp:null;
+function compStats(c){const T=COMP[c.cls],lv=H?H.lv:1;return{mx:Math.round(T.hp[0]+T.hp[1]*lv),lo:Math.round(T.lo[0]+T.lo[1]*lv),hi:Math.round(T.hi[0]+T.hi[1]*lv),ar:Math.round(T.ar[0]+T.ar[1]*lv)}}
+const compCost=cls=>Math.round(COMP[cls].cost*(1+(H?H.lv:1)*.35));
+function genTavern(){S.tavern=Object.keys(COMP).sort(()=>Math.random()-.5).slice(0,3).map(cls=>({cls,name:pick(CNAMES[cls])}))}
+function healComp(f){const c=CP();if(c)c.hp=Math.min(compStats(c).mx,c.hp+Math.round(compStats(c).mx*f))}
+function compAct(){const c=CP();if(!c||!C)return;const st=compStats(c),m=C.m,T=c.cls,d=D(H);
+ if(T==='priest'&&H.hp<d.maxHP*.5&&!(C.pcd>0)){const h=Math.round(d.maxHP*.22);H.hp=Math.min(d.maxHP,H.hp+h);C.pcd=3;float('+'+h,'g');log(`${esc(c.name)} lays hands on you (+${h}).`);snd('drink');return}
+ if(C.pcd>0)C.pcd--;
+ if(T==='hexer'&&!m.hex){m.hex=1;log(`${esc(c.name)} hexes the ${esc(m.n)}. Its blows weaken.`);snd('spell');return}
+ if(T==='shield'&&!C.guard&&Math.random()<.35){C.guard=1;log(`${esc(c.name)} raises her shield and taunts the ${esc(m.n)}.`);snd('block');return}
+ const hits=T==='hound'&&Math.random()<.35?2:1;
+ for(let i=0;i<hits&&m.hp>0;i++){if(Math.random()*100<clamp(82-m.eva,15,95)){let dm=Math.max(1,Math.round((R(st.lo,st.hi)-m.def*(T==='bow'?.3:.7))*mastery(m)));m.hp-=dm;m.flash=performance.now()+120;float(dm,'m');log(`${esc(c.name)} ${COMP[T].v} the ${esc(m.n)} for <b>${dm}</b>.`);if(T==='hexer'&&Math.random()<.5)m.pois={t:3,d:2+Math.round(RUN.dl*.5)}}else log(`${esc(c.name)} misses.`)}
+ snd('hit')}
+function hitComp(m,wnd){const c=CP(),st=compStats(c);
+ if(Math.random()*100>=75){log(`The ${esc(m.n)} lunges at ${esc(c.name)} and misses.`);snd('miss');return}
+ if(c.cls==='shield'&&Math.random()<.3){log(`${esc(c.name)} catches the blow on her shield.`);snd('block');return}
+ const dm=Math.max(1,Math.round(m.atk*(wnd?2.2:1)*(.8+Math.random()*.4)*(m.sp==='heavy'?1.5:1)*(m.hex?.75:1)-st.ar*.5));c.hp-=dm;snd('hurt');
+ log(`The ${esc(m.n)} strikes ${esc(c.name)} for <b style="color:#ff9a6a">${dm}</b>.`);
+ if(c.hp<=0){c.hp=0;log(`<b style="color:#ff6a5a">${esc(c.name)} falls!</b>`);S.compFallen=S.compFallen||[];S.compFallen.unshift({n:c.name,c:COMP[c.cls].n});S.compFallen=S.compFallen.slice(0,8);S.comp=null;snd('kill')}}
+function mateHTML(){const c=CP();if(!c)return'';const st=compStats(c);return`<div class="mate"><img src="${monIcon('Companion:'+c.cls)}" alt=""><b>${esc(c.name)}</b><span class="mute">${COMP[c.cls].n}</span><div class="bar"><i style="width:${clamp(c.hp/st.mx*100,0,100)}%;background:linear-gradient(#9ff0c8,#2f8a72 50%,#17483c)"></i></div><span>${c.hp}/${st.mx}</span></div>`}
+let dismissArm=false;
+function tavernHTML(){if(!H)return'';const c=CP();
+ if(c){const st=compStats(c);return`<div class="card"><h3>Your companion</h3><div class="item"><img class="ic" style="width:58px;height:58px;image-rendering:pixelated" src="${monIcon('Companion:'+c.cls)}" alt=""><div class="tx"><div class="nm">${esc(c.name)}, ${COMP[c.cls].n}</div><div class="ln">${COMP[c.cls].d}</div><div class="ln">HP ${c.hp}/${st.mx} · ${st.lo}–${st.hi} dmg · armor ${st.ar} · grows with your level</div></div></div><button data-a="dismiss" class="${dismissArm?'warn':''}" style="width:100%">${dismissArm?'Tap again to part ways':'Part ways'}</button></div>`}
+ if(!S.tavern)genTavern();
+ return`<div class="card"><h3>The Tavern</h3><p class="small mute">Hire one companion to fight beside you. They follow you into the dark and grow with your level. If they fall, they are gone. If you fall, a living companion finds their way home.</p>${S.tavern.map((t,i)=>{const p=compCost(t.cls);return`<div class="item"><img class="ic" style="width:52px;height:52px;image-rendering:pixelated" src="${monIcon('Companion:'+t.cls)}" alt=""><div class="tx"><div class="nm">${esc(t.name)}, ${COMP[t.cls].n}</div><div class="ln">${COMP[t.cls].d}</div></div><div class="acts"><button class="pri" data-a="chire" data-v="${i}" ${S.gold<p?'disabled':''}>${p}g</button></div></div>`}).join('')}</div>`}
+/* ---------- tap-to-travel ---------- */
+let TRAVEL=null;
+function pathTo(tx,ty){const g=RUN.g,seen=RUN.seen,start=RUN.px+RUN.py*MW,goal=tx+ty*MW;if(g[goal]!==0||!seen[goal])return null;
+ const prev=new Int16Array(MW*MW).fill(-1),q=[start],occ=new Set(RUN.mobs.map(m=>m.x+m.y*MW));prev[start]=start;
+ for(let h=0;h<q.length;h++){const c=q[h];if(c===goal)break;const x=c%MW,y=(c/MW)|0;for(let k=0;k<4;k++){const n=(x+DX[k])+(y+DY[k])*MW;if(prev[n]<0&&g[n]===0&&seen[n]&&!occ.has(n)){prev[n]=c;q.push(n)}}}
+ if(prev[goal]<0)return null;const path=[];for(let c=goal;c!==start;c=prev[c])path.unshift(c);return path}
+function danger(){return RUN.mobs.some(m=>m.stun<=0&&Math.abs(m.x-RUN.px)+Math.abs(m.y-RUN.py)<=5&&los(RUN.px+.5,RUN.py+.5,m.x+.5,m.y+.5))}
+function travelTo(tx,ty){if(!RUN||C)return;const p=pathTo(tx,ty);if(!p||!p.length){log('You know no way there yet.');return}if(danger()){log('Not with enemies this close.');return}TRAVEL=p;log('You set off…');travelStep()}
+function travelStep(){if(!TRAVEL)return;if(!RUN||!H||C||modalOpen){TRAVEL=null;return}if(busy){setTimeout(travelStep,30);return}
+ if(!TRAVEL.length){TRAVEL=null;refreshDun();return}
+ if(TRAVEL.hp!=null&&H.hp<TRAVEL.hp){TRAVEL=null;log('<b>You stop</b> to tend the wound.');return}
+ if(danger()){TRAVEL=null;log('<b>You stop.</b> Something moves nearby.');return}
+ const n=TRAVEL[0],nx=n%MW,ny=(n/MW)|0;let k=-1;for(let j=0;j<4;j++)if(RUN.px+DX[j]===nx&&RUN.py+DY[j]===ny)k=j;if(k<0){TRAVEL=null;return}
+ if(k!==RUN.dir){const d=(k-RUN.dir+4)%4;turn(d===3?-1:1);setTimeout(travelStep,30);return}
+ TRAVEL.shift();TRAVEL.hp=H.hp;move(0);setTimeout(travelStep,30)}
+function mapTap(e){const c=e.currentTarget,r=c.getBoundingClientRect(),tx=Math.floor((e.clientX-r.left)/r.width*MW),ty=Math.floor((e.clientY-r.top)/r.height*MW);
+ if(tx<0||ty<0||tx>=MW||ty>=MW||(tx===RUN.px&&ty===RUN.py))return;if(RUN.g[tx+ty*MW]!==0||!RUN.seen[tx+ty*MW]){c.style.outline='2px solid #a3503e';setTimeout(()=>c.style.outline='',250);return}closeAll();setTimeout(()=>travelTo(tx,ty),60)}
+const knownObj=t=>{const o=RUN.objs.find(o=>o.t===t);return o&&(RUN.seen[o.x+o.y*MW]||(H&&H.spec==='walker'))?o:null};
+/* ---------- daily expedition ---------- */
+const todayKey=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const hashStr=str=>{let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const dailyPlane=k=>hashStr(k)%5;
+const dailyDl=fl=>Math.max(fl,Math.round((H?H.lv:1)*.8)+fl-1);
+function seeded(seed,fn){const r0=Math.random;Math.random=mulberry(seed);try{return fn()}finally{Math.random=r0}}
+function genDaily(k,fl){return seeded(hashStr(k+'#'+fl),()=>genFloor(dailyPlane(k),fl,dailyDl(fl)))}
+function dailyScore(){return RUN.gold+RUN.kills*15+RUN.fl*120+(RUN.sigil>=0?300:0)}
+function deployDaily(){const k=todayKey();if(!H||(S.daily&&S.daily.d===k))return;S.daily={d:k,score:null};S.st.runs++;
+ H.bless=null;H.pouch=H.pouch||[];S.run=RUN=genDaily(k,1);RUN.daily=k;H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;healComp(1);
+ RUN.log.push(`<b>Daily expedition</b> into ${PLANES[RUN.pi].n}. Every guild walks this same dungeon today. Extract to post your score.`);save();initDun()}
+function dailyEnd(alive){if(!RUN||!RUN.daily||!S.daily)return'';const sc=alive?dailyScore():0;S.daily.score=sc;S.daily.fl=RUN.fl;S.daily.k=RUN.kills;S.daily.pi=RUN.pi;
+ S.dailyLog=[{d:RUN.daily,s:sc,pi:RUN.pi}].concat(S.dailyLog||[]).slice(0,7);if(!alive)return'';
+ const sh=Math.min(6,1+Math.floor(sc/400));S.shards+=sh;S.st.dailies=(S.st.dailies||0)+1;S.dailyBest=Math.max(S.dailyBest||0,sc);
+ return`<p><b style="color:#ffe9a8">Daily expedition: ${sc} points</b> (+${sh}◆). <button data-a="dshare" style="margin-top:6px;width:100%">Share result</button></p>`}
+function dailyCard(){const k=todayKey(),pi=dailyPlane(k),done=S.daily&&S.daily.d===k,P=PLANES[pi];
+ let h=`<div class="card" style="border-left:4px solid ${P.acc}"><h3>Daily expedition</h3><p class="small">Today: <b style="color:${P.acc}">${P.n}</b>, scaled to your hero. The same dungeon for every guild today. One attempt; score is gold, kills and depth, and only counts if you extract.</p>`;
+ if(!done)h+=`<button class="pri" style="width:100%" data-a="daily" ${H&&!S.run?'':'disabled'}>Enter today's dungeon</button>`;
+ else h+=`<p class="small">${S.daily.score==null?'In progress.':S.daily.score>0?`Today's result: <b class="gold">${S.daily.score} points</b> (depth ${S.daily.fl}, ${S.daily.k} kills).`:'Your hero fell today. Come back tomorrow.'}</p>${S.daily.score>0?'<button data-a="dshare" style="width:100%">Share result</button>':''}`;
+ if((S.dailyLog||[]).length)h+=`<p class="small mute" style="margin-top:8px">${S.dailyLog.map(l=>`${l.d}: ${l.s?l.s+' pts':'fell'}`).join(' · ')}${S.dailyBest?` · best ${S.dailyBest}`:''}</p>`;
+ return h+'</div>'}
+function shareText(){const dd=S.daily||{};return`Lantern Guild · daily ${dd.d} · ${PLANES[dd.pi||0].n} · ${dd.score} points (depth ${dd.fl}, ${dd.k} kills)`}
+function shareBox(){return`<textarea id="savecode" readonly style="height:70px;margin-top:6px">${esc(shareText())}</textarea><button class="pri" data-a="copysave" style="width:100%">Copy</button>`}
+function shareHTML(){const dd=S.daily||{},t=`Lantern Guild · daily ${dd.d} · ${PLANES[dd.pi||0].n} · ${dd.score} points (depth ${dd.fl}, ${dd.k} kills)`;
+ return`<h2>Share your result</h2><textarea id="savecode" readonly style="height:80px">${esc(t)}</textarea><div class="foot"><button data-a="close">Close</button><button class="pri" data-a="copysave">Copy</button></div>`}
+
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
 function modal(m){Q.push(m);if(!modalOpen)nextModal()}
@@ -1843,8 +1931,9 @@ function gateSVG(acc){let stars='';for(let i=0;i<26;i++)stars+=`<circle cx="${(i
  <circle cx="104" cy="120" r="4" fill="#e7b955"/><circle cx="256" cy="120" r="4" fill="#e7b955"/><rect x="102" y="124" width="4" height="46" fill="#3a3f4a"/><rect x="254" y="124" width="4" height="46" fill="#3a3f4a"/></svg>`}
 function hallHTML(){const acc=PLANES[S.planes-1].acc;
  let h=gateSVG(acc)+storyCard();
- h+=H?`<div class="card"><div class="row2" style="align-items:center"><div><h3>${esc(fullName(H))}</h3><div class="small mute">Level ${H.lv} ${className(H)} · ${D(H).maxHP} HP · pack ${H.bag.length}/${BAGMAX}</div></div><button style="flex:none" data-a="tab" data-v="hero">Hero</button></div>${H.pts||needChoice()?'<p class="small" style="color:#c8a8ff">Unspent points or a path choice are waiting.</p>':''}</div>`
+ h+=H?`<div class="card"><div class="row2" style="align-items:center"><div><h3>${esc(fullName(H))}</h3><div class="small mute">Level ${H.lv} ${className(H)} · ${D(H).maxHP} HP · pack ${H.bag.length}/${BAGMAX}</div></div><button style="flex:none" data-a="tab" data-v="hero">Hero</button></div>${CP()?`<p class="small" style="margin:6px 0 0">With ${esc(CP().name)}, ${COMP[CP().cls].n}.</p>`:''}${H.pts||needChoice()?'<p class="small" style="color:#c8a8ff">Unspent points or a path choice are waiting.</p>':''}</div>`
  :`<div class="card"><h3>No adventurer on the roster</h3><p class="small mute">The guild needs a body to send through the gate.</p><button class="pri" data-a="tab" data-v="hero">Recruit someone</button></div>`;
+ h+=dailyCard();
  if(!S.offers&&!S.contract)genOffers();
  h+=`<h2 style="margin-top:16px">Contract board</h2>`+(S.contract?`<div class="card" style="border-left:4px solid #8ff0b0">${ctLine()}<p class="small gold">Reward: ${S.contract.g} gold${S.contract.sh?` · ${S.contract.sh}◆`:''}</p><button data-a="ctdrop">Abandon contract</button></div>`
   :`<p class="small mute">Take one contract. Complete it and extract to collect. If your hero dies, the contract is lost.</p>`+(S.offers||[]).map((c,i)=>`<div class="card"><p class="small" style="margin-top:0">${ctText(c)}</p><div class="row2" style="align-items:center"><span class="small gold">${c.g} gold${c.sh?` · ${c.sh}◆`:''}</span><button style="flex:none" data-a="ctake" data-v="${i}">Accept</button></div></div>`).join(''));
@@ -1860,7 +1949,7 @@ function genRecruits(){const b=S.b.barracks;S.recruits=[0,1,2].map(()=>{const bg
 function heroHTML(){
  if(!H){if(!S.recruits)genRecruits();
   return`<h2 style="margin-top:6px">Recruits at the door</h2><p class="small mute">Everyone starts as a raw recruit. Rename them if you like — friends, family, rivals.</p>${S.recruits.map((r,i)=>`<div class="card"><input id="rn${i}" maxlength="24" value="${esc(r.name)}" aria-label="Recruit name"><p class="small" style="margin-top:6px"><b>${esc(r.bg)}</b> · Level ${r.lv}<br><span class="mute">Str ${r.s.str} · Dex ${r.s.dex} · Int ${r.s.int} · Vit ${r.s.vit} · starts with a ${WTN[r.wt].toLowerCase()}</span></p><button class="pri" data-a="hire" data-v="${i}">Hire</button></div>`).join('')}<button data-a="reroll">Turn them away (new faces)</button>`}
- return sheetHTML().replace(/<div class="foot">[\s\S]*$/,'')+`<div class="card">${bagHTML().replace(/<div class="foot">[\s\S]*$/,'')}</div>`}
+ return sheetHTML().replace(/<div class="foot">[\s\S]*$/,'')+tavernHTML()+`<div class="card">${bagHTML().replace(/<div class="foot">[\s\S]*$/,'')}</div>`}
 function vaultHTML(){let h=`<h2 style="margin-top:6px">Vault</h2><p class="small mute">${S.vault.length}/${vaultMax()} · Safe forever. Take items into your pack before deploying.</p>`;
  h+=S.vault.length?S.vault.map((it,i)=>row(it,`${H&&SLOT[it.k]?`<button data-a="vequip" data-v="${i}">Equip</button>`:''}${H?`<button data-a="vtake" data-v="${i}">To pack</button>`:''}<button data-a="sellv" data-v="${i}">Sell ${sellP(it)}g</button>`)).join(''):'<p class="mute">Empty. Extract with loot to fill it.</p>';
  const vals=S.vault.filter(x=>x.k==='val').length+(H?H.bag.filter(x=>x.k==='val').length:0);
@@ -1886,7 +1975,7 @@ const A={
  tab:v=>{TAB=v;wipeArm=false;renderGuild();$('#gmain').scrollTop=0},
  fwd:()=>move(0),back:()=>move(2),sl:()=>move(3),sr:()=>move(1),tl:()=>turn(-1),tr:()=>turn(1),
  ctx:()=>{if(busy||C)return;const o=objHere();if(o&&o.t==='exit')promptExit();else if(o&&o.t==='stairs')promptStairs();else if(o&&o.t==='shrine'&&!o.u)promptShrine();else if(o&&o.t==='merchant')promptMerchant();else if(o&&o.t==='event'&&!o.u)promptEvent(o);else if(RUN.g[faceIdx()]===3)breakWall();else if(RUN.g[faceIdx()]===2)unlockDoor();else{log('You wait, listening.');afterStep()}},
- map:()=>modal({render:()=>`<h2>${PLANES[RUN.pi].n} · Depth ${RUN.fl}</h2><canvas id="bigmap" width="${MW*14}" height="${MW*14}"></canvas><p class="small mute"><span style="color:${PLANES[RUN.pi].acc}">■</span> return rune · <span style="color:#e8e2d0">■</span> stairs · <span class="gold">■</span> chest · <span style="color:#5fa8ff">■</span> spring · <span style="color:#c0504a">●</span> nearby foe</p>${ctLine()}<div class="foot"><button class="pri" data-a="close">Close</button></div>`,after:()=>drawMap($('#bigmap'),14,true)}),
+ map:()=>modal({render:()=>`<h2>${PLANES[RUN.pi].n} · Depth ${RUN.fl}</h2><canvas id="bigmap" width="${MW*14}" height="${MW*14}"></canvas><p class="small mute"><span style="color:${PLANES[RUN.pi].acc}">■</span> return rune · <span style="color:#e8e2d0">■</span> stairs · <span class="gold">■</span> chest · <span style="color:#5fa8ff">■</span> spring · <span style="color:#c0504a">●</span> nearby foe</p>${ctLine()}<p class="small">Tap an explored spot to walk there. You stop if anything comes near.</p><div class="foot">${knownObj('exit')?'<button data-a="goexit">To the rune</button>':''}${knownObj('stairs')?'<button data-a="gostairs">To the stairs</button>':''}<button class="pri" data-a="close">Close</button></div>`,after:()=>{const c=$('#bigmap');drawMap(c,14,true);c.onclick=mapTap;c.style.cursor='pointer'}}),
  bag:()=>modal({render:bagHTML}),sheet:()=>modal({render:sheetHTML}),
  close:()=>nextModal(),
  extract:()=>extract(),descend:()=>descend(),
@@ -1917,6 +2006,12 @@ const A={
   S.hero=H=h;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;S.recruits=null;upd();if(H.pts||needChoice())modal({render:sheetHTML})},
  reroll:()=>{genRecruits();upd()},
  deploy:v=>deploy(+v),
+ chire:v=>{const t=S.tavern&&S.tavern[+v];if(!t||!H||CP())return;const p=compCost(t.cls);if(S.gold<p)return;S.gold-=p;S.comp={name:t.name,cls:t.cls,hp:1};S.comp.hp=compStats(S.comp).mx;S.tavern=null;snd('contract');upd()},
+ dismiss:()=>{if(!dismissArm){dismissArm=true;upd();return}dismissArm=false;S.comp=null;S.tavern=null;upd()},
+ daily:()=>deployDaily(),
+ dshare:(v,b)=>{const t=$('#savecode');if(t){t.remove()}const w=document.createElement('div');w.innerHTML=shareBox();b.replaceWith(w)},
+ goexit:()=>{const o=knownObj('exit');if(o){closeAll();setTimeout(()=>travelTo(o.x,o.y),60)}},
+ gostairs:()=>{const o=knownObj('stairs');if(o){closeAll();setTimeout(()=>travelTo(o.x,o.y),60)}},
  evc:v=>evChoose(v),
  deeds:()=>modal({render:deedsHTML}),
  lequip:v=>{const it=LOOT[+v];if(!it||!SLOT[it.k]||!H)return;const s=SLOT[it.k],old=H.eq[s];H.eq[s]=it;LOOT.splice(+v,1);let where='';if(old){if(addTo(H.bag,old,BAGMAX))where=' and stow the old one in your pack';else{LOOT.push(old);where=' and leave the old one on the floor'}}H.unl=false;fixHP();snd('block');log(`You equip the ${esc(it.n)}${where}.`);if(!LOOT.length){nextModal();refreshDun();save();return}upd()},
@@ -1955,6 +2050,7 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <p><b>Die</b> and that hero is gone, along with everything they wore and carried. Your vault, gold, shards and buildings stay. Build the Reliquary for a secure pouch that survives death.</p>
  <p><b>Grow</b>: everyone starts as a Recruit. At level 3 choose one of six paths (Sellsword, Arcanist, Cutpurse, Arquebusier, Lightbearer, Alchemist), at level 6 a specialisation that locks in new abilities.</p>
  <p><b>Strike from afar</b>: with a firearm or staff equipped, or throwing knives in your pack, face a foe down an open corridor and tap Shoot, Cast or Throw before it reaches you. The button glows when a target is in range.</p>
+ <p><b>Companions</b>: hire one at the Tavern (Hero tab). They fight beside you and grow with your level. <b>Map</b>: tap an explored spot to walk there. <b>Daily expedition</b>: one shared dungeon a day, scored on extraction.</p>
  <p><b>Elite foes</b> carry a modifier (Frenzied, Ironhide, Vampiric, Swift, Burning, Cursed or Giant), shown by a coloured aura.</p>
  <p><b>Encounters</b>: glowing runestones mark strange meetings: trapped scouts, suspicious chests, blood altars, gambling imps, riddling ghosts. Tap Inspect and choose. <b>Deeds</b> earn shards and titles. Finish the story to open a sixth gate.</p>
  <p><b>Secrets</b>: cracked walls hide caches (face one and tap Break). Iron vault doors need a key carried by a Dread foe. Polearms strike two squares away and hit foes as they close in. The Bestiary rewards you for hunting each kind of foe.</p>
@@ -1967,9 +2063,9 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
 
 /* ---------- input ---------- */
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.ch==='title'&&H){H.title=t.value||null;upd()}});
-document.addEventListener('click',e=>{if(!MU.track)musSync();else actx();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
+document.addEventListener('click',e=>{TRAVEL=null;if(!MU.track)musSync();else actx();const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f)f(b.dataset.v,b)});
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&cur&&!cur.sticky)nextModal()});
-document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(screen!=='dun'||modalOpen)return;
+document.addEventListener('keydown',e=>{TRAVEL=null;if(e.target.tagName==='INPUT')return;if(screen!=='dun'||modalOpen)return;
  const k=e.key.toLowerCase(),m={arrowup:'fwd',w:'fwd',arrowdown:'back',s:'back',arrowleft:'tl',arrowright:'tr',q:'sl',e:'sr',a:'tl',d:'tr',m:'map',i:'bag',f:'ranged',' ':'ctx'};
  if(C){if(k==='1'||k===' ')A.atk();return}if(m[k]){e.preventDefault();A[m[k]]()}});
 let ts=null;const vw=$('#vw');
