@@ -132,6 +132,7 @@ select{font:inherit;font-size:14px;color:var(--ink);background:#0b0907;border:1p
 .choice{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;font-variant:normal;letter-spacing:0}
 .choice b{font-variant:small-caps;color:#f0d79a}
 @media (prefers-reduced-motion:reduce){.sheet,.flt,#flash.on,.tools button.aim{animation:none}}
+.choice.sel{border-color:#c9a24a;box-shadow:inset 0 0 0 1px #c9a24a,0 0 12px rgba(201,162,74,.25)}
 </style>
 </head>
 <body>
@@ -272,7 +273,7 @@ const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Gr
 const BG=[{n:'Militia Pikeman',l:'str',wt:'polearm'},{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';const VERSION='20261207-215344';const isApp=()=>/github\.io$/.test(location.hostname);
+const KEY='lanternGuild.v1';const VERSION='20261207-224050';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
 function fresh(){return{ach:[],best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{checkAch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -361,17 +362,7 @@ function cmpLine(it){if(!H||!SLOT[it.k])return'';const cur=H.eq[SLOT[it.k]];if(!
 function bfs(g,sx,sy){const d=new Int16Array(MW*MW).fill(-1),q=[sx+sy*MW];d[q[0]]=0;
  for(let h=0;h<q.length;h++){const c=q[h],x=c%MW,y=(c/MW)|0;for(let k=0;k<4;k++){const n=(x+DX[k])+(y+DY[k])*MW;if(g[n]===0&&d[n]<0){d[n]=d[c]+1;q.push(n)}}}return d}
 function genFloor(pi,fl,dlo){
- const g=new Array(MW*MW).fill(1),rooms=[];
- for(let t=0;t<300&&rooms.length<10;t++){const w=R(3,6),h=R(3,6),x=R(1,MW-w-1),y=R(1,MW-h-1);
-  if(rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y))continue;rooms.push({x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)})}
- rooms.forEach(r=>{for(let j=r.y;j<r.y+r.h;j++)for(let i=r.x;i<r.x+r.w;i++)g[j*MW+i]=0});
- const carve=(a,b)=>{let x=a.cx,y=a.cy;const hf=Math.random()<.5;
-  const hx=()=>{while(x!==b.cx){g[y*MW+x]=0;x+=Math.sign(b.cx-x)}},vy=()=>{while(y!==b.cy){g[y*MW+x]=0;y+=Math.sign(b.cy-y)}};
-  if(hf){hx();vy()}else{vy();hx()}g[y*MW+x]=0};
- rooms.sort((a,b)=>a.cx-b.cx);
- for(let i=1;i<rooms.length;i++)carve(rooms[i-1],rooms[i]);
- for(let i=0;i<2;i++)carve(pick(rooms),pick(rooms));
- addPillars(g,rooms);
+ const LO=genLayout(pi,fl),g=LO.g,rooms=LO.rooms,pr=dlo?PERIL[0]:PERIL[S.peril||0];
  const st=rooms[R(0,rooms.length-1)],dist=bfs(g,st.cx,st.cy);
  const others=rooms.filter(r=>r!==st).sort((a,b)=>dist[b.cy*MW+b.cx]-dist[a.cy*MW+a.cx]);
  const exitR=others[0],stairR=others[1]||others[0];
@@ -384,23 +375,23 @@ function genFloor(pi,fl,dlo){
  const inRoom=c=>rooms.some(r=>{const x=c%MW,y=(c/MW)|0;return x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h});
  const mod=Math.random()<.3?pick(['dark','hoard','infested','haunted']):null;
  for(let i=R(3,5)+(mod==='hoard'?3:0);i>0;i--){let c=-1;for(let t=0;t<40;t++){c=free(3);if(c>=0&&inRoom(c))break}if(c>=0)put('chest',c%MW,(c/MW)|0)}
- if(Math.random()<.6){const c=free(4);if(c>=0)put('fountain',c%MW,(c/MW)|0)}
+ if(Math.random()<.45&&!pr.dry){const c=free(4);if(c>=0)put('fountain',c%MW,(c/MW)|0)}
  if(Math.random()<.4){const c=free(4);if(c>=0)put('shrine',c%MW,(c/MW)|0)}
  if(Math.random()<(fl>1?.35:.15)){const c=free(4);if(c>=0)put('merchant',c%MW,(c/MW)|0)}
  for(const ch of[.7,.25])if(Math.random()<ch){const c=free(4);if(c>=0){put('event',c%MW,(c/MW)|0);objs[objs.length-1].ek=pick(Object.keys(EVENTS))}}
  for(let i=R(2,4);i>0;i--){let c=-1;for(let t=0;t<40;t++){c=free(3);if(c>=0&&!inRoom(c))break}if(c>=0)put('trap',c%MW,(c/MW)|0)}
  const dl=dlo||pi*3+fl,P=PLANES[pi];
- const mk=(def,x,y,boss,elite)=>{const dk=Math.min(dl,18)-1,de=Math.max(0,dl-18),f=1+.32*dk+.24*de,fa=1+.2*dk+.12*de,em=elite?1.6:1;
-  return{bn:def[0],n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*dk+.1*de)),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0,sc:boss?1:.9+Math.random()*.18,ph:Math.random()*2}};
- const nm=5+Math.min(fl,6)+Math.min(pi,5)+(mod==='infested'?4:0);
- for(let i=0;i<nm;i++){const c=free(5);if(c<0)continue;taken.add(c);mobs.push(mk(pick(P.mobs),c%MW,(c/MW)|0,0,Math.random()<.08+fl*.02+(mod==='haunted'?.25:0)))}
+ const mk=(def,x,y,boss,elite)=>{const dk=Math.min(dl,18)-1,de=Math.max(0,dl-18),f=(1+.32*dk+.24*de)*1.15*pr.hp,fa=(1+.2*dk+.12*de)*1.2*pr.atk,em=elite?1.6:1;
+  return{bn:def[0],n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*dk+.1*de)),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)*pr.xp),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0,sc:boss?1:.9+Math.random()*.18,ph:Math.random()*2}};
+ const nm=6+Math.min(fl,6)+Math.min(pi,5)+(mod==='infested'?4:0);
+ for(let i=0;i<nm;i++){const c=free(5);if(c<0)continue;taken.add(c);mobs.push(mk(pick(P.mobs),c%MW,(c/MW)|0,0,Math.random()<.12+fl*.02+pr.el+(mod==='haunted'?.25:0)))}
  mobs.forEach(m=>{if(m.elite)applyAfx(m)});
  if(fl===3||(fl>3&&fl%3===0&&!dlo)){const sx=stairR.cx,sy=stairR.cy;let bx=sx,by=sy;for(let k=0;k<4;k++){const n=(sx+DX[k])+(sy+DY[k])*MW;if(g[n]===0&&!taken.has(n)){bx=sx+DX[k];by=sy+DY[k];break}}
   if(bx===sx&&by===sy){const o=objs.find(o=>o.t==='stairs');o.x=stairR.x;o.y=stairR.y}
   mobs.push(fl===3?mk(P.boss,bx,by,1,0):mkWarden(mk,P,bx,by,fl))}
  addSecrets(g,objs,mobs,fl);
  let dir=0;for(let k=0;k<4;k++)if(g[(st.cx+DX[k])+(st.cy+DY[k])*MW]===0){dir=k;break}
- const run={mod,pi,fl,dl,g,seen:new Array(MW*MW).fill(0),objs,mobs,px:st.cx,py:st.cy,dir,steps:0,log:[],gold:0,shards:0,sigil:-1,kills:0};decorate(run);return run
+ const run={mod,pi,fl,dl,g,seen:new Array(MW*MW).fill(0),objs,mobs,px:st.cx,py:st.cy,dir,steps:0,log:[],gold:0,shards:0,sigil:-1,kills:0,lay:LO.lay};decorate(run);return run
 }
 
 /* ---------- sound ---------- */
@@ -1095,7 +1086,7 @@ function enemyTurn(){const m=C.m,d=D(H);m.lg=performance.now();
  if(tickFx())return;
  refreshDun();save()}
 function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;musSync();recordKill(m);snd(m.boss?'roar':'kill');if(m.elite)RUN.elites=(RUN.elites||0)+1;DYING.push({e:m.e,fly:m.fly,x:m.x,y:m.y,t0:performance.now(),boss:m.boss,elite:m.elite,bn:bKey(m),n:m.n,sc:m.sc});RUN.mobs.splice(RUN.mobs.indexOf(m),1);RUN.kills++;S.st.kills++;
- let g=Math.round(R(1,4)*dl*(m.elite?3:1)*(m.boss?8:1)*(H.spec==='hunter'?1.4:1)*(jack?2:1)*(uq('gold')?1.5:1));RUN.gold+=g;if(jack)LOOT.push(mkItem(dl+1,null,.1));
+ let g=Math.round(R(1,4)*dl*(m.elite?3:1)*(m.boss?8:1)*(H.spec==='hunter'?1.4:1)*(jack?2:1)*(uq('gold')?1.5:1)*peril().g);RUN.gold+=g;if(jack)LOOT.push(mkItem(dl+1,null,.1));
  log(`The ${esc(m.n)} falls. <b>+${m.xp} xp</b>, <b class="gold">+${g}g</b>.`);
  if(Math.random()<(m.boss?.35:m.elite?.05:.008))LOOT.push(mkUnique(dl));
  if(m.key){LOOT.push(keyItem());log('It carried a heavy iron <b>vault key</b>.')}
@@ -1154,7 +1145,7 @@ function die(cause){if(!H)return;if(RUN&&uq('phoenix')&&!RUN.phx){RUN.phx=1;cons
  S.hero=H=null;S.run=RUN=null;S.recruits=null;S.stock=null;save();closeAll();$('#ctrl').innerHTML='';
  setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}${mate?`<p><b>${esc(mate.name)}</b> dragged themselves back through the gate, battered but alive, and waits for the next hero.</p>`:''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
 function descend(){S.st.maxfl=Math.max(S.st.maxfl||0,RUN.fl+1);if(!RUN.daily){S.st.pdeep=S.st.pdeep||{};S.st.pdeep[RUN.pi]=Math.max(S.st.pdeep[RUN.pi]||0,RUN.fl+1)}const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log,daily:RUN.daily};
- S.run=RUN=Object.assign(RUN.daily?genDaily(RUN.daily,fl):genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
+ S.run=RUN=Object.assign(RUN.daily?genDaily(RUN.daily,fl):genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}. ${LAYN[RUN.lay]||''}`);save()}
 
 /* ---------- story ---------- */
 const PROLOGUE=`<p>Vessmoor, the lantern city, stands where the planes touch. For three hundred years the Lantern Guild has walked through its gates and brought back whatever the other worlds leave lying in the dark.</p>
@@ -2139,6 +2130,55 @@ function mastCard(){const have=H.mast||[];return`<div class="card"><h3>Choose a 
 function act2Intro(){return`<h2>The Silver Thread</h2><div class="prose"><p>The Echo's sigil is not a sigil at all. It is a knot of silver thread, warm as a held hand, and when you lift it to the guild lantern it pulls, gently, towards the floor.</p><p>Warden Ilse turns it over for a long time. "Echoes do not make themselves," she says. "Someone wove that thing out of her. And whoever it was is still pulling."</p><p>Beneath the guildhall, a gate nobody has opened in three hundred years begins to drip seawater.</p></div><div class="foot"><button class="pri" data-a="close">Follow the thread</button></div>`}
 function act2End(){return`<h2>The Last Thread</h2><div class="prose"><p>The Loom stops. For the first time in three hundred years, nothing in any plane is being unpicked.</p><p>The Weaver is only an old man now, threadbare and very tired. He looks at the lantern in your hand, says a name that might be his own, and comes apart like a cut seam.</p><p>You bring his lantern home. Aldis, awake at last, hangs it beside her own above the gate. "He lit the first one," she says. "He can keep an eye on the rest of us."</p><p>The planes are knotted fast. The Deep is not.</p></div><div class="foot"><button class="pri" data-a="close">The end. Truly, this time</button></div>`}
 
+/* ---------- dungeon layouts ---------- */
+function mkRoom(x,y,w,h){return{x,y,w,h,cx:x+(w>>1),cy:y+(h>>1)}}
+function carveRoom(g,r){for(let j=r.y;j<r.y+r.h;j++)for(let i=r.x;i<r.x+r.w;i++)if(i>0&&j>0&&i<MW-1&&j<MW-1)g[j*MW+i]=0}
+function carveL(g,a,b,wide){let x=a.cx,y=a.cy;const s=()=>{g[y*MW+x]=0;if(wide&&x+1<MW-1)g[y*MW+x+1]=0},hx=()=>{while(x!==b.cx){s();x+=Math.sign(b.cx-x)}},vy=()=>{while(y!==b.cy){s();y+=Math.sign(b.cy-y)}};if(Math.random()<.5){hx();vy()}else{vy();hx()}s()}
+function overlaps(rooms,x,y,w,h,pad){return rooms.some(r=>x<r.x+r.w+pad&&x+w+pad>r.x&&y<r.y+r.h+pad&&y+h+pad>r.y)}
+const LAY={
+ rooms(){const g=new Array(MW*MW).fill(1),rooms=[];
+  for(let t=0;t<300&&rooms.length<10;t++){const w=R(3,6),h=R(3,6),x=R(1,MW-w-1),y=R(1,MW-h-1);if(overlaps(rooms,x,y,w,h,1))continue;rooms.push(mkRoom(x,y,w,h))}
+  rooms.forEach(r=>carveRoom(g,r));rooms.sort((a,b)=>a.cx-b.cx);for(let i=1;i<rooms.length;i++)carveL(g,rooms[i-1],rooms[i]);for(let i=0;i<2;i++)carveL(g,pick(rooms),pick(rooms));addPillars(g,rooms);return{g,rooms}},
+ warren(){const g=new Array(MW*MW).fill(1),rooms=[];
+  for(let t=0;t<400&&rooms.length<16;t++){const w=R(2,3),h=R(2,3),x=R(1,MW-w-1),y=R(1,MW-h-1);if(overlaps(rooms,x,y,w,h,1))continue;rooms.push(mkRoom(x,y,w,h))}
+  rooms.forEach(r=>carveRoom(g,r));const done=[rooms[0]];for(const r of rooms.slice(1)){let best=done[0],bd=1e9;for(const o of done){const d=Math.abs(o.cx-r.cx)+Math.abs(o.cy-r.cy);if(d<bd){bd=d;best=o}}carveL(g,r,best);done.push(r)}
+  for(let i=0;i<5;i++)carveL(g,pick(rooms),pick(rooms));return{g,rooms}},
+ cavern(){let g=new Array(MW*MW).fill(1);for(let y=1;y<MW-1;y++)for(let x=1;x<MW-1;x++)g[y*MW+x]=Math.random()<.56?0:1;
+  for(let it=0;it<4;it++){const n=g.slice();for(let y=1;y<MW-1;y++)for(let x=1;x<MW-1;x++){let w=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++)if((i||j)&&g[(y+j)*MW+x+i])w++;n[y*MW+x]=w>=5?1:w<=3?0:g[y*MW+x]}g=n}
+  let best=null;const seen=new Uint8Array(MW*MW);for(let i=0;i<MW*MW;i++)if(!g[i]&&!seen[i]){const d=bfs(g,i%MW,(i/MW)|0),cells=[];for(let k=0;k<MW*MW;k++)if(d[k]>=0){seen[k]=1;cells.push(k)}if(!best||cells.length>best.length)best=cells}
+  const keep=new Set(best);for(let i=0;i<MW*MW;i++)if(!keep.has(i))g[i]=1;
+  const rooms=[];for(let t=0;t<300&&rooms.length<9;t++){const c=pick(best),x=c%MW,y=(c/MW)|0;if(x<2||y<2||x>MW-3||y>MW-3)continue;if(rooms.some(r=>Math.abs(r.cx-x)+Math.abs(r.cy-y)<6))continue;const r=mkRoom(x-1,y-1,3,3);carveRoom(g,r);rooms.push(r)}
+  return{g,rooms}},
+ maze(){const g=new Array(MW*MW).fill(1),N=(MW-1)>>1,vis=new Uint8Array(N*N),st=[[R(0,N-1),R(0,N-1)]];vis[st[0][1]*N+st[0][0]]=1;g[(st[0][1]*2+1)*MW+st[0][0]*2+1]=0;
+  while(st.length){const[cx,cy]=st[st.length-1],nb=[];for(let k=0;k<4;k++){const nx=cx+DX[k],ny=cy+DY[k];if(nx>=0&&ny>=0&&nx<N&&ny<N&&!vis[ny*N+nx])nb.push([nx,ny])}
+   if(!nb.length){st.pop();continue}const[nx,ny]=pick(nb);vis[ny*N+nx]=1;g[(cy+ny+1)*MW+(cx+nx+1)]=0;g[(ny*2+1)*MW+nx*2+1]=0;st.push([nx,ny])}
+  for(let i=0;i<14;i++){const x=R(1,MW-2),y=R(1,MW-2);if((x+y)%2===1)g[y*MW+x]=0}
+  const rooms=[];for(let t=0;t<200&&rooms.length<6;t++){const x=R(0,N-3)*2+1,y=R(0,N-3)*2+1;if(overlaps(rooms,x,y,3,3,2))continue;const r=mkRoom(x,y,3,3);carveRoom(g,r);rooms.push(r)}return{g,rooms}},
+ cathedral(){const g=new Array(MW*MW).fill(1),nave=mkRoom(7,2,7,17),rooms=[nave];carveRoom(g,nave);
+  for(let y=4;y<18;y+=3){g[y*MW+8]=1;g[y*MW+12]=1}
+  const apse=mkRoom(8,1,5,1);carveRoom(g,apse);
+  for(const side of[-1,1])for(let y=2;y<MW-4;y+=R(4,6)){const w=R(3,4),h=R(3,4),x=side<0?R(1,6-w):R(15,MW-1-w);if(x<1||x+w>MW-1||y+h>MW-1||overlaps(rooms.slice(1),x,y,w,h,1))continue;const r=mkRoom(x,y,w,h);carveRoom(g,r);rooms.push(r);const cy=r.cy;for(let i=Math.min(r.cx,10);i<=Math.max(r.cx,10);i++)if(g[cy*MW+i]===1&&!(i===8||i===12))g[cy*MW+i]=0;g[cy*MW+(side<0?7:13)]=0}
+  return{g,rooms}},
+ ring(){const g=new Array(MW*MW).fill(1),rooms=[];const a=R(3,4),b=MW-1-a;for(let i=a;i<=b;i++){g[a*MW+i]=0;g[b*MW+i]=0;g[i*MW+a]=0;g[i*MW+b]=0}
+  const core=mkRoom(8,8,5,5);carveRoom(g,core);rooms.push(core);const door=pick([[10,a+1,10,7],[10,13,10,b-1],[a+1,10,7,10],[13,10,b-1,10]]);for(let y=Math.min(door[1],door[3]);y<=Math.max(door[1],door[3]);y++)for(let x=Math.min(door[0],door[2]);x<=Math.max(door[0],door[2]);x++)g[y*MW+x]=0;
+  const spots=[[1,1],[MW-4,1],[1,MW-4],[MW-4,MW-4],[8,1],[8,MW-3],[1,8],[MW-3,8]].sort(()=>Math.random()-.5);
+  for(const[x,y]of spots.slice(0,R(5,7))){const w=x===8?5:x>10?3:3,h=y===8?5:3;const r=mkRoom(x,y,Math.min(w,MW-1-x),Math.min(h,MW-1-y));carveRoom(g,r);rooms.push(r);carveL(g,r,{cx:clamp(r.cx,a,b),cy:clamp(r.cy,a,b)})}
+  for(let i=0;i<3;i++){const x=R(a+2,b-2),y=R(a+2,b-2);if(g[y*MW+x]===1&&!(x>=7&&x<=13&&y>=7&&y<=13))carveL(g,{cx:x,cy:y},pick([{cx:x,cy:a},{cx:a,cy:y}]))}
+  return{g,rooms}}};
+const LAYN={rooms:'',warren:'The rooms here are cramped and many.',cavern:'Natural caverns twist away into the dark.',maze:'The corridors form a labyrinth.',cathedral:'A vast pillared nave opens before you.',ring:'A great ring of corridors circles a sealed core.'};
+const LAYW=[{rooms:3,warren:3,maze:2,cathedral:2,cavern:1},{cavern:5,rooms:2,warren:1,ring:1},{cavern:4,maze:3,rooms:1},{rooms:2,ring:3,maze:2,warren:2},{cavern:3,ring:2,maze:2},{cathedral:3,ring:3,rooms:2},{cathedral:3,cavern:3,warren:1},{cavern:4,ring:2,cathedral:1},{cathedral:3,ring:2,rooms:2,warren:1},{maze:3,ring:3,cavern:1}];
+function pickLay(pi,fl){const w=Object.assign({},LAYW[pi]||LAYW[0]);if(fl===1)w.rooms=(w.rooms||0)+2;let t=Object.values(w).reduce((a,b)=>a+b,0)*Math.random();for(const[k,v]of Object.entries(w)){t-=v;if(t<=0)return k}return'rooms'}
+function genLayout(pi,fl){for(let tries=0;tries<12;tries++){const lay=pickLay(pi,fl),o=LAY[lay]();if(o.rooms.length<4)continue;
+  for(let i=0;i<MW;i++){o.g[i]=1;o.g[(MW-1)*MW+i]=1;o.g[i*MW]=1;o.g[i*MW+MW-1]=1}
+  let d=bfs(o.g,o.rooms[0].cx,o.rooms[0].cy);for(const r of o.rooms)if(d[r.cy*MW+r.cx]<0){carveL(o.g,r,o.rooms[0]);d=bfs(o.g,o.rooms[0].cx,o.rooms[0].cy)}
+  let n=0;for(let i=0;i<MW*MW;i++){if(o.g[i]===0&&d[i]<0)o.g[i]=1;if(o.g[i]===0)n++}if(n<70)continue;o.lay=lay;return o}
+ const o=LAY.rooms();o.lay='rooms';return o}
+
+/* peril */
+const PERIL=[{n:'Normal',d:'The guild\'s standard expedition.',hp:1,atk:1,g:1,xp:1,el:0},{n:'Hard',d:'Foes have 25% more health and hit 20% harder; more elites. +30% gold, +25% XP.',hp:1.25,atk:1.2,g:1.3,xp:1.25,el:.06},{n:'Brutal',d:'Foes have 50% more health and hit 40% harder; many elites, no healing springs. +60% gold, +50% XP.',hp:1.5,atk:1.4,g:1.6,xp:1.5,el:.12,dry:1}];
+const peril=()=>PERIL[(RUN&&RUN.daily)?0:(S.peril||0)];
+function perilCard(){const c=S.peril||0;return`<div class="card"><h3>Peril</h3><p class="small mute">How dangerous the guild's expeditions are. Changes apply from the next floor. Daily expeditions always use Normal.</p>${PERIL.map((p,i)=>`<button class="choice${i===c?' sel':''}" data-a="peril" data-v="${i}"><b>${p.n}${i===c?' ✓':''}</b><br><span class="small">${p.d}</span></button>`).join('')}</div>`}
+
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
 function modal(m){Q.push(m);if(!modalOpen)nextModal()}
@@ -2210,7 +2250,7 @@ function hallHTML(){const acc=PLANES[S.planes-1].acc;
  h+=PLANES.map((p,i)=>{const open=planeOpen(i),pd=(S.st.pdeep||{})[i];return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?(pd>3?` · deepest ${pd}`:''):' · sealed'}</div><p class="small">${open?p.d:i===5?'Sealed until the story is told.':`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
  h+=`<div class="card"><h3>Guild ledger</h3><div class="stats small"><div><span>Expeditions</span><b>${S.st.runs}</b></div><div><span>Extractions</span><b>${S.st.ext}</b></div><div><span>Fallen</span><b>${S.st.deaths}</b></div><div><span>Foes slain</span><b>${S.st.kills}</b></div></div></div>`;
  if(S.fallen.length)h+=`<div class="card"><h3>Wall of the Fallen</h3>${S.fallen.map(f=>`<p class="small"><b>${esc(f.n)}</b>, Lv ${f.lv} ${f.c}<br><span class="mute">${f.w}, by ${esc(f.by)}</span></p>`).join('')}</div>`;
- h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
+ h+=perilCard();h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
  ${isApp()?`<div class="row2" style="margin-top:10px"><button class="pri" data-a="update">Check for updates</button></div><p class="small mute" style="margin-top:6px">Installed version ${VERSION}</p>`:''}<div class="row2" style="margin-top:10px"><button data-a="sound">Sound: ${S.snd===false?'off':'on'}</button><button data-a="music">Music: ${S.mus===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
  return h}
 let wipeArm=false;
@@ -2237,7 +2277,7 @@ function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class=
 function initDun(){for(const k in SPR)delete SPR[k];if(!RUN.wv)decorate(RUN);FOGD=RUN.mod==='dark'?4.2:7.5;TEX=buildTex(RUN.pi);buildLight();cam.x=RUN.px+.5;cam.y=RUN.py+.5;cam.a=dirA(RUN.dir);C=null;tw=null;busy=false;show('dun');initPT();
  $('#log').innerHTML=RUN.log.slice(-3).map(x=>`<div>${x}</div>`).join('');refreshDun();if(RUN.mod&&!RUN.modLog){RUN.modLog=1;log(MODT[RUN.mod])}setTimeout(()=>{if(RUN&&!C&&!modalOpen)checkEngage()},300)}
 function deploy(pi){if(!H||!planeOpen(pi))return;H.bless=null;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
- RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);if(!S.seenP.includes(pi)){S.seenP.push(pi);setTimeout(()=>modal({render:()=>`<h2>${PLANES[pi].n}</h2><p class="quote">${PINTRO[pi]}</p><div class="foot"><button class="pri" data-a="close">Onward</button></div>`}),50)}if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
+ RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>${S.peril?` (${PERIL[S.peril].n})`:''}. Find the return rune to come home. ${LAYN[RUN.lay]||''}`);if(!S.seenP.includes(pi)){S.seenP.push(pi);setTimeout(()=>modal({render:()=>`<h2>${PLANES[pi].n}</h2><p class="quote">${PINTRO[pi]}</p><div class="foot"><button class="pri" data-a="close">Onward</button></div>`}),50)}if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
 
 /* ---------- actions ---------- */
 const A={
@@ -2304,6 +2344,7 @@ const A={
  stat:v=>{if(!H||H.pts<1)return;H.pts--;H.s[v]++;if(v==='vit')H.hp+=6;if(v==='int')H.en+=2;upd()},
  path:v=>{if(!H||H.path)return;H.path=v;for(const[k,n]of Object.entries(PATHS[v].b))H.s[k]+=n;const d=D(H);H.hp=Math.min(d.maxHP,H.hp+10);if(RUN)log(`You walk the path of the <b>${PATHS[v].n}</b>.`);upd()},
  mast:v=>{if(!H||!needMast()||!MAST[v])return;H.mast=H.mast||[];if(H.mast.includes(v))return;H.mast.push(v);fixHP();if(RUN)log(`You master <b>${MAST[v].n}</b>.`);upd()},
+ peril:v=>{S.peril=clamp(+v,0,2);save();upd()},
  spec:v=>{if(!H||H.spec||H.lv<6)return;H.spec=v;if(RUN)log(`You become a <b>${SPECS[v].n}</b>.`);upd()},
  rename:()=>{const v=$('#gn').value.trim().slice(0,32);if(v)S.guild=v;upd()},
  help:()=>modal({render:helpHTML}),
