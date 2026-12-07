@@ -182,7 +182,19 @@ const PLANES=[
   boss:['The Hungering Dark','🌑',120,12,5,10,250,'drain'],vals:['Starless Pearl','Whispering Skull','Shard of Nothing','Crown of the Last King']},
  {n:'The Lanternfall Rift',sub:'Beyond the story',d:"Where the Hungering Dark broke, the sky cracked open. Something wearing Aldis Venn's face walks its shattered halls.",wall:'brick',wc:[178,172,190],fl:'flag',fc:[120,116,134],cc:[30,26,52],fog:[24,20,46],acc:'#ffe9a8',
   mobs:[['Fallen Cherub','👼',30,10,2,25,16,'drain',1],['Storm Roc','🦅',40,12,3,15,18,'heavy',1],['Hollow Champion','⚔️',48,12,5,5,19,'enrage'],['Rift Squall','🌪️',30,11,1,25,17,'ranged',1],['Night Regent','🧛',44,12,3,10,19,'leech'],['Falling Star','☄️',34,12,2,15,18,'burn',1],['Candle Wraith','🕯️',36,11,2,20,18,'regen',1]],
-  boss:['The Echo of Aldis','🏮',150,13,6,15,400,'drain'],vals:['Shard of the First Lantern','Sky-Glass Rose','Halo Fragment',"Aldis's Lost Locket"]}
+  boss:['The Echo of Aldis','🏮',150,13,6,15,400,'drain'],vals:['Shard of the First Lantern','Sky-Glass Rose','Halo Fragment',"Aldis's Lost Locket"]},
+ {n:'The Drowned Choir',sub:'Plane of Water',d:'A drowned twin of Vessmoor on the floor of a black sea. Its bells still ring for services nobody attends.',wall:'coral',wc:[52,92,96],fl:'sand',fc:[104,96,72],cc:[14,30,36],fog:[2,14,20],acc:'#4fd0c8',
+  mobs:[['Drowned Chorister','🧟',34,11,2,5,17,'drain'],['Reef Shark','🦈',38,12,2,15,18],['Kelp Horror','🌿',46,11,3,0,18,'regen'],['Siren','🧜',30,12,1,25,18,'leech'],['Crab Knight','🦀',44,12,6,0,19,'shield'],['Harpoon Deep-One','🐟',32,12,2,10,18,'ranged'],['Lantern Jelly','🎐',26,11,0,25,17,'poison',1]],
+  boss:['The Tide-Mother','🐋',165,14,6,10,550,'leech'],vals:['Black Pearl',"Drowned Bishop's Ring",'Choir Bell of Low Vessmoor','Coral Chalice']},
+ {n:'The Frostspire',sub:'Plane of Ice',d:'A spire of ice where time has stopped. Somewhere at the top, a ledger is being kept.',wall:'ice',wc:[140,180,206],fl:'snow',fc:[196,208,222],cc:[44,64,84],fog:[18,26,38],acc:'#aee8ff',
+  mobs:[['Frost Wolf','🐺',36,12,2,15,19],['Ice Wight','💀',38,12,4,5,19,'drain'],['Yeti','🦍',52,12,3,0,21,'heavy'],['Rime Archer','🏹',30,12,2,20,19,'ranged'],['Frost Giant','🧊',56,13,5,0,22,'enrage'],['Ice Elemental','❄️',40,12,5,10,20,'regen'],['Snow Wraith','👻',32,12,0,30,20,'drain',1]],
+  boss:['The Winter Margrave','🥶',165,14,7,10,650,'drain'],vals:['Frozen Hourglass',"Margrave's Seal",'Sapphire of Still Water','Ice-Bound Ledger']},
+ {n:'The Gilded Pit',sub:'Infernal Plane',d:'A court of devils where everything has a price, and every price is written down.',wall:'hell',wc:[74,32,28],fl:'tile',fc:[92,40,32],cc:[30,8,6],fog:[26,4,2],acc:'#ff5a3a',
+  mobs:[['Imp Notary','👺',28,12,2,25,19,'drain',1],['Hellhound','🐕',40,13,2,15,21,'burn'],['Chain Devil','⛓️',46,13,4,5,22,'leech'],['Barbed Devil','😈',42,13,3,10,21,'enrage'],['Hellfire Musketeer','🔫',34,14,2,10,21,'ranged'],['Brass Juggernaut','🗿',54,12,7,0,22,'heavy'],['Silver-Tongue','💋',36,13,1,25,21,'drain']],
+  boss:['Archduke Malphas','👹',175,15,8,10,800,'burn'],vals:['Infernal Contract','Gilded Horn','Brimstone Ruby','Sealed Debt-Ledger']},
+ {n:'The Threadbare Loom',sub:'The Far Side',d:'Beyond the last plane, where every world is a thread and someone is still weaving.',wall:'loom',wc:[118,94,128],fl:'weave',fc:[92,76,100],cc:[20,14,26],fog:[14,10,20],acc:'#f0d8ff',
+  mobs:[['Spindle Spider','🕷️',38,13,3,15,22,'poison'],['Thread Golem','🧶',56,12,6,0,23,'heavy'],['Ashen Moth','🦋',32,13,0,30,22,'drain',1],['The Unwoven','👤',42,14,2,20,23,'leech'],['Loomwarden','🗡️',50,14,6,5,23,'shield'],['Needle Hurler','📌',34,14,2,15,22,'ranged'],['Fate Shears','✂️',36,15,2,25,23,'enrage',1]],
+  boss:['The Weaver','🕸️',190,16,8,15,1000,'drain'],vals:['Golden Thread','Spindle of the First Morning','Loom-Key','Tapestry Scrap']}
 ];
 const WEAP={
  blade:[['Shortsword',3,6,0],['Arming Sword',4,8,3],['Bastard Sword',6,11,6],['Runeblade',8,14,10]],
@@ -260,11 +272,11 @@ const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Gr
 const BG=[{n:'Militia Pikeman',l:'str',wt:'polearm'},{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';const VERSION='20261125-224645';const isApp=()=>/github\.io$/.test(location.hostname);
+const KEY='lanternGuild.v1';const VERSION='20261207-215344';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
 function fresh(){return{ach:[],best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{checkAch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const t=localStorage.getItem(KEY);if(t){S=Object.assign(fresh(),JSON.parse(t));}}catch(e){}if(!S)S=fresh();S.b=Object.assign(fresh().b,S.b||{});H=S.hero;RUN=S.run}
+function load(){try{const t=localStorage.getItem(KEY);if(t){S=Object.assign(fresh(),JSON.parse(t));}}catch(e){}if(!S)S=fresh();S.b=Object.assign(fresh().b,S.b||{});if(S.st&&S.st.bk&&S.st.bk[5]&&S.planes<7)S.planes=7;H=S.hero;RUN=S.run}
 const nid=()=>S.uid++;
 const vaultMax=()=>30+10*S.b.vault;
 
@@ -279,12 +291,12 @@ function D(h){
  if(wt==='firearm'&&h.path==='arq')mult=1.2;
  if((wt==='blade'||wt==='blunt'||wt==='polearm')&&h.path==='sell')mult=1.1;
  if(wt==='dagger'&&h.path==='cut')mult=1.1;
- return{str,dex,int,vit,wt,lo:Math.round(lo+sb*.6),hi:Math.round(hi+sb),mult,
+ return mastAdj(h,{str,dex,int,vit,wt,lo:Math.round(lo+sb*.6),hi:Math.round(hi+sb),mult,
   maxHP:18+vit*6+h.lv*4+bon(h,'hp')+(setN('warden',h)>=2?15:0),maxEN:8+int*2+h.lv+bon(h,'en'),
   armor:(h.eq.armor?h.eq.armor.ar:0)+(h.eq.helm?h.eq.helm.ar:0)+(shieldOK(h)?h.eq.shield.ar:0)+(h.spec==='knight'?3:0)+(setN('brass',h)>=2?3:0),blk:(shieldOK(h)?h.eq.shield.blk||0:0)+(setN('warden',h)>=3?15:0)+(h.spec==='knight'&&shieldOK(h)?5:0),
   hit:78+dex*1.5-(wt==='firearm'&&h.path!=='arq'?12:0),
   crit:5+dex*.8+bon(h,'crit')+(setN('thorn',h)>=3?10:0)+(h.spec==='assassin'?10:0)+(wt==='dagger'?6:0),
-  sp:int*1.5+(w&&w.sp?w.sp:0),ls:bon(h,'ls')+(h.spec==='berserker'?10:0)+(w&&w.u==='leech'?25:0)};
+  sp:int*1.5+(w&&w.sp?w.sp:0),ls:bon(h,'ls')+(h.spec==='berserker'?10:0)+(w&&w.u==='leech'?25:0)});
 }
 const xpNext=lv=>Math.round(18*Math.pow(lv,1.6));
 function abilities(h){const a=[];if(h.path)a.push(PATHS[h.path].ab);if(h.spec){a.push(SPECS[h.spec].ab);if(h.lv>=9)a.push(SPECS[h.spec].cap)}return a}
@@ -296,7 +308,7 @@ function rollR(il,rb){const x=Math.random()+il*.008+rb;return x>.975?3:x>.86?2:x
 function affVal(k,il){return k==='crit'?R(2,4+(il>>1)):k==='ls'?R(3,6):k==='hp'?R(5,6+il*2):k==='en'?R(2,3+(il>>1)):R(1,1+Math.floor(il/3))}
 function mkItem(il,kind,rb=0){
  if(!kind){const x=Math.random();kind=x<.32?'w':x<.5?'a':x<.6?'h':x<.68?'s':x<.82?'t':'val'}
- if(kind==='val'){const pl=PLANES[clamp(Math.floor((il-1)/3),0,4)];return{id:nid(),k:'val',n:pick(pl.vals),v:Math.round(R(14,26)*(1+il*.45))}}
+ if(kind==='val'){const pl=PLANES[clamp(Math.floor((il-1)/3),0,PLANES.length-1)];return{id:nid(),k:'val',n:pick(pl.vals),v:Math.round(R(14,26)*(1+il*.45))}}
  let r=rollR(il,rb);if(kind==='t'&&r<1)r=1;
  const it={id:nid(),k:kind,r,il,b:{}};
  if(kind==='w'){const wt=pick(Object.keys(WEAP)),tiers=WEAP[wt].filter(x=>x[3]<=il),base=Math.random()<.6?tiers[tiers.length-1]:pick(tiers),sc=1+Math.max(0,il-base[3])*.07+r*.08;
@@ -378,14 +390,14 @@ function genFloor(pi,fl,dlo){
  for(const ch of[.7,.25])if(Math.random()<ch){const c=free(4);if(c>=0){put('event',c%MW,(c/MW)|0);objs[objs.length-1].ek=pick(Object.keys(EVENTS))}}
  for(let i=R(2,4);i>0;i--){let c=-1;for(let t=0;t<40;t++){c=free(3);if(c>=0&&!inRoom(c))break}if(c>=0)put('trap',c%MW,(c/MW)|0)}
  const dl=dlo||pi*3+fl,P=PLANES[pi];
- const mk=(def,x,y,boss,elite)=>{const f=1+.32*(dl-1),fa=1+.2*(dl-1),em=elite?1.6:1;
-  return{bn:def[0],n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*(dl-1))),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0,sc:boss?1:.9+Math.random()*.18,ph:Math.random()*2}};
- const nm=5+Math.min(fl,6)+pi+(mod==='infested'?4:0);
+ const mk=(def,x,y,boss,elite)=>{const dk=Math.min(dl,18)-1,de=Math.max(0,dl-18),f=1+.32*dk+.24*de,fa=1+.2*dk+.12*de,em=elite?1.6:1;
+  return{bn:def[0],n:(elite?'Dread ':'')+def[0],e:def[1],hp:Math.round(def[2]*f*em),mx:Math.round(def[2]*f*em),atk:Math.round(def[3]*fa*(elite?1.3:1)*10)/10,def:Math.round(def[4]*(1+.15*dk+.1*de)),eva:def[5],xp:Math.round(def[6]*(1+.25*(dl-1))*(elite?2:1)),sp:def[7]||0,fly:def[8]||0,boss:boss?1:0,elite:elite?1:0,x,y,stun:0,burn:null,sh:def[7]==='shield'?1:0,sc:boss?1:.9+Math.random()*.18,ph:Math.random()*2}};
+ const nm=5+Math.min(fl,6)+Math.min(pi,5)+(mod==='infested'?4:0);
  for(let i=0;i<nm;i++){const c=free(5);if(c<0)continue;taken.add(c);mobs.push(mk(pick(P.mobs),c%MW,(c/MW)|0,0,Math.random()<.08+fl*.02+(mod==='haunted'?.25:0)))}
  mobs.forEach(m=>{if(m.elite)applyAfx(m)});
- if(fl===3){const sx=stairR.cx,sy=stairR.cy;let bx=sx,by=sy;for(let k=0;k<4;k++){const n=(sx+DX[k])+(sy+DY[k])*MW;if(g[n]===0&&!taken.has(n)){bx=sx+DX[k];by=sy+DY[k];break}}
+ if(fl===3||(fl>3&&fl%3===0&&!dlo)){const sx=stairR.cx,sy=stairR.cy;let bx=sx,by=sy;for(let k=0;k<4;k++){const n=(sx+DX[k])+(sy+DY[k])*MW;if(g[n]===0&&!taken.has(n)){bx=sx+DX[k];by=sy+DY[k];break}}
   if(bx===sx&&by===sy){const o=objs.find(o=>o.t==='stairs');o.x=stairR.x;o.y=stairR.y}
-  mobs.push(mk(P.boss,bx,by,1,0))}
+  mobs.push(fl===3?mk(P.boss,bx,by,1,0):mkWarden(mk,P,bx,by,fl))}
  addSecrets(g,objs,mobs,fl);
  let dir=0;for(let k=0;k<4;k++)if(g[(st.cx+DX[k])+(st.cy+DY[k])*MW]===0){dir=k;break}
  const run={mod,pi,fl,dl,g,seen:new Array(MW*MW).fill(0),objs,mobs,px:st.cx,py:st.cy,dir,steps:0,log:[],gold:0,shards:0,sigil:-1,kills:0};decorate(run);return run
@@ -516,6 +528,7 @@ function wallT(P){const k=P.wall,c=P.wc,T=T0();
  else if(k==='brass'){each((x,y)=>{const lx=x&31,ly=y&31;let m=nz()*(1.08-.25*(ly/32));if(lx<2||ly<2)m=.42;else if(lx>29||ly>29)m*=.68;const d=Math.hypot(lx-16,ly-16);if(d>8.5&&d<10)m*=.62;if(d<2)m*=1.3;sp(T,x,y,c,m)});
   for(const[a,b]of[[5,5],[26,5],[5,26],[26,26]])for(const ox of[0,32])for(const oy of[0,32])circF(T,a+ox,b+oy,1,[230,200,130],1.1);
   for(let i=0;i<14;i++)circF(T,R(0,63),R(0,63),R(1,2),[70,130,100],.9)}
+ else if(k==='coral'||k==='ice'||k==='hell'||k==='loom')wallT2(T,k,c);
  else{each((x,y)=>sp(T,x,y,c,(.55+hsh(x>>3,y>>2)*.45)*nz()));walk(T,[150,80,255],3,26,110);for(let i=0;i<20;i++)sp(T,R(0,63),R(0,63),[235,215,255],1,255)}
  return T}
 function floorT(P){const k=P.fl,c=P.fc,T=T0();
@@ -523,6 +536,7 @@ function floorT(P){const k=P.fl,c=P.fc,T=T0();
  else if(k==='ash'){each((x,y)=>sp(T,x,y,c,.6+Math.random()*.5));walk(T,[255,100,20],3,14,150);for(let i=0;i<16;i++)sp(T,R(0,63),R(0,63),[255,140,40],1,220)}
  else if(k==='grass'){each((x,y)=>sp(T,x,y,c,.6+Math.random()*.55*(hsh(x>>2,y>>2)+.5)));for(let i=0;i<120;i++){const x=R(0,63),y=R(0,63);sp(T,x,y,[90,150,60],1);sp(T,x,y-1,[110,170,70],1)}for(let i=0;i<5;i++)circF(T,R(2,61),R(2,61),1,pick([[230,120,200],[120,200,255],[250,230,120]]),1,120)}
  else if(k==='grate'){each((x,y)=>{const bar=(x&7)<2||(y&7)<2;if(bar)sp(T,x,y,c,nz()*((x&7)===0||(y&7)===0?1.25:1));else sp(T,x,y,[90,30,8],.8,60)})}
+ else if(floorT2(T,k,c)){}
  else blocks(T,c,32,32,{stag:0,glow:[140,90,240]});
  return T}
 function ceilT(P){const k=P.ceil,c=P.cc,T=T0();
@@ -530,6 +544,7 @@ function ceilT(P){const k=P.ceil,c=P.cc,T=T0();
  else if(k==='rock'){each((x,y)=>sp(T,x,y,c,(.55+hsh(x>>2,y>>2)*.6)*nz()));walk(T,[255,90,20],2,10,120)}
  else if(k==='leaves'){each((x,y)=>sp(T,x,y,hsh(x>>1,y>>1)>.55?[40,70,30]:c,.6+Math.random()*.5));for(let i=0;i<6;i++)sp(T,R(0,63),R(0,63),[200,255,150],1,200)}
  else if(k==='grate')each((x,y)=>{const bar=(x&7)<2||(y&7)<2;sp(T,x,y,bar?c:[10,8,6],bar?nz():1)});
+ else if(ceilT2(T,k,c)){}
  else{each((x,y)=>sp(T,x,y,c,.6+Math.random()*.4));for(let i=0;i<18;i++)sp(T,R(0,63),R(0,63),[230,220,255],1,255)}
  return T}
 function torchV(B,fr){const T=B.slice();for(let y=2;y<14;y++)for(let x=26;x<39;x++)if(Math.random()<.55)dk(T,x,y,.55);
@@ -544,6 +559,7 @@ function detailV(B,pi){const T=B.slice();
  else if(pi===1)walk(T,[255,150,40],5,24,240,1);
  else if(pi===2){walk(T,[60,130,50],3,40,0,1);for(let i=0;i<6;i++)circF(T,R(8,56),R(8,56),1,pick([[255,140,220],[140,230,255]]),1,230)}
  else if(pi===3){circF(T,32,24,10,[120,90,40],1);circF(T,32,24,8,[232,226,204],1);for(let s=0;s<7;s++)sp(T,32+s*.6,24-s,[30,30,30],1);rectF(T,0,46,64,5,[176,104,60],1);rectF(T,0,46,64,1,[230,160,110],1)}
+ else if(pi>=6)detailV2(T,pi);
  else{for(let a=0;a<64;a++){const an=a/64*Math.PI*2;sp(T,32+Math.cos(an)*11,30+Math.sin(an)*11,[190,140,255],1,255)}for(let s=-6;s<=6;s++){sp(T,32+s,30,[190,140,255],1,230);sp(T,32,30+s,[190,140,255],1,230)}}
  return T}
 function buildTex(pi){const P=PLANES[pi],w=wallT(P);return{w:[w,torchV(w,0),bannerV(w,P.acc),detailV(w,pi),torchV(w,1),pillarT(w,P)],door:doorT(P,w),crack:crackT(w),f:floorT(P),c:ceilT(P),fog:P.fog}}
@@ -966,7 +982,7 @@ function pray(){const o=objHere();if(!o||o.t!=='shrine'||o.u)return;o.u=1;S.st.p
  else{const dm=Math.round(d.maxHP*.2);H.hp=Math.max(1,H.hp-dm);flash();msg=`<b style="color:#ff6a5a">Cursed!</b> The glyph lashes you for ${dm}.`;snd('hurt')}
  boost([.7,.55,1],500);log(msg);closeAll();refreshDun();save()}
 function promptMerchant(){modal({render:()=>`<h2>A Wandering Trader</h2><p class="small mute">"Lost, are we? Prices are… adjusted for the location." You carry <b class="gold">${RUN.gold} gold</b>.</p>${['potion','tonic','bomb','knives'].map(k=>{const c=CONS[k],p=c.p*2;return`<div class="item">${ico({k:'cons',c:k})}<div class="tx"><div class="nm">${c.n}</div><div class="ln">${k==='potion'?`Restore ${Math.round(potionPct()*100)}% of max HP.`:c.d}</div></div><div class="acts"><button data-a="mbuy" data-v="${k}" ${RUN.gold<p?'disabled':''}>${p}g</button></div></div>`}).join('')}<div class="foot"><button class="pri" data-a="close">Done</button></div>`})}
-function promptStairs(){const boss=RUN.mobs.find(m=>m.boss);modal({render:()=>`<h2>Stairs Down</h2><p>Depth ${RUN.fl+1}${RUN.fl+1===3?' holds the plane\'s master':RUN.fl+1>3?' is the Deep: richer loot, nastier things':''}. Foes grow stronger, and the way home is a new rune somewhere below.</p>${boss?'<p class="mute small">The guardian of this depth still lives.</p>':''}<div class="foot"><button data-a="close">Not yet</button><button class="pri" data-a="descend">Descend</button></div>`})}
+function promptStairs(){const boss=RUN.mobs.find(m=>m.boss);modal({render:()=>`<h2>Stairs Down</h2><p>Depth ${RUN.fl+1}${RUN.fl+1===3?' holds the plane\'s master':RUN.fl+1>3&&(RUN.fl+1)%3===0?' is the Deep, and a Deep Warden guards its stairs':RUN.fl+1>3?' is the Deep: richer loot, nastier things':''}. Foes grow stronger, and the way home is a new rune somewhere below.</p>${boss?'<p class="mute small">The guardian of this depth still lives.</p>':''}<div class="foot"><button data-a="close">Not yet</button><button class="pri" data-a="descend">Descend</button></div>`})}
 
 /* ---------- loot ---------- */
 let LOOT=[];
@@ -1086,16 +1102,17 @@ function win(){const m=C.m,dl=RUN.dl,jack=C.jack;C=null;musSync();recordKill(m);
  if(Math.random()<(m.boss?1:m.elite?.8:.3))LOOT.push(mat(RUN.pi,m.boss?5:m.elite?R(2,3):1));
  const ch=m.boss?1:m.elite?.6:.2;if(Math.random()<ch)LOOT.push(mkItem(dl+(m.elite?1:0)+(m.boss?2:0),null,m.boss?.25:m.elite?.1:0));
  if(m.rich){LOOT.push(mkItem(dl+1,null,.15),mkItem(dl+1,null,.15))}
+ if(m.warden)wardenSpoils(m,dl);
  if(m.boss){S.st.bk=S.st.bk||{};S.st.bk[RUN.pi]=1;LOOT.push(mkItem(dl+2,null,.3));if(!(S.lore||[]).includes('b'+RUN.pi))LOOT.push(loreItem('b'+RUN.pi));RUN.shards+=3;if(!RUN.daily)RUN.sigil=RUN.pi;log(`<b class="r3">You claim the Sigil of ${PLANES[RUN.pi].n}!</b> Extract to bring it home.`)}
  else if(Math.random()<.06){RUN.shards++;log('An aether shard glints among the remains.')}
  gainXP(m.xp);ctCheck();
- if(LOOT.length)showLoot(m.boss?'The Master\'s Hoard':'Spoils');
+ if(LOOT.length)showLoot(m.boss?'The Master\'s Hoard':m.warden?'The Warden\'s Hoard':'Spoils');
  refreshDun();save();
  afterModals(()=>{if(RUN&&!C&&!checkEngage())processTile();refreshDun()})}
 function gainXP(x){H.xp+=x;const was=H.lv,ch=needChoice();while(H.xp>=xpNext(H.lv)){H.xp-=xpNext(H.lv);H.lv++;H.pts+=2;const d=D(H);H.hp=Math.min(d.maxHP,H.hp+Math.round(d.maxHP*.35));
   log(`<b style="color:#c8a8ff">Level ${H.lv}!</b> +2 stat points.`);snd('level');}
  if(H.lv>was||(!ch&&needChoice()))modal({render:sheetHTML})}
-const needChoice=()=>(H.lv>=3&&!H.path)||(H.lv>=6&&H.path&&!H.spec);
+const needChoice=()=>(H.lv>=3&&!H.path)||(H.lv>=6&&H.path&&!H.spec)||needMast();
 function fleeTo(){const m=C.m;C=null;musSync();m.stun=2;const back=(RUN.dir+2)%4,order=[back,(RUN.dir+1)%4,(RUN.dir+3)%4];
  for(const k of order){const nx=RUN.px+DX[k],ny=RUN.py+DY[k];if(RUN.g[nx+ny*MW]===0&&!mobAt(nx,ny)){RUN.px=nx;RUN.py=ny;log('You break away and retreat!');refreshDun();tween({},()=>{save()});return}}
  log('You slip away from the fight.');refreshDun();save()}
@@ -1122,20 +1139,21 @@ function ctLine(){const c=S.contract;if(!c)return'';const here=RUN&&RUN.pi===c.p
 function extract(){H.bag=H.bag.filter(i=>i.k!=='key');let ct='';const c=S.contract;if(c&&RUN.pi===c.pi&&ctProg()>=c.n){if(c.k==='relic'){let n=c.n;for(let i=H.bag.length-1;i>=0&&n>0;i--)if(H.bag[i].k==='val'){H.bag.splice(i,1);n--}}S.gold+=c.g;S.shards+=c.sh;S.contract=null;S.st.contracts=(S.st.contracts||0)+1;ct=`<p><b style="color:#8ff0b0">Contract fulfilled:</b> +${c.g} gold${c.sh?`, +${c.sh}◆`:''}.</p>`}
  if(!S.contract)S.offers=null;
  const g=RUN.gold,sh=RUN.shards,P=PLANES[RUN.pi];S.gold+=g;S.shards+=sh;S.st.ext++;S.st.deep=Math.max(S.st.deep,RUN.pi*3+RUN.fl);const dly=dailyEnd(true);if(CP()){S.st.compRuns=(S.st.compRuns||0)+1;healComp(1)}S.tavern=null;
- let sig='';if(RUN.sigil>=0){const before=S.planes;S.planes=Math.max(S.planes,Math.min(5,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>'}
- const pages=bankLore(H.bag).concat(bankLore(H.pouch||[])),fin=RUN.sigil===4&&!S.won;if(fin)S.won=true;
+ let sig='';if(RUN.sigil>=0){const before=S.planes;if(RUN.sigil!==4)S.planes=Math.max(S.planes,Math.min(PLANES.length,RUN.sigil+2));if(S.planes>before)sig=`<p><b class="r3">The sigil opens a new gate: ${PLANES[S.planes-1].n}.</b></p>`;else if(RUN.sigil===4)sig='<p><b class="r3">The Hungering Dark is broken. The Lantern Guild is legend. The Deep still calls…</b></p>';else if(RUN.sigil===PLANES.length-1)sig='<p><b class="r3">The Loom is still. Every plane holds.</b></p>'}
+ const pages=bankLore(H.bag).concat(bankLore(H.pouch||[])),fin=RUN.sigil===4&&!S.won;if(fin)S.won=true;const a2s=RUN.sigil===5&&!S.act2,a2e=RUN.sigil===PLANES.length-1&&!S.won2;if(a2s)S.act2=1;if(a2e)S.won2=true;
  H.bless=null;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;H.fx={};H.unl=false;
  const k=RUN.kills,fl=RUN.fl;S.run=RUN=null;C=null;S.stock=null;save();
  closeAll();showGuild('hall');snd('portal');
  modal({render:()=>`<h2>Extracted</h2><p>${esc(H.name)} stumbles through the rune into the guild hall, alive. Depth ${fl} of ${P.n}, ${k} foes slain.</p><p><b class="gold">+${g} gold</b>${sh?` · <b>+${sh} aether shards</b>`:''} banked. Your pack is safe; move loot to the vault or sell it.</p>${ct}${dly}${sig}${pages.length?`<p><b class="rl">${pages.length} journal page${pages.length>1?'s':''} added to the Chronicle.</b></p>`:''}<div class="foot"><button class="pri" data-a="close">To the guild</button></div>`});
- if(fin)modal({render:()=>`<h2>Lanternfall</h2><div class="prose"><p>The Hungering Dark comes apart like smoke in a wind. Where it was, a woman kneels in the light of an old brass lantern: Aldis Venn, thirty years older and no less stubborn.</p><p>You carry her home. Warden Ilse weeps for the first time anyone can remember. The First Lantern is hung above the gate, and every lantern in Vessmoor burns a little brighter.</p><p>The story is told. The Deep is not done with you.</p></div><div class="foot"><button class="pri" data-a="close">The end, for now</button></div>`})}
+ if(fin)modal({render:()=>`<h2>Lanternfall</h2><div class="prose"><p>The Hungering Dark comes apart like smoke in a wind. Where it was, a woman kneels in the light of an old brass lantern: Aldis Venn, thirty years older and no less stubborn.</p><p>You carry her home. Warden Ilse weeps for the first time anyone can remember. The First Lantern is hung above the gate, and every lantern in Vessmoor burns a little brighter.</p><p>The story is told. The Deep is not done with you.</p></div><div class="foot"><button class="pri" data-a="close">The end, for now</button></div>`});
+ if(a2s)modal({render:act2Intro});if(a2e)modal({render:act2End})}
 function die(cause){if(!H)return;if(RUN&&uq('phoenix')&&!RUN.phx){RUN.phx=1;const d=D(H);H.hp=Math.round(d.maxHP*.3);H.fx={};boost([1,.6,.2],700);snd('portal');log('<b class="r4">The Phoenix Feather flares! You rise from the brink.</b>');refreshDun();save();return false}const P=PLANES[RUN.pi];if(RUN.daily)dailyEnd(false);const mate=CP();if(mate)healComp(1);S.tavern=null;C=null;S.st.deaths++;snd('kill');const lostCt=S.contract;S.contract=null;S.offers=null;
  const saved=(H.pouch||[]).slice();saved.forEach(it=>S.vault.push(it));bankLore(S.vault);
  S.fallen.unshift({n:fullName(H),lv:H.lv,c:className(H),w:`${P.n}, depth ${RUN.fl}`,by:cause});S.fallen=S.fallen.slice(0,12);
  const lost=H.bag.length+Object.values(H.eq).filter(Boolean).length,gold=RUN.gold,name=H.name;
  S.hero=H=null;S.run=RUN=null;S.recruits=null;S.stock=null;save();closeAll();$('#ctrl').innerHTML='';
  setTimeout(()=>{showGuild('hero');modal({render:()=>`<h2>${esc(name)} has fallen</h2><p>Slain by ${esc(cause)} in ${P.n}. ${lost} items and ${gold} gold lie in the dark, lost.</p>${saved.length?`<p>The Reliquary pulled back what was in the secure pouch: ${saved.map(iname).join(', ')}.</p>`:''}${lostCt?'<p>Their contract dies with them.</p>':''}${mate?`<p><b>${esc(mate.name)}</b> dragged themselves back through the gate, battered but alive, and waits for the next hero.</p>`:''}<p class="mute">Their name goes on the Wall of the Fallen. The guild's vault, gold and buildings endure. Choose a new recruit.</p><div class="foot"><button class="pri" data-a="close">Choose a recruit</button></div>`})},500)}
-function descend(){S.st.maxfl=Math.max(S.st.maxfl||0,RUN.fl+1);const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log,daily:RUN.daily};
+function descend(){S.st.maxfl=Math.max(S.st.maxfl||0,RUN.fl+1);if(!RUN.daily){S.st.pdeep=S.st.pdeep||{};S.st.pdeep[RUN.pi]=Math.max(S.st.pdeep[RUN.pi]||0,RUN.fl+1)}const pi=RUN.pi,fl=RUN.fl+1,keep={gold:RUN.gold,shards:RUN.shards,sigil:RUN.sigil,kills:RUN.kills,elites:RUN.elites||0,ctDone:RUN.ctDone,log:RUN.log,daily:RUN.daily};
  S.run=RUN=Object.assign(RUN.daily?genDaily(RUN.daily,fl):genFloor(pi,fl),keep);closeAll();initDun();snd('stairs');ctCheck();log(`You descend to depth ${fl}${fl>3?' — the Deep':''}.`);save()}
 
 /* ---------- story ---------- */
@@ -1179,16 +1197,16 @@ const PAGES={
  p42:['To whoever comes','If you are reading this, you came for me. Do not. Come for the lantern. It needs a fresh hand.'],
  b4:['Lanternfall','She is free. The First Lantern is warm in your hands, and for the first time in thirty years the dark is only dark.'],
  b5:['The Echo','It wore her face, but its light was cold. When it broke, it whispered "thank you" in a voice that was finally, truly her own.']};
-const chapter=()=>S.won?5:Math.min(4,S.planes-1);
+const chapter=()=>S.won2?CHAPTERS.length-1:S.won?Math.min(CHAPTERS.length-2,Math.max(5,S.planes-1)):Math.min(4,S.planes-1);
 function loreItem(key){return{id:nid(),k:'lore',key,n:'Journal: '+PAGES[key][0],v:4}}
 function nextLore(pi){const have=new Set([...(S.lore||[]),...H.bag.filter(i=>i.k==='lore').map(i=>i.key),...LOOT.filter(i=>i.k==='lore').map(i=>i.key)]);const opts=[0,1,2].map(n=>'p'+pi+n).filter(k=>PAGES[k]&&!have.has(k));return opts.length?pick(opts):null}
 function bankLore(list){const got=[];for(let i=list.length-1;i>=0;i--)if(list[i].k==='lore'){const k=list[i].key;list.splice(i,1);if(!S.lore.includes(k)){S.lore.push(k);got.push(k)}}return got}
 function storyCard(){const c=CHAPTERS[chapter()],n=(S.lore||[]).length;
- return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of 6</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/20 pages</button><button data-a="best" style="margin-top:8px">Bestiary · ${bestCount()}/${BEST_TOTAL} foes</button><button data-a="deeds" style="margin-top:8px">Deeds &amp; titles · ${(S.ach||[]).length}/${ACH.length}</button></div>`}
+ return`<div class="tome"><div class="small tome-k">Chronicle · chapter ${chapter()+1} of ${CHAPTERS.length}</div><h3>${c.t}</h3><p class="quote">“${c.w}”<span>— Warden Ilse Morrow</span></p><p class="small"><b>Objective:</b> ${c.o}</p><button data-a="chron">Read the Chronicle · ${n}/${PAGE_TOTAL} pages</button><button data-a="best" style="margin-top:8px">Bestiary · ${bestCount()}/${BEST_TOTAL} foes</button><button data-a="deeds" style="margin-top:8px">Deeds &amp; titles · ${(S.ach||[]).length}/${ACH.length}</button></div>`}
 function chronHTML(){const n=(S.lore||[]).length;let h=`<h2>The Chronicle</h2><div class="prose">${PROLOGUE}</div>`;
  for(let i=0;i<=chapter();i++){const c=CHAPTERS[i];h+=`<h3 style="margin-top:14px">${c.t}</h3><p class="quote small">“${c.w}”</p>`}
- h+=`<h3 style="margin-top:16px">Journal of Aldis Venn · ${n}/20</h3><p class="small mute">Pages are found in chests and on plane masters. Carry them home: a page only counts once you extract with it.</p>`;
- PLANES.forEach((p,pi)=>{h+=`<p class="small" style="color:${p.acc};margin-top:10px"><b>${p.n}</b></p>`;if(pi===5&&!S.won)return;for(const k of(pi<5?['p'+pi+'0','p'+pi+'1','p'+pi+'2','b'+pi]:['b'+pi])){const has=(S.lore||[]).includes(k);h+=has?`<div class="page"><b>${PAGES[k][0]}</b><br>${PAGES[k][1]}</div>`:`<div class="page lost">${k[0]==='b'?"Carried by the plane's master":'A lost page'}…</div>`}});
+ h+=`<h3 style="margin-top:16px">The journals · ${n}/${PAGE_TOTAL}</h3><p class="small mute">Pages are found in chests and on plane masters. Carry them home: a page only counts once you extract with it.</p>`;
+ PLANES.forEach((p,pi)=>{h+=`<p class="small" style="color:${p.acc};margin-top:10px"><b>${p.n}</b></p>`;if(!planeOpen(pi)){h+=`<div class="page lost">Sealed.</div>`;return}for(const k of(PAGES['p'+pi+'0']?['p'+pi+'0','p'+pi+'1','p'+pi+'2','b'+pi]:['b'+pi])){const has=(S.lore||[]).includes(k);h+=has?`<div class="page"><b>${PAGES[k][0]}</b><br>${PAGES[k][1]}</div>`:`<div class="page lost">${k[0]==='b'?"Carried by the plane's master":'A lost page'}…</div>`}});
  return h+`<div class="foot"><button class="pri" data-a="close">Close the book</button></div>`}
 function prologueHTML(){return`<h2>The Lantern Guild</h2><div class="prose">${PROLOGUE}</div><div class="foot"><button data-a="help2">How to play</button><button class="pri" data-a="close">Take up the lantern</button></div>`}
 /* ---------- item icons ---------- */
@@ -1304,6 +1322,7 @@ function gearIcon(x,it){x.save();x.translate(32,32);
   else if(m===2){x.fillStyle='#7a4e2a';x.beginPath();x.roundRect(-18,-10,36,20,6);x.fill();x.fillStyle='#c09060';x.beginPath();x.ellipse(-18,0,5,10,0,0,7);x.fill();x.strokeStyle='#7a4e2a';x.lineWidth=1;x.beginPath();x.ellipse(-18,0,2.5,5,0,0,7);x.stroke();x.fillStyle='#4c8a3c';x.beginPath();x.ellipse(6,-12,6,3,-.5,0,7);x.fill()}
   else if(m===5){x.save();x.globalCompositeOperation='lighter';glowC(x,0,0,24,'rgba(255,233,168,.5)');x.restore();x.fillStyle='#fff4d0';x.beginPath();x.moveTo(0,-20);x.lineTo(9,-2);x.lineTo(2,18);x.lineTo(-8,4);x.closePath();x.fill();x.strokeStyle='#c9a24a';x.lineWidth=1;x.stroke()}
   else if(m===3){gear(x,-4,0,14);x.save();x.translate(9,-9);gear(x,0,0,8);x.restore()}
+  else if(m>=6)matIcon2(x,m);
   else{x.fillStyle='rgba(220,230,240,.35)';x.beginPath();x.arc(0,6,13,0,7);x.fill();x.fillRect(-4,-16,8,10);const g=x.createLinearGradient(0,0,0,18);g.addColorStop(0,'#c79bff');g.addColorStop(1,'#3a1a78');x.fillStyle=g;x.beginPath();x.arc(0,6,11,.2,Math.PI-.2);x.fill()}}
  x.restore()}
 /* paper-doll portrait */
@@ -1337,7 +1356,7 @@ const MATS=['Grave Dust','Ember Scale','Heartwood','Brass Cog','Void Ichor','Sta
 function mat(pi,q){return{id:nid(),k:'mat',m:pi,n:MATS[pi],q:q||1,v:3+pi*2}}
 function matCount(pi){let n=0;for(const L of[H?H.bag:[],S.vault])for(const i of L)if(i.k==='mat'&&i.m===pi)n+=i.q;return n}
 function takeMats(pi,n){for(const L of[S.vault,H?H.bag:[]])for(let i=L.length-1;i>=0&&n>0;i--){const it=L[i];if(it.k==='mat'&&it.m===pi){const t=Math.min(n,it.q);it.q-=t;n-=t;if(it.q<=0)L.splice(i,1)}}}
-const gearTier=it=>clamp(Math.floor(((it.il||1)-1)/3),0,5);
+const gearTier=it=>clamp(Math.floor(((it.il||1)-1)/3),0,PLANES.length-1);
 const maxUp=()=>[0,2,4,5][S.b.forge||0];
 function upCost(it){const u=it.up||0;return{g:Math.round(30*(u+1)*(1+(it.il||1)*.15)),m:2+u,pi:gearTier(it),sh:u>=2?u-1:0}}
 function doUpgrade(it){it.up=(it.up||0)+1;if(it.up>=5)S.st.up5=1;if(it.d)it.d=it.d.map(x=>Math.max(x+1,Math.round(x*1.1)));if(it.sp)it.sp+=1;if(it.ar!=null)it.ar+=1;if(it.blk)it.blk+=1;const ks=Object.keys(it.b||{});if(it.k==='t'&&ks.length)it.b[ks[0]]+=1;it.v=Math.round(it.v*1.15)}
@@ -1584,6 +1603,7 @@ function aHead(x,hx,hy,hr,p,f){const ec=p.eye||'#ff4030',A=f===2;
  case'shadow':x.fillStyle='#08060c';x.beginPath();x.ellipse(hx,hy,hr*.95,hr*1.1,0,0,7);x.fill();aEye(x,hx-hr*.32,hy,hr*.16,ec);aEye(x,hx+hr*.32,hy,hr*.16,ec);if(A){x.fillStyle='#c0a0ff';x.beginPath();x.ellipse(hx,hy+hr*.5,hr*.4,hr*.2,0,0,7);x.fill()}break;
  case'regent':aE(x,hx,hy,hr*.82,hr*1.05,p.col);aP(x,[[hx-hr*.95,hy-hr*.2],[hx-hr*.8,hy-hr*1.05],[hx,hy-hr*.6],[hx+hr*.8,hy-hr*1.05],[hx+hr*.95,hy-hr*.2],[hx+hr*.85,hy-hr*.9],[hx,hy-hr*1.15],[hx-hr*.85,hy-hr*.9]],'#1a1418');aEye(x,hx-hr*.3,hy,hr*.13,ec);aEye(x,hx+hr*.3,hy,hr*.13,ec);x.strokeStyle='#5a1020';x.lineWidth=1.2;x.beginPath();x.moveTo(hx-hr*.3,hy+hr*.55);x.quadraticCurveTo(hx,hy+hr*.7,hx+hr*.3,hy+hr*.55);x.stroke();if(A)aTeeth(x,hx,hy+hr*.58,hr*.4,2,false);break;
  case'lady':aP(x,[[hx-hr*1.1,hy+hr*1.6],[hx-hr*1.05,hy-hr*.5],[hx,hy-hr*1.25],[hx+hr*1.05,hy-hr*.5],[hx+hr*1.1,hy+hr*1.6]],p.hair||'#c8c8d8',hx,hy,hr*1.4);aE(x,hx,hy,hr*.75,hr*.98,p.col);aEye(x,hx-hr*.28,hy,hr*.12,ec);aEye(x,hx+hr*.28,hy,hr*.12,ec);x.strokeStyle=shade(p.col,.55);x.lineWidth=1;x.beginPath();x.moveTo(hx-hr*.18,hy+hr*.5);x.lineTo(hx+hr*.18,hy+hr*.5);x.stroke();break;
+ case'fish':for(const d of[-1,1])aP(x,[[hx+d*hr*.85,hy-hr*.2],[hx+d*hr*1.7,hy-hr*.8],[hx+d*hr*1.45,hy+hr*.35]],p.fin||shade(p.col,.8));aE(x,hx,hy,hr*1.05,hr*.92,p.col);aEye(x,hx-hr*.5,hy-hr*.18,hr*.22,ec);aEye(x,hx+hr*.5,hy-hr*.18,hr*.22,ec);x.fillStyle='#0a1414';x.beginPath();x.ellipse(hx,hy+hr*.5,hr*.55,A?hr*.35:hr*.12,0,0,7);x.fill();aTeeth(x,hx,hy+hr*.42,hr,5,false);break;
  default:aE(x,hx,hy,hr*.9,hr,p.col);aEye(x,hx-hr*.32,hy,hr*.13,ec);aEye(x,hx+hr*.32,hy,hr*.13,ec)}}
 /* held items */
 function aItem(x,p,hL,hR,s,f){const it=p.item,A=f===2;
@@ -1593,6 +1613,8 @@ function aItem(x,p,hL,hR,s,f){const it=p.item,A=f===2;
  if(it==='bow'){const bx=hR[0]+2,by=hR[1];x.strokeStyle=OUTL;x.lineWidth=4;x.beginPath();x.arc(bx-8*s,by,18*s,-1.1,1.1);x.stroke();x.strokeStyle='#8a5a32';x.lineWidth=2.4;x.stroke();x.strokeStyle='#ddd';x.lineWidth=.8;x.beginPath();x.moveTo(bx-8*s+18*s*Math.cos(-1.1),by+18*s*Math.sin(-1.1));x.lineTo(A?bx-14*s:bx-2*s,by);x.lineTo(bx-8*s+18*s*Math.cos(1.1),by+18*s*Math.sin(1.1));x.stroke();if(A){aL(x,[[bx-16*s,by],[bx+10*s,by]],1.2,'#c8b890')}}
  if(it==='shield'){aE(x,hR[0]+2*s,hR[1]-2*s,9*s,12*s,p.shield||'#6a7a90');x.strokeStyle='#c9a24a';x.lineWidth=1.5;x.beginPath();x.ellipse(hR[0]+2*s,hR[1]-2*s,6*s,9*s,0,0,7);x.stroke()}
  if(it==='lantern'){const lx=hL[0],ly=hL[1]+8*s;x.strokeStyle='#3a3430';x.lineWidth=1.2;x.beginPath();x.moveTo(lx,hL[1]);x.lineTo(lx,ly-6*s);x.stroke();x.save();x.globalCompositeOperation='lighter';glowC(x,lx,ly,18*s,'rgba(255,233,168,.8)');x.restore();x.fillStyle='#3a3430';x.fillRect(lx-4*s,ly-6*s,8*s,2);x.fillRect(lx-4*s,ly+5*s,8*s,2);x.fillStyle='#fff3c0';x.fillRect(lx-3*s,ly-4*s,6*s,9*s)}
+ if(it==='musket'){const ang=A?-.12:-.5,len=34*s,tx=hL[0]+Math.cos(ang)*len,ty=hL[1]+Math.sin(ang)*len;aL(x,[[hL[0]-9*s*Math.cos(ang),hL[1]-9*s*Math.sin(ang)+3*s],[hL[0],hL[1]]],4.2*s,'#5a3a22');aL(x,[[hL[0],hL[1]],[tx,ty]],2.6*s,'#3a3a40');aE(x,hL[0]+4*s,hL[1]-1*s,2.4*s,2*s,'#c9a24a');if(A){x.save();x.globalCompositeOperation='lighter';glowC(x,tx,ty,11*s,'rgba(255,160,60,.95)');x.restore()}}
+ if(it==='harpoon'){const ang=A?-1.15:-1.45,len=40*s,bx=hL[0]-Math.cos(ang)*12*s,by=hL[1]-Math.sin(ang)*12*s,tx=hL[0]+Math.cos(ang)*len,ty=hL[1]+Math.sin(ang)*len,nx=Math.cos(ang+Math.PI/2),ny=Math.sin(ang+Math.PI/2);aL(x,[[bx,by],[tx,ty]],2.2*s,'#6b5030');aP(x,[[tx+Math.cos(ang)*9*s,ty+Math.sin(ang)*9*s],[tx+nx*4*s,ty+ny*4*s],[tx-nx*4*s,ty-ny*4*s]],'#c8ccd4')}
  if(it==='claws'){for(const h of[hL,hR])for(let i=-1;i<=1;i++){x.strokeStyle='#f0ead8';x.lineWidth=1.2;x.beginPath();x.moveTo(h[0]+i*2,h[1]+2);x.lineTo(h[0]+i*3,h[1]+(A?-5:6));x.stroke()}}}
 /* humanoid */
 function aHum(x,f,p){const s=p.s||1,cx=48,fl=p.legs==='float'||p.fly,gy=fl?80:90,Ht=66*s,b=f===1?1.2:0,A=f===2;
@@ -1780,7 +1802,7 @@ const MART={
  'Candle Wraith':['o',{kind:'candle'}],
  'The Echo of Aldis':['h',{col:'#e8e4f0',head:'lady',hair:'#c8c8d8',outfit:'robe',ocol:'#3a3a5a',trim:'#ffe9a8',legs:'robe',item:'lantern',eye:'#ffe9a8',s:1,cape:'#2a2a44',rim:'#ffe9a8'}],
  'Hungry Chest':['o',{kind:'mimic'}]};
-function drawMon(x,name,f){const a=MART[name];if(!a)return false;const[k,p]=a;x.save();try{({h:aHum,q:aQuad,a:aArth,f:aFly,g:aGolem,r:aRept,o:aOdd})[k](x,f,p)}finally{x.restore()}return true}
+function drawMon(x,name,f){const a=MART[name];if(!a)return false;const[k,p]=a;x.save();try{({h:aHum,q:aQuad,a:aArth,f:aFly,g:aGolem,r:aRept,o:aOdd,n:aNew})[k](x,f,p)}finally{x.restore()}return true}
 const MICO={};
 function monIcon(name,e){if(MICO[name])return MICO[name];const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');if(!drawMon(x,name,0)){x.font='64px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e||'?',48,52)}return MICO[name]=c.toDataURL()}
 function monSpr(m,fog,fr){const name=m.bn||bKey(m);return spr('mon:'+name+'|'+fr,fog,x=>{if(!drawMon(x,name,fr))emojiDraw(m.e,m.fly)(x)})}
@@ -1873,6 +1895,250 @@ function shareBox(){return`<textarea id="savecode" readonly style="height:70px;m
 function shareHTML(){const dd=S.daily||{},t=`Lantern Guild · daily ${dd.d} · ${PLANES[dd.pi||0].n} · ${dd.score} points (depth ${dd.fl}, ${dd.k} kills)`;
  return`<h2>Share your result</h2><textarea id="savecode" readonly style="height:80px">${esc(t)}</textarea><div class="foot"><button data-a="close">Close</button><button class="pri" data-a="copysave">Copy</button></div>`}
 
+/* ---------- Act II monster art ---------- */
+function aNew(x,f,p){const s=p.s||1,cx=48,A=f===2,b=f===1?1.5:0,k=p.kind,ec=p.eye||'#fff';
+ if(k==='shark'){const cy=52+b,col=p.col;aShd(x,26*s);
+  aP(x,[[cx+20*s,cy],[cx+36*s,cy-14*s+(f===1?3:0)],[cx+31*s,cy+1*s],[cx+36*s,cy+14*s-(f===1?3:0)]],shade(col,.85));
+  aP(x,[[cx-4*s,cy-10*s],[cx+5*s,cy-28*s],[cx+11*s,cy-10*s]],shade(col,.9));
+  aE(x,cx,cy,28*s,13*s,col);aE(x,cx-2*s,cy+6*s,22*s,5*s,p.belly||'#d8e0e0',0,true);
+  aP(x,[[cx-8*s,cy+8*s],[cx-2*s,cy+23*s],[cx+4*s,cy+9*s]],shade(col,.8));
+  x.strokeStyle=shade(col,.5);x.lineWidth=1;for(let i=0;i<3;i++){x.beginPath();x.moveTo(cx-10*s+i*3*s,cy-5*s);x.lineTo(cx-11*s+i*3*s,cy+4*s);x.stroke()}
+  x.fillStyle='#200808';x.beginPath();x.ellipse(cx-19*s,cy+4*s,8*s,A?6*s:2*s,0,0,7);x.fill();aTeeth(x,cx-19*s,cy+(A?0:2.5)*s,14*s,6,false);if(A)aTeeth(x,cx-19*s,cy+8*s,14*s,6,true);
+  aEye(x,cx-17*s,cy-4*s,1.8*s,ec);return}
+ if(k==='crab'){const gy=90,col=p.col;aShd(x,32*s);
+  for(const d of[-1,1])for(let i=0;i<3;i++){const kx=cx+d*(20+i*5)*s,ky=gy-22*s+i*4*s+(f===1&&i%2?2:0);aL(x,[[cx+d*12*s,gy-18*s],[kx,ky],[cx+d*(26+i*6)*s,gy-1]],3*s,shade(col,.8))}
+  aE(x,cx,gy-24*s,24*s,14*s,col);x.strokeStyle=shade(col,.55);x.lineWidth=1.2;x.beginPath();x.ellipse(cx,gy-26*s,16*s,8*s,0,Math.PI,0);x.stroke();
+  for(const d of[-1,1]){aL(x,[[cx+d*5*s,gy-34*s],[cx+d*6*s,gy-42*s]],1.6*s,col);aEye(x,cx+d*6*s,gy-43*s,1.8*s,ec)}
+  if(p.helm){aP(x,[[cx-11*s,gy-34*s],[cx+11*s,gy-34*s],[cx+8*s,gy-46*s],[cx,gy-50*s],[cx-8*s,gy-46*s]],p.helm,cx,gy-42*s,12*s);x.fillStyle='#0a0808';x.fillRect(cx-7*s,gy-41*s,14*s,2*s);aGlowLines(x,[[[cx-6*s,gy-40*s],[cx+6*s,gy-40*s]]],ec,1.4);aL(x,[[cx,gy-50*s],[cx+3*s,gy-60*s]],2.4*s,p.plume||'#c03030')}
+  for(const d of[-1,1]){const ax=cx+d*(A?22:30)*s,ay=gy-(A?52:40)*s;aL(x,[[cx+d*18*s,gy-28*s],[cx+d*26*s,gy-36*s],[ax,ay]],5*s,col);
+   aP(x,[[ax-d*4*s,ay+4*s],[ax+d*6*s,ay-9*s],[ax+d*11*s,ay-2*s],[ax+d*3*s,ay+1*s],[ax+d*11*s,ay+4*s],[ax+d*4*s,ay+9*s]],shade(col,1.1),ax,ay,10*s)}
+  if(p.shield){aE(x,cx,gy-21*s,9*s,8*s,p.shield);x.strokeStyle='#c9a24a';x.lineWidth=1.2;x.beginPath();x.ellipse(cx,gy-21*s,6*s,5*s,0,0,7);x.stroke()}
+  return}
+ if(k==='jelly'){const cy=34+b*2,col=p.col||'#7ae0ff';aShd(x,14*s);
+  x.save();x.globalCompositeOperation='lighter';glowC(x,cx,cy,30*s,hexA(col,.35));x.restore();
+  for(let i=-3;i<=3;i++){const w=(f===1?1:-1)*(i%2?3:-3);x.save();x.globalAlpha=.7;aL(x,[[cx+i*4*s,cy+10*s],[cx+i*5*s+w,cy+26*s],[cx+i*4*s-w,cy+40*s],[cx+i*5*s,cy+(A?44:54)*s]],1.6*s,shade(col,.9));x.restore()}
+  x.save();x.globalAlpha=.85;aP(x,[[cx-20*s,cy+10*s],[cx-18*s,cy-4*s],[cx-8*s,cy-16*s],[cx+8*s,cy-16*s],[cx+18*s,cy-4*s],[cx+20*s,cy+10*s],[cx+10*s,cy+7*s],[cx,cy+11*s],[cx-10*s,cy+7*s]],col,cx,cy-4*s,22*s);x.restore();
+  x.save();x.globalCompositeOperation='lighter';glowC(x,cx,cy-2*s,9*s,'rgba(255,250,220,.9)');x.restore();
+  aEye(x,cx-5*s,cy,1.5*s,ec);aEye(x,cx+5*s,cy,1.5*s,ec);return}
+ if(k==='crystal'){const cy=46+b,col=p.col||'#a8e0ff';aShd(x,18*s);
+  x.save();x.globalCompositeOperation='lighter';glowC(x,cx,cy,32*s,hexA(col,.3));x.restore();
+  for(const[a,bb,w,h]of[[0,-30,8,22],[-15,-14,6,16],[15,-12,6,16],[-23,6,5,12],[23,8,5,12],[-9,20,6,14],[9,22,6,14]]){const ox=a*s*(A?1.25:1),oy=bb*s*(A?1.15:1)+(f===1?Math.sin(a)*2:0);aP(x,[[cx+ox,cy+oy-h*s*.6],[cx+ox+w*s*.6,cy+oy],[cx+ox,cy+oy+h*s*.5],[cx+ox-w*s*.6,cy+oy]],col,cx+ox,cy+oy,h*s)}
+  aP(x,[[cx,cy-16*s],[cx+11*s,cy],[cx,cy+16*s],[cx-11*s,cy]],shade(col,1.2),cx,cy,16*s);
+  aEye(x,cx-4*s,cy-2*s,1.9*s,ec);aEye(x,cx+4*s,cy-2*s,1.9*s,ec);
+  aGlowLines(x,[[[cx-6*s,cy-10*s],[cx,cy-5*s],[cx+5*s,cy-11*s]]],'#ffffff',1);return}
+ if(k==='spool'){const gy=90,col=p.col||'#b8a0c8';aShd(x,28*s);
+  for(const d of[-1,1])aL(x,[[cx+d*8*s,gy-24*s],[cx+d*11*s,gy-3]],8*s,shade(col,.8));
+  aE(x,cx,gy-21*s+b,14*s,4*s,'#6b4426');
+  aE(x,cx,gy-43*s+b,20*s,21*s,col);x.strokeStyle=shade(col,.6);x.lineWidth=1.1;for(let i=-4;i<=4;i++){const yy=gy-43*s+b+i*4*s,w=19*s*Math.sqrt(Math.max(0,1-(i/5.2)**2));x.beginPath();x.moveTo(cx-w,yy);x.quadraticCurveTo(cx,yy+2*s,cx+w,yy-1*s);x.stroke()}
+  aE(x,cx,gy-65*s+b,14*s,4*s,'#6b4426');
+  for(const d of[-1,1]){const hx=cx+d*(A?18:28)*s,hy=A?gy-68*s:gy-34*s;aL(x,[[cx+d*18*s,gy-50*s],[hx,hy]],7*s,col);aE(x,hx,hy,6*s,6*s,shade(col,1.1))}
+  x.strokeStyle=hexA(p.thr||'#f0d8ff',.8);x.lineWidth=1;for(let i=0;i<4;i++){x.beginPath();x.moveTo(cx-10*s+i*7*s,gy-30*s);x.quadraticCurveTo(cx-14*s+i*9*s,gy-14*s,cx-8*s+i*6*s+(f===1?3:0),gy-4*s);x.stroke()}
+  aE(x,cx,gy-74*s+b,8*s,7*s,shade(col,1.15));aEye(x,cx-3*s,gy-75*s+b,1.7*s,ec);aEye(x,cx+3*s,gy-75*s+b,1.7*s,ec);return}
+ if(k==='moth'){const cy=42+b,col=p.col||'#b8a898',up=f===1?-5:A?-9:0;aShd(x,14*s);
+  for(const d of[-1,1]){aP(x,[[cx+d*4*s,cy-2*s],[cx+d*30*s,cy-24*s+up],[cx+d*38*s,cy-6*s+up],[cx+d*22*s,cy+6*s]],col,cx+d*22*s,cy-8*s,24*s);
+   aP(x,[[cx+d*4*s,cy+4*s],[cx+d*24*s,cy+10*s],[cx+d*20*s,cy+26*s],[cx+d*6*s,cy+14*s]],shade(col,.85),cx+d*14*s,cy+12*s,16*s);
+   aE(x,cx+d*22*s,cy-10*s+up*.6,5*s,5*s,'#3a2a2a',0,true);aEye(x,cx+d*22*s,cy-10*s+up*.6,2*s,p.spot||'#ffcf60')}
+  aE(x,cx,cy+4*s,5*s,14*s,shade(col,.7));aE(x,cx,cy-10*s,5*s,5*s,shade(col,.8));
+  for(const d of[-1,1])aL(x,[[cx+d*2*s,cy-14*s],[cx+d*8*s,cy-24*s],[cx+d*12*s,cy-22*s]],1.2,shade(col,.6));
+  aEye(x,cx-2.5*s,cy-10*s,1.4*s,ec);aEye(x,cx+2.5*s,cy-10*s,1.4*s,ec);
+  x.save();x.globalCompositeOperation='lighter';x.fillStyle='rgba(255,230,200,.6)';for(let i=0;i<7;i++)x.fillRect(cx+((i*17)%50-25)*s,cy+20*s+((i*11)%20)*s-b*3,1.5,1.5);x.restore();return}
+ if(k==='shears'){const cy=44+b,o=A?.05:f===1?.35:.5;aShd(x,12*s);
+  x.save();x.globalCompositeOperation='lighter';glowC(x,cx,cy,26*s,'rgba(240,216,255,.35)');x.restore();
+  for(const d of[-1,1]){const a=-Math.PI/2+d*o,tx=cx+Math.cos(a)*38*s,ty=cy+10*s+Math.sin(a)*38*s;
+   const ha=a+Math.PI,hx=cx+Math.cos(ha)*14*s,hy=cy+10*s+Math.sin(ha)*14*s;x.strokeStyle=OUTL;x.lineWidth=5*s;x.beginPath();x.arc(hx,hy+4*s,6*s,0,7);x.stroke();x.strokeStyle=p.col||'#c9a24a';x.lineWidth=3*s;x.stroke();
+   aP(x,[[cx-d*4*s,cy+13*s],[tx,ty],[cx+d*8*s,cy+4*s]],p.blade||'#d8dce4',cx,cy,30*s)}
+  aE(x,cx,cy+10*s,3.2*s,3.2*s,'#c9a24a');aEye(x,cx,cy+10*s,1.4*s,ec);
+  if(A){x.save();x.globalCompositeOperation='lighter';glowC(x,cx,cy-24*s,10*s,'rgba(255,255,255,.8)');x.restore()}return}
+ if(k==='weaver'){x.save();x.globalCompositeOperation='lighter';glowC(x,cx,40,46*s,'rgba(240,216,255,.32)');x.restore();
+  x.strokeStyle='rgba(240,216,255,.55)';x.lineWidth=.8;for(let i=0;i<9;i++){x.beginPath();x.moveTo(6+i*10.5,0);x.lineTo(cx+(i-4)*3*s,30+(f===1?2:0));x.stroke()}
+  for(const d of[-1,1])for(let i=0;i<3;i++){const sy=40+i*7,ex=cx+d*(30+i*5)*s*(A?1.1:1),ey=sy-16*s+i*12*s+(f===1?(i%2?2:-2):0);aL(x,[[cx+d*8*s,sy],[cx+d*(20+i*4)*s,sy-12*s+i*6*s],[ex,ey]],2*s,p.arm||'#2a2030');x.strokeStyle='rgba(240,216,255,.75)';x.lineWidth=.7;x.beginPath();x.moveTo(ex,ey);x.lineTo(ex+d*4*s,ey+26*s);x.stroke()}
+  aHum(x,f,Object.assign({},p,{head:'hood',legs:'robe',outfit:'robe'}));return}
+}
+Object.assign(MART,{
+ 'Drowned Chorister':['h',{col:'#7a9a94',outfit:'robe',ocol:'#24464c',trim:'#4fd0c8',head:'hood',hcol:'#1c3a40',eye:'#60fff0',item:'lantern',legs:'robe',ghost:1}],
+ 'Reef Shark':['n',{kind:'shark',col:'#5a7a8a',belly:'#d8e4e4',eye:'#ffe060'}],
+ 'Kelp Horror':['g',{kind:'tree',col:'#24483a',leaf:'#2f7a5a',eye:'#c0ff60',s:1}],
+ 'Siren':['h',{col:'#a8d8d0',head:'lady',hair:'#2a8a7a',outfit:'none',legs:'float',ocol:'#5ab0a8',eye:'#ffe0a0',item:'claws',tail:1}],
+ 'Crab Knight':['n',{kind:'crab',col:'#b0442a',helm:'#8a96a4',plume:'#4fd0c8',shield:'#2a5a6a',eye:'#ffe040'}],
+ 'Harpoon Deep-One':['h',{col:'#4a7a6a',head:'fish',fin:'#2f5a4a',outfit:'rags',ocol:'#2a3a34',item:'harpoon',eye:'#e0ff80'}],
+ 'Lantern Jelly':['n',{kind:'jelly',col:'#6ae0ff',eye:'#ffffff'}],
+ 'The Tide-Mother':['h',{s:1.08,col:'#8ac0b8',head:'lady',hair:'#0f4a4a',outfit:'robe',ocol:'#0f3a44',trim:'#4fd0c8',legs:'robe',item:'staff',orb:'#80fff0',eye:'#80fff0',cape:'#0a2a33',rim:'#4fd0c8'}],
+ 'Frost Wolf':['q',{s:.9,col:'#c8d4e0',belly:'#f0f4f8',ears:'point',tail:'bushy',eye:'#60d0ff',hw:1.1}],
+ 'Ice Wight':['h',{bones:1,col:'#c8e0f0',head:'skull',eye:'#80e0ff',item:'sword',cloak:'#3a5a7a',w:12,blade:'#bfefff'}],
+ 'Yeti':['h',{s:1,fat:1,col:'#e8eef4',head:'ogre',outfit:'none',item:'claws',eye:'#60a0ff',hr:8}],
+ 'Rime Archer':['h',{col:'#c0d8e8',head:'elf',hair:'#e0f0ff',outfit:'leather',ocol:'#4a6a8a',item:'bow',eye:'#80e0ff',boot:'#2a3a4a'}],
+ 'Frost Giant':['g',{col:'#7aa0c0',eye:'#e0f8ff',s:1.05}],
+ 'Ice Elemental':['n',{kind:'crystal',col:'#a8e0ff',eye:'#ffffff'}],
+ 'Snow Wraith':['h',{legs:'float',col:'#e8f4ff',outfit:'robe',ocol:'#a8c8e0',head:'hood',hcol:'#8ab0d0',eye:'#60d0ff',ghost:1,item:'claws'}],
+ 'The Winter Margrave':['h',{s:1.05,col:'#d0e4f0',head:'regent',outfit:'armor',ocol:'#8ab0d0',cape:'#2a4a6a',item:'sword',blade:'#bfefff',eye:'#60e0ff',rim:'#aee8ff',hand:'#d0e4f0'}],
+ 'Imp Notary':['h',{s:.62,col:'#a03020',head:'imp',eye:'#ffe040',wings:'bat',wcol:'#3a0a08',item:'dagger',outfit:'robe',ocol:'#2a1a1a',tail:1}],
+ 'Hellhound':['q',{s:.9,col:'#3a1a14',belly:'#7a2a1a',ears:'point',tail:'thin',eye:'#ff6020',hw:1.1}],
+ 'Chain Devil':['h',{col:'#8a3a2a',head:'imp',outfit:'armor',ocol:'#4a4a50',item:'claws',eye:'#ff8040'}],
+ 'Barbed Devil':['h',{s:.95,col:'#b04030',head:'imp',outfit:'none',item:'claws',tail:1,eye:'#ffe040'}],
+ 'Hellfire Musketeer':['h',{col:'#c06040',head:'helm',ocol:'#3a2a2a',outfit:'armor',item:'musket',eye:'#ff8030',cape:'#5a1a10'}],
+ 'Brass Juggernaut':['g',{kind:'iron',col:'#a8803e',eye:'#ff5020',s:1.05}],
+ 'Silver-Tongue':['h',{col:'#e0a0a0',head:'lady',hair:'#2a0a10',outfit:'robe',ocol:'#5a0a1a',trim:'#c9a24a',legs:'robe',wings:'bat',wcol:'#3a0a14',eye:'#ff4060',item:'dagger'}],
+ 'Archduke Malphas':['h',{s:1.12,col:'#8a1a10',head:'imp',outfit:'armor',ocol:'#2a1a1a',trim:'#c9a24a',cape:'#5a0a0a',wings:'bat',wcol:'#2a0808',item:'sword',blade:'#ffb040',eye:'#ffe040',rim:'#ff5a3a'}],
+ 'Spindle Spider':['a',{col:'#d8d0e0',mark:'#c060ff',eye:'#ff60c0',s:.9}],
+ 'Thread Golem':['n',{kind:'spool',col:'#b8a0c8',eye:'#f0d8ff'}],
+ 'Ashen Moth':['n',{kind:'moth',col:'#b8a898',eye:'#ffe0a0'}],
+ 'The Unwoven':['h',{col:'#d8d0e0',ocol:'#d8d0e0',head:'shadow',rim:'#f0d8ff',outfit:'none',legs:'float',ghost:1,item:'sword',eye:'#f0d8ff'}],
+ 'Loomwarden':['h',{col:'#3a3040',head:'helm',ocol:'#c8c0d0',outfit:'armor',item:'shield',shield:'#8a60c0',eye:'#f0d8ff',cape:'#3a2a5a'}],
+ 'Needle Hurler':['h',{col:'#b0a0c0',head:'hood',hcol:'#4a3a5a',outfit:'robe',ocol:'#2a2034',legs:'robe',item:'bow',eye:'#f0d8ff'}],
+ 'Fate Shears':['n',{kind:'shears',col:'#c9a24a',blade:'#e0e4ec',eye:'#f0d8ff'}],
+ 'The Weaver':['n',{kind:'weaver',s:1.05,col:'#d8d0e0',hcol:'#3a2a4a',ocol:'#2a2034',trim:'#f0d8ff',cape:'#1a1424',eye:'#f0d8ff',item:'lantern',rim:'#f0d8ff',arm:'#2a2030'}]});
+/* new material icons */
+function matIcon2(x,m){
+ if(m===6){x.fillStyle='#c8a070';x.beginPath();x.moveTo(-18,10);x.quadraticCurveTo(0,-20,18,10);x.quadraticCurveTo(0,18,-18,10);x.fill();const g=x.createRadialGradient(-3,-1,1,0,2,10);g.addColorStop(0,'#ffffff');g.addColorStop(.6,'#b8d8e0');g.addColorStop(1,'#406070');x.fillStyle=g;x.beginPath();x.arc(0,2,9,0,7);x.fill()}
+ else if(m===7){x.save();x.globalCompositeOperation='lighter';glowC(x,0,0,22,'rgba(170,230,255,.45)');x.restore();for(const[a,l]of[[0,20],[-.6,13],[.6,13]]){x.save();x.rotate(a);x.fillStyle='#d8f2ff';x.beginPath();x.moveTo(0,-l);x.lineTo(5,0);x.lineTo(0,10);x.lineTo(-5,0);x.closePath();x.fill();x.strokeStyle='#6ab0d8';x.lineWidth=1;x.stroke();x.restore()}}
+ else if(m===8){x.save();x.globalCompositeOperation='lighter';glowC(x,0,4,22,'rgba(255,120,30,.5)');x.restore();x.fillStyle='#e0b020';x.beginPath();x.moveTo(-16,12);x.lineTo(-12,-6);x.lineTo(-2,-14);x.lineTo(12,-8);x.lineTo(16,8);x.lineTo(4,16);x.closePath();x.fill();x.fillStyle='#ff6a20';x.beginPath();x.arc(-4,0,3,0,7);x.arc(6,4,2.5,0,7);x.fill()}
+ else{x.fillStyle='#6b4426';x.fillRect(-14,-16,28,5);x.fillRect(-14,11,28,5);const g=x.createLinearGradient(-12,0,12,0);g.addColorStop(0,'#a080c0');g.addColorStop(.5,'#f0d8ff');g.addColorStop(1,'#a080c0');x.fillStyle=g;x.fillRect(-11,-11,22,22);x.strokeStyle='rgba(90,60,120,.6)';x.lineWidth=1;for(let y=-9;y<11;y+=3){x.beginPath();x.moveTo(-11,y);x.lineTo(11,y+1.5);x.stroke()}x.strokeStyle='#f0d8ff';x.beginPath();x.moveTo(11,6);x.quadraticCurveTo(20,10,16,20);x.stroke()}}
+
+/* ---------- Act II: the Threadbare Planes ---------- */
+const planeOpen=i=>i<S.planes||(i===5&&!!S.won);
+Object.assign(PLANES[6],{ceil:'drip',amb:[.04,.1,.12],props:['urn','candles','crystal']});
+Object.assign(PLANES[7],{ceil:'frost',amb:[.12,.14,.18],props:['crystal','bones','urn']});
+Object.assign(PLANES[8],{ceil:'rock',amb:[.18,.05,.03],props:['brazier','obsidian','candles']});
+Object.assign(PLANES[9],{ceil:'weave',amb:[.1,.08,.13],props:['lamp','crystal','candles']});
+AMB.push({n:30,col:'160,240,235',vx:[-3,3],vy:[-18,-6],s:1.3,a:.55,rise:1},{n:40,col:'235,245,255',vx:[-6,6],vy:[10,22],s:1.4,a:.75,fall:1},{n:46,col:'255,80,30',vx:[-6,6],vy:[-34,-12],s:1.4,a:.9,rise:1},{n:28,col:'240,216,255',vx:[-8,8],vy:[-4,4],s:1.2,a:.7,blink:1});
+Object.assign(TRACKS,{
+ p6:{bpm:50,root:47,scale:[0,2,3,5,7,9,10],prog:[[0,2,4],[3,5,0],[5,0,2],[4,6,1],[0,2,4],[6,1,3],[3,5,0],[4,6,1]],lead:'bell',arp:null,pad:'choir',drum:0,bell:1,feel:'void'},
+ p7:{bpm:62,root:49,scale:[0,2,3,5,7,8,10],prog:[[0,2,4],[5,0,2],[2,4,6],[6,1,3]],lead:'bell',arp:'pluck',pad:'pad',drum:0,bell:1,feel:'crypt'},
+ p8:{bpm:96,root:45,scale:[0,1,4,5,7,8,10],prog:[[0,2,4],[1,3,5],[0,2,4],[6,1,3],[0,2,4],[1,3,5],[5,0,2],[4,6,1]],lead:'pluck',arp:'pluck',pad:'pad',drum:2,feel:'ember'},
+ p9:{bpm:58,root:52,scale:[0,2,4,6,7,9,11],prog:[[0,2,4],[1,3,5],[5,0,2],[4,6,1],[0,2,4],[2,4,6],[1,3,5],[4,6,1]],lead:'flute',arp:'pluck',pad:'choir',drum:0,bell:1,feel:'sky'}});
+MATS.push('Abyssal Pearl','Rime Shard','Brimstone','Fate-Silk');
+UNIQ.push(
+ {n:'Tidecaller',k:'w',wt:'polearm',bn:'Lantern Halberd',d:[12,20],il:19,u:'leech',ud:'Heals you for 25% of damage dealt.'},
+ {n:'Hoarfang',k:'w',wt:'dagger',bn:'Kris of Whispers',d:[8,13],il:22,u:'stun',ud:'Hits may stagger foes.',b:{crit:10}},
+ {n:"Malphas's Due",k:'w',wt:'firearm',bn:'Dragon Musket',d:[18,30],il:25,u:'burn',ud:'Shots may set foes alight.'},
+ {n:'The Last Thread',k:'t',il:28,u:'phoenix',b:{vit:3,str:2},ud:'Once per expedition, cheat death.'});
+
+/* textures */
+function wallT2(T,k,c){
+ if(k==='coral'){blocks(T,c,32,16,{grime:1,tint:[c[0]*.8,c[1]*1.05,c[2]*1.1]});
+  for(let i=0;i<60;i++)circF(T,R(0,63),R(0,63),R(0,1),[200,196,170],.8);
+  for(let b=0;b<3;b++){let x=R(4,59),y=63;const col=pick([[230,110,120],[240,150,90],[200,90,170]]);for(let s=0;s<22;s++){sp(T,x,y,col,nz());sp(T,x+1,y,col,.8);if(Math.random()<.2){let bx=x,by=y;for(let t=0;t<6;t++){bx+=pick([-1,1]);by--;sp(T,bx,by,col,nz())}}x+=R(-1,1);y--}}
+  for(let i=0;i<14;i++)sp(T,R(0,63),R(0,63),[90,255,230],1,200);walk(T,[30,60,64],3,16)}
+ else if(k==='ice'){blocks(T,c,32,32,{seed:7});each((x,y)=>{const i=(y*TS+x)*4,v=.14*Math.sin((x+y*.3)*.35)+.08*hsh(x,y>>3);T[i]=clamp(T[i]*(1+v),0,255);T[i+1]=clamp(T[i+1]*(1+v),0,255);T[i+2]=clamp(T[i+2]*(1+v*1.2),0,255)});
+  walk(T,[235,248,255],5,22);for(let i=0;i<12;i++)sp(T,R(0,63),R(0,63),[240,250,255],1,230);for(let x=0;x<TS;x+=R(3,7)){const h=R(2,8);for(let y=0;y<h;y++){sp(T,x,y,[220,240,255],1-y/h*.3);sp(T,x+1,y,[200,228,250],.9-y/h*.3)}}}
+ else if(k==='hell'){blocks(T,c,32,16,{lava:1});each((x,y)=>{const lx=x&31,ly=y&15;if((lx===8||lx===24)&&ly>3&&ly<13)sp(T,x,y,[220,170,70],1);if(ly===8&&lx>8&&lx<24&&(lx&1))sp(T,x,y,[200,150,60],.9)});walk(T,[255,70,20],3,12,230)}
+ else{each((x,y)=>{const over=((x>>2)&1)^((y>>2)&1),lx=x&3,ly=y&3,edge=over?(ly===0||ly===3):(lx===0||lx===3),col=over?c:[c[0]*.75,c[1]*.7,c[2]*.9];sp(T,x,y,col,(edge?.6:1)*(.85+.3*hsh(x>>2,y>>2))*nz())});
+  for(let i=0;i<4;i++){const y0=R(4,60);for(let x=0;x<TS;x++)sp(T,x,y0+Math.round(Math.sin(x/6+i)*2),[240,216,255],1,140)}for(let i=0;i<10;i++)sp(T,R(0,63),R(0,63),[255,240,255],1,255)}}
+function floorT2(T,k,c){
+ if(k==='sand'){each((x,y)=>{const r=Math.sin(y*.55+Math.sin(x*.18)*2.2);sp(T,x,y,c,(.8+Math.random()*.25)*(r>.75?.82:r<-.85?1.08:1))});for(let i=0;i<5;i++){const x=R(4,59),y=R(4,59);circF(T,x,y,2,[220,200,180],1);sp(T,x,y,[160,120,110],1)}for(let i=0;i<10;i++)sp(T,R(0,63),R(0,63),[90,255,230],1,170);return true}
+ if(k==='snow'){each((x,y)=>sp(T,x,y,c,.86+.12*hsh(x>>2,y>>2)+Math.random()*.06));for(let i=0;i<4;i++){const x=R(8,56),y=R(8,56);circF(T,x,y,2,[150,170,196],1);circF(T,x+5,y+7,2,[150,170,196],1)}for(let i=0;i<22;i++)sp(T,R(0,63),R(0,63),[255,255,255],1,200);return true}
+ if(k==='tile'){each((x,y)=>{const ch=((x>>4)^(y>>4))&1,lx=x&15,ly=y&15;if(lx===0||ly===0){sp(T,x,y,[200,150,60],.95);return}sp(T,x,y,ch?c:[30,14,12],(.85+.25*hsh(x>>1,y>>3))*nz())});walk(T,[255,80,20],2,10,180);return true}
+ if(k==='weave'){each((x,y)=>{const over=((x>>3)&1)^((y>>3)&1),lx=x&7,ly=y&7,edge=over?(ly===0||ly===7):(lx===0||lx===7);sp(T,x,y,over?c:[c[0]*.7,c[1]*.65,c[2]*.85],(edge?.55:1)*nz())});for(let i=0;i<3;i++){const x0=R(4,60);for(let y=0;y<TS;y++)sp(T,x0+Math.round(Math.sin(y/7+i)*2),y,[240,216,255],1,120)}return true}
+ return false}
+function ceilT2(T,k,c){
+ if(k==='drip'){each((x,y)=>{const v=Math.sin(x*.3+Math.sin(y*.2)*2)+Math.sin(y*.25+Math.sin(x*.15)*2);if(Math.abs(v)<.07)sp(T,x,y,[80,170,165],.8,60);else sp(T,x,y,c,(.6+hsh(x>>2,y>>2)*.5)*nz())});return true}
+ if(k==='frost'){each((x,y)=>sp(T,x,y,c,(.6+hsh(x>>2,y>>2)*.5)*nz()));walk(T,[200,230,255],4,20);for(let i=0;i<16;i++)sp(T,R(0,63),R(0,63),[230,245,255],1,220);return true}
+ if(k==='weave'){each((x,y)=>{const over=((x>>2)&1)^((y>>2)&1);sp(T,x,y,over?c:[c[0]*.6,c[1]*.6,c[2]*.8],nz())});for(let i=0;i<3;i++){const y0=R(4,60);for(let x=0;x<TS;x++)sp(T,x,y0+Math.round(Math.sin(x/5+i)*3),[240,216,255],1,150)}return true}
+ return false}
+function detailV2(T,pi){
+ if(pi===6){aBellT(T);for(let i=0;i<8;i++)sp(T,R(16,48),R(8,56),[90,255,230],1,220)}
+ else if(pi===7){for(let a=0;a<6;a++){const an=a/6*Math.PI*2;for(let r=0;r<13;r++){sp(T,32+Math.cos(an)*r,30+Math.sin(an)*r,[220,245,255],1,230);if(r===7||r===10)for(const d of[-1,1])for(let q=1;q<4;q++)sp(T,32+Math.cos(an)*r+Math.cos(an+d*.9)*q,30+Math.sin(an)*r+Math.sin(an+d*.9)*q,[220,245,255],1,200)}}}
+ else if(pi===8){for(let a=0;a<80;a++){const an=a/80*Math.PI*2;sp(T,32+Math.cos(an)*12,30+Math.sin(an)*12,[230,180,70],1,230);sp(T,32+Math.cos(an)*9,30+Math.sin(an)*9,[200,40,20],1,200)}for(const d of[-1,1])for(let t=0;t<10;t++)sp(T,32+d*(6+t*.6),20-t,[230,180,70],1,230);rectF(T,30,26,4,9,[255,90,30],1,240)}
+ else{circF(T,32,30,10,[120,90,140],1);for(let y=21;y<40;y+=2)for(let x=-9;x<=9;x++)if(x*x+(y-30)*(y-30)<=100)sp(T,32+x,y,[240,216,255],1,180);for(let y=0;y<20;y++)sp(T,32+Math.round(Math.sin(y/3)*2),y,[240,216,255],1,220)}}
+function aBellT(T){for(let y=16;y<44;y++){const w=Math.round(6+(y-16)*.38+(y>38?(y-38)*1.2:0));for(let x=-w;x<=w;x++)sp(T,32+x,y,[70,130,120],(x<-w+2||x>w-2?.7:1)*(.85+.25*(x/w+1)/2))}rectF(T,30,12,4,4,[60,110,100],1);circF(T,32,46,3,[50,90,84],1)}
+
+/* story */
+CHAPTERS[5]={t:'VI · The Echo in the Rift',w:'Aldis is home, and still she will not wake. Above the Rift the sky is cracked, and something wearing her face walks the broken halls. Echoes do not make themselves. Break it, and bring me whatever it carries.',o:'Break the Echo of Aldis at depth 3 of the Lanternfall Rift.'};
+CHAPTERS.push(
+ {t:'VII · The Drowned Choir',w:"The Echo's sigil is a knot of silver thread, and it hums when you hold it to the light. It leads down, into black water, to a city with our streets and our bells. Low Vessmoor. The records say it never existed.",o:'Silence the Tide-Mother at depth 3 of the Drowned Choir.'},
+ {t:"VIII · Winter's Ledger",w:'Aldis woke last night long enough to say one word: Margrave. The thread runs cold from here, up into a spire of ice where time has stopped. Whatever is written there is written about us.',o:'Topple the Winter Margrave at depth 3 of the Frostspire.'},
+ {t:'IX · The Gilded Pit',w:"The Margrave's ledger lists every soul this guild ever lost, and beside each one, a price. Someone sold them. The ink smells of brimstone. Go and find out who signed.",o:'Break Archduke Malphas at depth 3 of the Gilded Pit.'},
+ {t:'X · The Weaver',w:'Malphas sold a pair of shears three hundred years ago to the first Lanternbearer, Oswin Hale. He meant to stitch every plane into one safe world. We struck his name from our records. He has been unpicking the planes ever since. Cut the last thread.',o:'Face the Weaver at depth 3 of the Threadbare Loom.'},
+ {t:'Epilogue · The Last Thread',w:"The planes are knotted fast. Aldis is awake and arguing with the cooks, which is how I know she is well. Hale's lantern hangs beside hers now. The Deep is as deep as it ever was, and this guild is as foolish.",o:'The story is told. Push ever deeper; the Deep Wardens are waiting.'});
+PINTRO.push('Black water closes over your head and you can still breathe, which is somehow worse. A drowned city stands on the seabed with your city\'s streets and your city\'s bells, and the bells are ringing.',
+ 'The cold here does not bite; it waits. Snow hangs in the air without falling. Somewhere above, a quill scratches in a book of ice, counting.',
+ 'Gold everywhere: gold floors, gold chains, gold teeth. The devils of the Pit bow politely as you pass, and mark something down. Every courtesy here has a price.',
+ 'Beyond the last plane, threads as wide as rivers run off into the dark, and every one of them is a world. At the centre a great loom clacks, patient as a heartbeat. Someone is still working at it.');
+BOSSLINE.push('"Hush now, little lantern. Sing with us. The water is so quiet once you stop fighting it."','"Your account is overdue. I have frozen better heroes than you for less."','"Ah, a customer! Everything here is for sale, little Lanternbearer. Especially you."','"You carry a lantern. Good. Then you understand: the cloth is rotten. Help me weave it again."');
+PHASE2.push("The Tide-Mother's hymn rises to a scream and the drowned choir answers!",'The Margrave tears a page from his ledger and the cold doubles!','Malphas sheds his golden mask; beneath it there is only fire!','The Weaver unpicks his own sleeves and a hundred threaded hands reach for you!');
+Object.assign(PAGES,{
+ p50:['A torn page, very old','Three hundred souls swore to the lantern tonight. I have never been so proud, or so afraid of what lies past the gates. — O.H.'],
+ p51:['Hale, on the planes','Every plane is a thread, and every thread is fraying. Mend one and another snaps. There must be a better way than mending. — O.H.'],
+ p52:['A sketch of shears','A pair of shears, drawn with great care. Beneath it: "If the cloth is rotten, cut it, and weave again."'],
+ p60:['Low Vessmoor','We built a second city on the water for the guild families. It was beautiful. I am sorry. I needed the thread it was woven on. — O.H.'],
+ p61:['The Tide-Mother',"She was the harbourmaster's wife. She still sings the bell-hymn every night, so the drowned will know where home is."],
+ p62:['Bells','On still nights you can hear the bells of Low Vessmoor from the guild cellars. Nobody living remembers why.'],
+ b6:["The Tide-Mother's pearl",'Inside the pearl is a single frozen tear. Inside the tear, written very small, is the word "Margrave".'],
+ p70:['The ledger begins','The Margrave keeps the accounts. A thread pulled, a soul unspooled. I told myself the numbers were small. — O.H.'],
+ p71:['Frozen explorers','Seventeen guild explorers stand frozen in the Spire, still holding their arquebuses. I struck them from the records so that no one would come looking. — O.H.'],
+ p72:['Cold hands','Time does not pass in the Spire. I could stay here forever and never have to finish. It is the most tempting thing I have ever been offered. — O.H.'],
+ b7:["The Margrave's seal",'Every debt in the ledger is countersigned in gold and fire: Malphas, Archduke of the Gilded Pit.'],
+ p80:['The bargain','Malphas wanted only my name. I gave it gladly. I have not needed it since. — O.H.'],
+ p81:['Shears','The shears cut anything: cloth, rope, the line between one world and the next. They cannot cut regret. I asked. — O.H.'],
+ p82:['Interest','Every century the Archduke sends a bill, and every century I pay it in threads that are not mine. — O.H.'],
+ b8:['A receipt','"One pair of shears, received in full. Payment: one guild, in instalments." Signed, in a steady hand: Oswin Hale.'],
+ p90:['The Loom','From here I can see every plane at once, a great unfinished tapestry. Soon it will be one cloth, and nothing will ever fall through again.'],
+ p91:['Aldis','A woman with a lantern came through the Void today and held the Dark shut with her own light. Stubborn. She would have made a fine Lanternbearer.'],
+ p92:['The last entry','I have forgotten my own face. Perhaps that is the price of weaving. Perhaps it is a mercy.'],
+ b9:['The last thread',"Hale's final thread was his own. When it parted he looked up at your lantern, remembered his name, and was gone."]});
+const PAGE_TOTAL=Object.keys(PAGES).filter(k=>k!=='p00').length;
+Object.assign(BEST,{
+ 'Drowned Chorister':'It still carries the lantern it held the night the city sank, hoping someone will follow it home.',
+ 'Reef Shark':'It hunts the drowned streets like they were always its own.',
+ 'Kelp Horror':'A garden that learned to walk. It grows back faster than you can cut it.',
+ 'Siren':'Her song is beautiful, and every note of it is hungry.',
+ 'Crab Knight':'Sworn to a drowned order of knights. Its armour grew on it over the centuries.',
+ 'Harpoon Deep-One':'The fishers of Low Vessmoor, changed by three hundred years under the sea.',
+ 'Lantern Jelly':'Pretty as a paper lantern, and its sting rots the blood.',
+ 'The Tide-Mother':'The harbourmaster\'s wife, who sang her city to sleep and never stopped singing.',
+ 'Frost Wolf':'It runs in packs that hunt in perfect silence across snow that never melts.',
+ 'Ice Wight':'A guild explorer frozen mid-stride, and woken by something colder than the ice.',
+ 'Yeti':'Huge, shaggy and surprisingly quick. It hits like a falling cornice.',
+ 'Rime Archer':'Its arrows are icicles, and it never seems to run out.',
+ 'Frost Giant':'Old as the Spire. It grows angrier the more it bleeds.',
+ 'Ice Elemental':'Winter given a will. Cracks in it close as fast as you make them.',
+ 'Snow Wraith':'A breath of cold that remembers being a person.',
+ 'The Winter Margrave':'Keeper of the ledger of the lost. He has frozen every debt in place, including his own.',
+ 'Imp Notary':'It witnesses every contract in the Pit and drains a fee from each.',
+ 'Hellhound':'Its breath is a forge-draught and its bite leaves burns.',
+ 'Chain Devil':'It wears the chains of everyone who ever owed the Pit money.',
+ 'Barbed Devil':'All spikes and temper, and the closer to death it gets, the worse it fights.',
+ 'Hellfire Musketeer':'The Archduke\'s honour guard, armed with muskets that fire brimstone.',
+ 'Brass Juggernaut':'A furnace on legs, built to trample debtors flat.',
+ 'Silver-Tongue':'She will offer you anything you want. The price is always more than you have.',
+ 'Archduke Malphas':'Lord of the Gilded Pit, who sold the shears and has been collecting ever since.',
+ 'Spindle Spider':'It spins the thread the Loom weaves with, and does not care what it was before.',
+ 'Thread Golem':'Every strand wound into it was once part of somewhere.',
+ 'Ashen Moth':'It eats what the Loom leaves behind: memories, mostly.',
+ 'The Unwoven':'A hero halfway unpicked. It still remembers how to fight.',
+ 'Loomwarden':'The Weaver\'s guard, sworn to protect the work until it is finished.',
+ 'Needle Hurler':'It throws silver needles that stitch flesh to flesh.',
+ 'Fate Shears':'Part of the pair Malphas sold. They are still cutting.',
+ 'The Weaver':'Oswin Hale, the first Lanternbearer. He meant to save every world, and nearly unmade them all.'});
+ACH.push(
+ ['warden1','Wardenbreaker','Slay a Deep Warden.',3,'the Wardenbreaker',()=>(S.st.wardens||0)>=1],
+ ['abyss','Into the Abyss','Reach depth 9 of any plane.',4,'the Abyssal',()=>(S.st.maxfl||0)>=9],
+ ['mastery','Grandmaster','Learn three masteries with one hero.',5,'the Grandmaster',()=>!!H&&(H.mast||[]).length>=3],
+ ['act2','The Last Thread','Defeat the Weaver and bring his sigil home.',8,'the Unbound',()=>!!S.won2]);
+
+/* Deep Wardens */
+const WTITLE=['Deepwarden','Abyss-Lord','Elder Warden','Ancient Warden','Sovereign of the Deep'];
+function mkWarden(mk,P,x,y,fl){const def=pick(P.mobs),m=mk(def,x,y,0,1),t=Math.min(WTITLE.length-1,Math.floor(fl/3)-2);
+ m.n=WTITLE[t]+' '+def[0];m.warden=1;m.hp=m.mx=Math.round(m.mx*2.6);m.atk=Math.round(m.atk/1.3*1.1*10)/10;m.def+=2;m.xp=Math.round(m.xp*2.5);m.sc=1.12;applyAfx(m);return m}
+function wardenSpoils(m,dl){LOOT.push(mkItem(dl+2,null,.3),mkItem(dl+2,null,.2));if(Math.random()<.3)LOOT.push(mkUnique(dl));LOOT.push(mat(RUN.pi,3));RUN.shards+=2;S.st.wardens=(S.st.wardens||0)+1;log(`<b class="r3">The ${esc(m.n)} is broken.</b> Its hoard is yours, and the way down lies open.`)}
+
+/* masteries */
+const MAST={
+ iron:{n:'Ironblood',d:'+20% max HP.'},
+ keen:{n:"Killer's Eye",d:'+8% critical chance.'},
+ sage:{n:'Deep Reserves',d:'+6 max energy.'},
+ bulwark:{n:'Bulwark',d:'+4 armour.'},
+ thirst:{n:'Red Thirst',d:'+6% lifesteal.'},
+ sure:{n:'Sure Hand',d:'+8% to hit and +10% damage.'}};
+function needMast(){return !!H&&H.lv>=12&&(H.mast||[]).length<Math.min(3,Math.floor((H.lv-9)/3))}
+function mastAdj(h,o){const m=h.mast;if(!m||!m.length)return o;
+ if(m.includes('iron'))o.maxHP=Math.round(o.maxHP*1.2);if(m.includes('keen'))o.crit+=8;if(m.includes('sage'))o.maxEN+=6;if(m.includes('bulwark'))o.armor+=4;if(m.includes('thirst'))o.ls+=6;if(m.includes('sure')){o.hit+=8;o.mult*=1.1}return o}
+function mastCard(){const have=H.mast||[];return`<div class="card"><h3>Choose a mastery</h3><p class="small mute">Veterans earn a mastery at levels 12, 15 and 18. Each is permanent for this hero.</p>${Object.entries(MAST).filter(([k])=>!have.includes(k)).map(([k,m])=>`<button class="choice" data-a="mast" data-v="${k}"><b>${m.n}</b><br><span class="small">${m.d}</span></button>`).join('')}</div>`}
+
+/* act II story beats */
+function act2Intro(){return`<h2>The Silver Thread</h2><div class="prose"><p>The Echo's sigil is not a sigil at all. It is a knot of silver thread, warm as a held hand, and when you lift it to the guild lantern it pulls, gently, towards the floor.</p><p>Warden Ilse turns it over for a long time. "Echoes do not make themselves," she says. "Someone wove that thing out of her. And whoever it was is still pulling."</p><p>Beneath the guildhall, a gate nobody has opened in three hundred years begins to drip seawater.</p></div><div class="foot"><button class="pri" data-a="close">Follow the thread</button></div>`}
+function act2End(){return`<h2>The Last Thread</h2><div class="prose"><p>The Loom stops. For the first time in three hundred years, nothing in any plane is being unpicked.</p><p>The Weaver is only an old man now, threadbare and very tired. He looks at the lantern in your hand, says a name that might be his own, and comes apart like a cut seam.</p><p>You bring his lantern home. Aldis, awake at last, hangs it beside her own above the gate. "He lit the first one," she says. "He can keep an eye on the rest of us."</p><p>The planes are knotted fast. The Deep is not.</p></div><div class="foot"><button class="pri" data-a="close">The end. Truly, this time</button></div>`}
+
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
 function modal(m){Q.push(m);if(!modalOpen)nextModal()}
@@ -1888,8 +2154,11 @@ function sheetHTML(){if(!H)return'';const d=D(H),inDun=!!RUN;
  let h=`<div style="display:flex;gap:12px;align-items:flex-start"><canvas class="doll" width="160" height="200" style="width:112px;height:140px;border:1px solid #5a4a30;border-radius:4px;flex:none;box-shadow:0 2px 0 #000"></canvas><div style="flex:1"><h2>${esc(H.name)}</h2>${H.title?`<div class="small" style="color:#f0d79a;margin:-4px 0 4px">${esc(H.title)}</div>`:''}${titleSelect()}<p class="mute small">Level ${H.lv} ${className(H)} · ${esc(H.bg)} · XP ${H.xp}/${xpNext(H.lv)}</p><div class="bar xp"><i style="width:${H.xp/xpNext(H.lv)*100}%"></i></div><p class="small" style="margin-top:8px">HP ${Math.ceil(H.hp)}/${d.maxHP} · Armor ${d.armor}${d.blk?` · Block ${d.blk}%`:''}</p></div></div>`;
  if(H.lv>=3&&!H.path)h+=`<div class="card"><h3>Choose your path</h3><p class="small mute">A path locks your future, and grants its first ability and bonuses.</p>${Object.entries(PATHS).map(([k,p])=>`<button class="choice" data-a="path" data-v="${k}"><b>${p.n}</b> <span class="mute small">${bstr(p.b)}</span><br><span class="small">${p.d}</span><br><span class="small mute">Ability: ${AB[p.ab].n}. ${AB[p.ab].d}</span></button>`).join('')}</div>`;
  else if(H.lv>=6&&H.path&&!H.spec)h+=`<div class="card"><h3>Choose your specialisation</h3>${PATHS[H.path].sp.map(k=>{const s=SPECS[k];return`<button class="choice" data-a="spec" data-v="${k}"><b>${s.n}</b><br><span class="small">${AB[s.ab].n}: ${AB[s.ab].d}</span><br><span class="small mute">${s.p}</span><br><span class="small mute">Level 9: ${AB[s.cap].n}. ${AB[s.cap].d}</span></button>`}).join('')}</div>`;
+ else if(needMast())h+=mastCard();
  else if(!H.path)h+=`<p class="small mute">At level 3 you choose a path; at level 6 a specialisation.</p>`;
  else if(!H.spec)h+=`<p class="small mute">At level 6 you choose a ${PATHS[H.path].n} specialisation.</p>`;
+ if(H.mast&&H.mast.length&&!needMast())h+=`<p class="small"><b>Masteries:</b> ${H.mast.map(k=>MAST[k].n).join(', ')}${H.mast.length<3?` · next at level ${12+H.mast.length*3}`:''}</p>`;
+ else if(H.lv>=9&&!needMast()&&!(H.mast||[]).length)h+=`<p class="small mute">At level 12 you choose your first mastery.</p>`;
  h+=`<div class="card"><h3>Attributes${H.pts?` · <span style="color:#c8a8ff">${H.pts} to spend</span>`:''}</h3><div class="stats">
  ${['str','dex','int','vit'].map(k=>`<div><span>${{str:'Strength',dex:'Dexterity',int:'Intellect',vit:'Vitality'}[k]}</span><span><b>${d[k]}</b> ${H.pts?`<button data-a="stat" data-v="${k}">+</button>`:''}</span></div>`).join('')}
  <div><span>HP</span><b>${Math.ceil(H.hp)}/${d.maxHP}</b></div><div><span>Energy</span><b>${H.en}/${d.maxEN}</b></div>
@@ -1937,8 +2206,8 @@ function hallHTML(){const acc=PLANES[S.planes-1].acc;
  if(!S.offers&&!S.contract)genOffers();
  h+=`<h2 style="margin-top:16px">Contract board</h2>`+(S.contract?`<div class="card" style="border-left:4px solid #8ff0b0">${ctLine()}<p class="small gold">Reward: ${S.contract.g} gold${S.contract.sh?` · ${S.contract.sh}◆`:''}</p><button data-a="ctdrop">Abandon contract</button></div>`
   :`<p class="small mute">Take one contract. Complete it and extract to collect. If your hero dies, the contract is lost.</p>`+(S.offers||[]).map((c,i)=>`<div class="card"><p class="small" style="margin-top:0">${ctText(c)}</p><div class="row2" style="align-items:center"><span class="small gold">${c.g} gold${c.sh?` · ${c.sh}◆`:''}</span><button style="flex:none" data-a="ctake" data-v="${i}">Accept</button></div></div>`).join(''));
- h+=`<h2 style="margin-top:16px">The Gates</h2><p class="small mute">Find the return rune to extract and keep everything. Die, and your hero and all they carry are lost. Depth 3 of each plane holds its master; bring back its sigil to open the next gate.</p>`;
- h+=PLANES.map((p,i)=>{const open=i<S.planes||(i===5&&!!S.won);return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?'':' · sealed'}</div><p class="small">${open?p.d:i===5?'Sealed until the story is told.':`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
+ h+=`<h2 style="margin-top:16px">The Gates</h2><p class="small mute">Find the return rune to extract and keep everything. Die, and your hero and all they carry are lost. Depth 3 of each plane holds its master; bring back its sigil to open the next gate. Below that lies the Deep, where a Deep Warden guards every third depth.</p>`;
+ h+=PLANES.map((p,i)=>{const open=planeOpen(i),pd=(S.st.pdeep||{})[i];return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?(pd>3?` · deepest ${pd}`:''):' · sealed'}</div><p class="small">${open?p.d:i===5?'Sealed until the story is told.':`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
  h+=`<div class="card"><h3>Guild ledger</h3><div class="stats small"><div><span>Expeditions</span><b>${S.st.runs}</b></div><div><span>Extractions</span><b>${S.st.ext}</b></div><div><span>Fallen</span><b>${S.st.deaths}</b></div><div><span>Foes slain</span><b>${S.st.kills}</b></div></div></div>`;
  if(S.fallen.length)h+=`<div class="card"><h3>Wall of the Fallen</h3>${S.fallen.map(f=>`<p class="small"><b>${esc(f.n)}</b>, Lv ${f.lv} ${f.c}<br><span class="mute">${f.w}, by ${esc(f.by)}</span></p>`).join('')}</div>`;
  h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
@@ -1967,7 +2236,7 @@ function buildHTML(){return`<h2 style="margin-top:6px">Guild works</h2><p class=
 /* ---------- dungeon entry ---------- */
 function initDun(){for(const k in SPR)delete SPR[k];if(!RUN.wv)decorate(RUN);FOGD=RUN.mod==='dark'?4.2:7.5;TEX=buildTex(RUN.pi);buildLight();cam.x=RUN.px+.5;cam.y=RUN.py+.5;cam.a=dirA(RUN.dir);C=null;tw=null;busy=false;show('dun');initPT();
  $('#log').innerHTML=RUN.log.slice(-3).map(x=>`<div>${x}</div>`).join('');refreshDun();if(RUN.mod&&!RUN.modLog){RUN.modLog=1;log(MODT[RUN.mod])}setTimeout(()=>{if(RUN&&!C&&!modalOpen)checkEngage()},300)}
-function deploy(pi){if(!H||(pi>=S.planes&&!(pi===5&&S.won)))return;H.bless=null;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
+function deploy(pi){if(!H||!planeOpen(pi))return;H.bless=null;H.pouch=H.pouch||[];S.st.runs++;S.run=RUN=genFloor(pi,1);H.fx={};H.unl=false;const d=D(H);H.hp=d.maxHP;H.en=d.maxEN;
  RUN.log.push(`Through the gate: <b>${PLANES[pi].n}</b>. Find the return rune to come home.`);if(!S.seenP.includes(pi)){S.seenP.push(pi);setTimeout(()=>modal({render:()=>`<h2>${PLANES[pi].n}</h2><p class="quote">${PINTRO[pi]}</p><div class="foot"><button class="pri" data-a="close">Onward</button></div>`}),50)}if(S.contract&&S.contract.pi===pi)RUN.log.push(`Contract: ${ctText(S.contract)}`);save();initDun()}
 
 /* ---------- actions ---------- */
@@ -2034,6 +2303,7 @@ const A={
  music:()=>{S.mus=S.mus===false;if(S.mus===false)musStop();else musSync();upd()},
  stat:v=>{if(!H||H.pts<1)return;H.pts--;H.s[v]++;if(v==='vit')H.hp+=6;if(v==='int')H.en+=2;upd()},
  path:v=>{if(!H||H.path)return;H.path=v;for(const[k,n]of Object.entries(PATHS[v].b))H.s[k]+=n;const d=D(H);H.hp=Math.min(d.maxHP,H.hp+10);if(RUN)log(`You walk the path of the <b>${PATHS[v].n}</b>.`);upd()},
+ mast:v=>{if(!H||!needMast()||!MAST[v])return;H.mast=H.mast||[];if(H.mast.includes(v))return;H.mast.push(v);fixHP();if(RUN)log(`You master <b>${MAST[v].n}</b>.`);upd()},
  spec:v=>{if(!H||H.spec||H.lv<6)return;H.spec=v;if(RUN)log(`You become a <b>${SPECS[v].n}</b>.`);upd()},
  rename:()=>{const v=$('#gn').value.trim().slice(0,32);if(v)S.guild=v;upd()},
  help:()=>modal({render:helpHTML}),
@@ -2058,7 +2328,9 @@ function helpHTML(){return`<h2>The Lantern Guild</h2><p>You run a guild that sen
  <p><b>The story</b>: read the Chronicle in the Hall. Pages of Aldis Venn's journal turn up in chests; carry them home to read them.</p>
  <p><b>On your travels</b> you'll meet shrines (pray, if you dare), wandering traders who take your run gold, and rare unique items with special powers. Some depths are dark, haunted, infested or full of treasure.</p>
  <p><b>Contracts</b> on the guild board pay extra gold and shards. Specialists unlock a third, signature ability at level 9.</p>
- <p><b>Progress</b>: the master of each plane waits at depth 3. Extract with its sigil to open the next gate.</p>
+ <p><b>Progress</b>: the master of each plane waits at depth 3. Extract with its sigil to open the next gate. After the Rift, a second act opens four more planes.</p>
+ <p><b>The Deep</b>: past depth 3 the stairs keep going. Every third depth (6, 9, 12…) a Deep Warden guards the stairs, with a rich hoard.</p>
+ <p><b>Masteries</b>: at levels 12, 15 and 18 your hero picks a permanent mastery.</p>
  <div class="foot"><button class="pri" data-a="close">Begin</button></div>`}
 
 /* ---------- input ---------- */
