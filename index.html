@@ -133,6 +133,26 @@ select{font:inherit;font-size:14px;color:var(--ink);background:#0b0907;border:1p
 .choice b{font-variant:small-caps;color:#f0d79a}
 @media (prefers-reduced-motion:reduce){.sheet,.flt,#flash.on,.tools button.aim{animation:none}}
 .choice.sel{border-color:#c9a24a;box-shadow:inset 0 0 0 1px #c9a24a,0 0 12px rgba(201,162,74,.25)}
+.bar{position:relative}.bar i{position:relative;z-index:1}
+.bar b.tr{position:absolute;left:0;top:0;bottom:0;background:rgba(255,236,190,.8);transition:width .45s ease .28s;z-index:0}
+.bar b.tr.up{background:rgba(120,255,160,.55);transition:none}
+#vig.low{animation:lowp 1.3s ease-in-out infinite}
+@keyframes lowp{0%,100%{box-shadow:inset 0 0 40px 10px rgba(160,0,0,.35)}50%{box-shadow:inset 0 0 70px 24px rgba(200,10,10,.6)}}
+#fade{position:fixed;inset:0;background:#000;pointer-events:none;opacity:0;z-index:60;display:flex;align-items:center;justify-content:center}
+#fade span{font:600 22px "Palatino Linotype",Georgia,serif;color:#e8cf9a;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 12px rgba(255,180,80,.5);padding:0 20px;text-align:center}
+#fade.on{animation:fadeo 1.4s ease-out forwards}
+@keyframes fadeo{0%,40%{opacity:1}100%{opacity:0}}
+#vw.jolt{animation:jolt .22s}
+@keyframes jolt{20%{transform:translate(-4px,2px)}45%{transform:translate(4px,-2px)}70%{transform:translate(-2px,1px)}}
+.flt{animation:pop .95s forwards}
+@keyframes pop{0%{transform:translate(-50%,6px) scale(.5);opacity:0}14%{transform:translate(-50%,-4px) scale(1.25);opacity:1}28%{transform:translate(-50%,-8px) scale(1)}100%{transform:translate(-50%,-60px) scale(.95);opacity:0}}
+.flt.d{color:#fff4dc;text-shadow:0 2px 0 #000,0 0 6px #ff9a30,0 0 14px #000}
+.flt.c{font-size:36px;text-shadow:0 2px 0 #000,0 0 10px #ff8a00}
+.flt.h{top:56%;font-size:24px}
+.flt.g{top:60%;font-size:22px}
+.flt.lv{color:#e0ccff;font-size:30px;top:26%;text-shadow:0 0 10px #8a60ff,0 2px 0 #000}
+#flash.gold{background:radial-gradient(transparent 30%,rgba(255,210,100,.55));animation:fl .7s}
+@media (prefers-reduced-motion:reduce){#vig.low,#vw.jolt,.flt{animation:none}#fade.on{animation:fadeo .6s forwards}}
 </style>
 </head>
 <body>
@@ -273,7 +293,7 @@ const LAST=['Ashdown','Blackmere','Copperfield','Dunmore','Elderhay','Flint','Gr
 const BG=[{n:'Militia Pikeman',l:'str',wt:'polearm'},{n:'Disgraced Squire',l:'str',wt:'blade'},{n:"Hedge-witch's Apprentice",l:'int',wt:'staff'},{n:'Dockside Pickpocket',l:'dex',wt:'dagger'},{n:'Deserter Cannoneer',l:'dex',wt:'firearm'},{n:'Pit Fighter',l:'vit',wt:'blunt'}];
 
 /* ---------- save ---------- */
-const KEY='lanternGuild.v1';const VERSION='20261207-224050';const isApp=()=>/github\.io$/.test(location.hostname);
+const KEY='lanternGuild.v1';const VERSION='20261208-122427';const isApp=()=>/github\.io$/.test(location.hostname);
 let S,H,RUN,C=null;
 function fresh(){return{ach:[],best:{},mus:true,lore:[],won:false,seenP:[],met:[],snd:true,contract:null,offers:null,v:1,guild:'The Lantern Guild',gold:120,shards:0,vault:[],b:{barracks:0,armory:0,alchemist:0,vault:0,reliquary:0,forge:0},planes:1,hero:null,recruits:null,fallen:[],st:{runs:0,ext:0,deaths:0,kills:0,deep:0},stock:null,run:null,intro:false,uid:1}}
 function save(){try{checkAch()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -414,7 +434,7 @@ const SND={
  spell:()=>{tone({f:300,f2:950,dur:.38,vol:.12});tone({f:450,f2:1400,type:'triangle',dur:.38,vol:.06})},
  fire:()=>{noise({dur:.7,vol:.3,f:520,f2:140,type:'lowpass'});tone({f:210,f2:80,type:'sawtooth',dur:.45,vol:.07})},
  boom:()=>{noise({dur:1,vol:.55,f:900,f2:50,type:'lowpass',delay:.38});tone({f:70,f2:28,dur:.7,vol:.4,delay:.38})},
- hurt:()=>{tone({f:230,f2:105,type:'sawtooth',dur:.18,vol:.11});noise({dur:.12,vol:.16,f:420,type:'lowpass'});try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}},
+ hurt:()=>{tone({f:230,f2:105,type:'sawtooth',dur:.18,vol:.11});noise({dur:.12,vol:.16,f:420,type:'lowpass'});haptic(35)},
  kill:()=>tone({f:320,f2:70,type:'sawtooth',dur:.45,vol:.1}),
  roar:()=>{noise({dur:.9,vol:.32,f:320,f2:140,q:3});tone({f:82,f2:48,type:'sawtooth',dur:.9,vol:.16})},
  coin:()=>{tone({f:1320,type:'square',dur:.06,vol:.045});tone({f:1980,type:'square',dur:.14,vol:.045,delay:.06})},
@@ -998,7 +1018,7 @@ function startCombat(m,amb){
  if(m.boss){snd('roar');log(`<i>${BOSSLINE[RUN.pi]}</i>`);if(!S.met.includes(RUN.pi)){S.met.push(RUN.pi);modal({render:()=>`<h2>${esc(m.n)}</h2><img src="${monIcon(m.bn,m.e)}" alt="" style="width:176px;height:176px;display:block;margin:4px auto;image-rendering:pixelated"><p class="quote" style="font-size:18px">${BOSSLINE[RUN.pi]}</p><div class="foot"><button class="warn" data-a="close">Draw your weapon</button></div>`})}}log(m.boss?`<b class="r3">${esc(m.n)}</b> rises to bar your way!`:`A <b>${esc(m.n)}</b>${m.afx?` <i>(${AFX2[m.afx].n}: ${AFX2[m.afx].d})</i>`:''} attacks!`);
  refreshDun();if(dlt)tween({ta:cam.a+dlt*Math.PI/2,tx:cam.x,ty:cam.y,dur:220})}
 function fleeChance(){const d=D(H);return clamp(Math.round(50+d.dex*2-(C&&C.m.boss?30:0)),5,90)}
-function hitMob(dmg,crit,note){const m=C.m;if(m.sh>0&&dmg>0){m.sh=0;float('warded','m');log(`The ${esc(m.n)}'s ward absorbs the blow.`);snd('block');return}if(m.exp>0)dmg=Math.round(dmg*1.25);dmg=Math.round(dmg*mastery(m));if(H.spec==='inquisitor'&&(m.elite||m.boss))dmg=Math.round(dmg*1.2);m.hp-=dmg;m.flash=performance.now()+140;float((crit?'✶':'')+dmg,crit?'c':'m');
+function hitMob(dmg,crit,note){const m=C.m;if(m.sh>0&&dmg>0){m.sh=0;float('warded','m');log(`The ${esc(m.n)}'s ward absorbs the blow.`);snd('block');return}if(m.exp>0)dmg=Math.round(dmg*1.25);dmg=Math.round(dmg*mastery(m));if(H.spec==='inquisitor'&&(m.elite||m.boss))dmg=Math.round(dmg*1.2);m.hp-=dmg;m.flash=performance.now()+140;float((crit?'✶':'')+dmg,crit?'c':'d');
  log(`${note||'You hit'} the ${esc(m.n)} for <b>${dmg}</b>${crit?' (critical!)':''}.`);
  const d=D(H);if(d.ls&&dmg>0){const h=Math.max(1,Math.round(dmg*d.ls/100));H.hp=Math.min(d.maxHP,H.hp+h)}}
 function weaponStrike(o={}){
@@ -2179,6 +2199,23 @@ const PERIL=[{n:'Normal',d:'The guild\'s standard expedition.',hp:1,atk:1,g:1,xp
 const peril=()=>PERIL[(RUN&&RUN.daily)?0:(S.peril||0)];
 function perilCard(){const c=S.peril||0;return`<div class="card"><h3>Peril</h3><p class="small mute">How dangerous the guild's expeditions are. Changes apply from the next floor. Daily expeditions always use Normal.</p>${PERIL.map((p,i)=>`<button class="choice${i===c?' sel':''}" data-a="peril" data-v="${i}"><b>${p.n}${i===c?' ✓':''}</b><br><span class="small">${p.d}</span></button>`).join('')}</div>`}
 
+/* ---------- polish: feedback, transitions, bars ---------- */
+function haptic(ms){if(S&&S.hap===false)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+const BARW={};
+function animBars(){const nm=C&&C.m?C.m.n+C.m.mx:'';document.querySelectorAll('#hud .bar,#ebar .bar').forEach((b,i)=>{const el=b.querySelector('i');if(!el)return;const w=parseFloat(el.style.width);if(isNaN(w))return;
+ const k=(b.closest('#ebar')?'e'+nm:'h')+i,pw=BARW[k];BARW[k]=w;if(pw==null||Math.abs(pw-w)<.5)return;
+ const tr=document.createElement('b');tr.className='tr'+(w>pw?' up':'');tr.style.width=(w>pw?w:pw)+'%';b.insertBefore(tr,el);el.style.transition='none';el.style.width=pw+'%';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='';el.style.width=w+'%';if(w<pw)tr.style.width=w+'%'}))})}
+function lowHP(){const v=$('#vig');if(!v)return;const low=!!(RUN&&H&&H.hp>0&&H.hp/D(H).maxHP<.3);v.classList.toggle('low',low)}
+{const _hud=hud;hud=function(){_hud.apply(this,arguments);animBars();lowHP()}}
+function fadeIn(txt){let f=$('#fade');if(!f){f=document.createElement('div');f.id='fade';document.body.appendChild(f)}f.innerHTML=txt?`<span>${txt}</span>`:'';f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+function jolt(){if(S&&S.shake===false)return;const v=$('#vw');if(!v)return;v.classList.remove('jolt');void v.offsetWidth;v.classList.add('jolt')}
+{const _float=float;float=function(t,c){if(c==='c'){jolt();haptic(25)}if(c==='h'&&+String(t).replace(/\D/g,'')>0&&H&&+String(t).replace(/\D/g,'')>=D(H).maxHP*.2)jolt();_float(t,c)}}
+{const _d=descend;descend=function(){_d.apply(this,arguments);if(RUN)fadeIn(`Depth ${RUN.fl}`)}}
+{const _dp=deploy;deploy=function(pi){const had=RUN;_dp.apply(this,arguments);if(RUN&&RUN!==had)fadeIn(PLANES[pi].n)}}
+{const _dd=deployDaily;deployDaily=function(){const had=RUN;_dd.apply(this,arguments);if(RUN&&RUN!==had)fadeIn('Daily expedition')}}
+{const _x=gainXP;gainXP=function(x){const was=H?H.lv:0;_x.apply(this,arguments);if(H&&H.lv>was){float('Level '+H.lv+'!','lv');haptic([20,40,20]);const f=$('#flash');if(f){f.classList.remove('gold');void f.offsetWidth;f.classList.add('gold');setTimeout(()=>f.classList.remove('gold'),700)}}}}
+
 /* ---------- modals ---------- */
 const Q=[];let modalOpen=false,cur=null,afterQ=[];
 function modal(m){Q.push(m);if(!modalOpen)nextModal()}
@@ -2247,11 +2284,13 @@ function hallHTML(){const acc=PLANES[S.planes-1].acc;
  h+=`<h2 style="margin-top:16px">Contract board</h2>`+(S.contract?`<div class="card" style="border-left:4px solid #8ff0b0">${ctLine()}<p class="small gold">Reward: ${S.contract.g} gold${S.contract.sh?` · ${S.contract.sh}◆`:''}</p><button data-a="ctdrop">Abandon contract</button></div>`
   :`<p class="small mute">Take one contract. Complete it and extract to collect. If your hero dies, the contract is lost.</p>`+(S.offers||[]).map((c,i)=>`<div class="card"><p class="small" style="margin-top:0">${ctText(c)}</p><div class="row2" style="align-items:center"><span class="small gold">${c.g} gold${c.sh?` · ${c.sh}◆`:''}</span><button style="flex:none" data-a="ctake" data-v="${i}">Accept</button></div></div>`).join(''));
  h+=`<h2 style="margin-top:16px">The Gates</h2><p class="small mute">Find the return rune to extract and keep everything. Die, and your hero and all they carry are lost. Depth 3 of each plane holds its master; bring back its sigil to open the next gate. Below that lies the Deep, where a Deep Warden guards every third depth.</p>`;
- h+=PLANES.map((p,i)=>{const open=planeOpen(i),pd=(S.st.pdeep||{})[i];return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?(pd>3?` · deepest ${pd}`:''):' · sealed'}</div><p class="small">${open?p.d:i===5?'Sealed until the story is told.':`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
+ const fs0=PLANES.findIndex((p,i)=>!planeOpen(i)),nSeal=PLANES.filter((p,i)=>!planeOpen(i)).length;
+ h+=PLANES.map((p,i)=>{const open=planeOpen(i),pd=(S.st.pdeep||{})[i];if(!open&&i!==fs0)return'';return`<div class="card ${open?'':'lock'}" style="border-left:4px solid ${p.acc}"><h3 style="color:${p.acc}">${p.n}${(S.st.bk||{})[i]?' <span class="tag" title="Master slain">✦ cleared</span>':''}</h3><div class="small mute">${p.sub} · threat ${i*3+1}–${i*3+3}${open?(pd>3?` · deepest ${pd}`:''):' · sealed'}</div><p class="small">${open?p.d:i===5?'Sealed until the story is told.':`Sealed. Extract with the sigil of ${PLANES[i-1].n} to open.`}</p>${open?`<button class="pri" data-a="deploy" data-v="${i}" ${H?'':'disabled'}>Deploy${H?' '+esc(H.name.split(' ')[0]):''}</button>`:''}</div>`}).join('');
+ if(nSeal>1)h+=`<p class="small mute" style="text-align:center;margin:-4px 0 12px">…and ${nSeal-1} more gate${nSeal>2?'s':''}, still sealed.</p>`;
  h+=`<div class="card"><h3>Guild ledger</h3><div class="stats small"><div><span>Expeditions</span><b>${S.st.runs}</b></div><div><span>Extractions</span><b>${S.st.ext}</b></div><div><span>Fallen</span><b>${S.st.deaths}</b></div><div><span>Foes slain</span><b>${S.st.kills}</b></div></div></div>`;
  if(S.fallen.length)h+=`<div class="card"><h3>Wall of the Fallen</h3>${S.fallen.map(f=>`<p class="small"><b>${esc(f.n)}</b>, Lv ${f.lv} ${f.c}<br><span class="mute">${f.w}, by ${esc(f.by)}</span></p>`).join('')}</div>`;
  h+=perilCard();h+=`<div class="card"><h3>Guild charter</h3><label class="small mute" for="gn">Guild name</label><div class="row2" style="margin-top:4px"><input id="gn" maxlength="32" value="${esc(S.guild)}"><button style="flex:none" data-a="rename">Save</button></div>
- ${isApp()?`<div class="row2" style="margin-top:10px"><button class="pri" data-a="update">Check for updates</button></div><p class="small mute" style="margin-top:6px">Installed version ${VERSION}</p>`:''}<div class="row2" style="margin-top:10px"><button data-a="sound">Sound: ${S.snd===false?'off':'on'}</button><button data-a="music">Music: ${S.mus===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
+ ${isApp()?`<div class="row2" style="margin-top:10px"><button class="pri" data-a="update">Check for updates</button></div><p class="small mute" style="margin-top:6px">Installed version ${VERSION}</p>`:''}<div class="row2" style="margin-top:10px"><button data-a="sound">Sound: ${S.snd===false?'off':'on'}</button><button data-a="music">Music: ${S.mus===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="hap">Vibration: ${S.hap===false?'off':'on'}</button><button data-a="shake">Screen shake: ${S.shake===false?'off':'on'}</button></div><div class="row2" style="margin-top:10px"><button data-a="exp">Back up save</button><button data-a="imp">Restore save</button></div><div class="row2" style="margin-top:10px"><button data-a="help">How to play</button><button class="warn" data-a="wipe">${wipeArm?'Tap again to erase all':'Erase save'}</button></div></div>`;
  return h}
 let wipeArm=false;
 function genRecruits(){const b=S.b.barracks;S.recruits=[0,1,2].map(()=>{const bg=pick(BG),s={str:3,dex:3,int:3,vit:3};s[bg.l]+=2;for(let i=0;i<3+b*2;i++)s[pick(['str','dex','int','vit'])]++;return{name:pick(FIRST)+' '+pick(LAST),bg:bg.n,wt:bg.wt,s,lv:1+b}});save()}
@@ -2340,6 +2379,8 @@ const A={
  ctake:v=>{const c=S.offers&&S.offers[+v];if(!c)return;S.contract=c;S.offers=null;snd('contract');upd()},
  ctdrop:()=>{S.contract=null;genOffers();upd()},
  sound:()=>{S.snd=!S.snd;upd()},
+ hap:()=>{S.hap=S.hap===false;save();upd();haptic(30)},
+ shake:()=>{S.shake=S.shake===false;save();upd()},
  music:()=>{S.mus=S.mus===false;if(S.mus===false)musStop();else musSync();upd()},
  stat:v=>{if(!H||H.pts<1)return;H.pts--;H.s[v]++;if(v==='vit')H.hp+=6;if(v==='int')H.en+=2;upd()},
  path:v=>{if(!H||H.path)return;H.path=v;for(const[k,n]of Object.entries(PATHS[v].b))H.s[k]+=n;const d=D(H);H.hp=Math.min(d.maxHP,H.hp+10);if(RUN)log(`You walk the path of the <b>${PATHS[v].n}</b>.`);upd()},
